@@ -517,3 +517,926 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   .top-state-info { align-items: center; }
   .top5-row { grid-template-columns: 26px 96px 1fr 50px; gap: 8px; }
 }
+
+/* Larger 7-Universe typewriter headline */
+.headline-line-2 {
+  font-size: clamp(3.05rem, 5.2vw, 4.85rem);
+  min-height: 1.08em;
+}
+
+@media (max-width: 960px) {
+  .headline-line-2 {
+    font-size: clamp(2.6rem, 8.2vw, 3.8rem);
+  }
+}
+
+/* ==================== REFERENCE ZIP EXACT COLOR GRADING (LIGHT #FFFFFF & DARK #000B18) ==================== */
+:root {
+  /* Exact Reference Gradients sampled from 2nd / 3rd / 4th / 5th zip PNGs */
+  --grad-blue-btn: linear-gradient(180deg, #00a8ff 0%, #0066e5 58%, #003b99 100%);
+  --grad-orange-btn: linear-gradient(180deg, #ffa200 0%, #ff6b00 62%, #e65100 100%);
+  --grad-brand-border: linear-gradient(90deg, #00a8ff 0%, #0077ff 42%, #ff9e00 72%, #ff6b00 100%);
+  --grad-brand-border-rev: linear-gradient(90deg, #ff6b00 0%, #ff9e00 32%, #0077ff 66%, #00a8ff 100%);
+  --grad-brand-border-soft: linear-gradient(90deg, #ff8a00 0%, #00a8ff 100%);
+
+  /* Light Mode — Pure Crisp White (#FFFFFF) + Deep Reference Navy (#011C57) */
+  --bg-page: #ffffff;
+  --fade-from: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f0f7ff;
+  --bg-orange-soft: #fff4e6;
+  --text-primary: #011c57;
+  --text-secondary: #162e57;
+  --text-muted: #3b527a;
+  --accent-blue: #0095ff;
+  --accent-orange: #ff6b00;
+  --accent-orange-bright: #ff9e00;
+  --brand-code: #011c57;
+  --brand-arena: #0095ff;
+  --brand-sub: #162e57;
+  --border-subtle: #dbeafe;
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-py: clamp(56px, 5.5vw, 84px);
+
+  /* Clean Frosted Glass (Light) — crisp white, zero muddy tint */
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-bg-strong: rgba(255, 255, 255, 0.95);
+  --glass-bg-soft: rgba(248, 251, 255, 0.86);
+  --glass-nav: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(0, 149, 255, 0.18);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(0, 119, 255, 0.06);
+  --glass-shadow: 0 14px 36px rgba(1, 28, 87, 0.08), 0 2px 8px rgba(0, 102, 229, 0.05);
+  --glass-shadow-hover: 0 20px 44px rgba(0, 102, 229, 0.14), 0 6px 16px rgba(255, 107, 0, 0.1);
+  --glass-blur: blur(18px) saturate(165%);
+}
+
+[data-theme='dark'] {
+  /* Dark Mode — EXACT Obsidian Midnight Navy (#000B18) matching ALL 5 zip artworks */
+  --bg-page: #000b18;
+  --fade-from: #000b18;
+  --bg-surface: #011022;
+  --bg-surface-soft: #031b36;
+  --bg-orange-soft: rgba(255, 138, 0, 0.14);
+  --text-primary: #ffffff;
+  --text-secondary: #dce9f8;
+  --text-muted: #7dd3fc;
+  --accent-blue: #00a8ff;
+  --accent-orange: #ff8a00;
+  --accent-orange-bright: #ff9e00;
+  --brand-code: #ffffff;
+  --brand-arena: #00a8ff;
+  --brand-sub: #9ec5f0;
+  --theme-icon: #ff9e00;
+  --border-subtle: rgba(0, 168, 255, 0.24);
+
+  /* Crisp Dark Frosted Glass — matches 2nd_a & 5th_d reference cards seamlessly */
+  --glass-bg: rgba(1, 16, 36, 0.78);
+  --glass-bg-strong: rgba(2, 22, 48, 0.86);
+  --glass-bg-soft: rgba(3, 24, 52, 0.62);
+  --glass-nav: rgba(0, 11, 24, 0.82);
+  --glass-border: rgba(0, 168, 255, 0.24);
+  --glass-highlight: inset 0 1px 0 rgba(125, 211, 252, 0.22), inset 0 -1px 0 rgba(0, 168, 255, 0.08);
+  --glass-shadow: 0 18px 46px rgba(0, 0, 0, 0.56), 0 0 28px rgba(0, 148, 255, 0.16);
+  --glass-shadow-hover: 0 22px 54px rgba(0, 0, 0, 0.64), 0 0 36px rgba(0, 168, 255, 0.26);
+  --glass-blur: blur(20px) saturate(160%);
+}
+
+/* Pure seamless unified canvas — exact match to reference artwork edges */
+.app-shell {
+  background-color: var(--bg-page);
+  background-image: none;
+  transition: background-color 0.3s ease;
+}
+
+.explore-section,
+.arena-section,
+.founder-section,
+.india-section {
+  padding: var(--section-py) var(--gutter);
+  background: transparent;
+}
+
+.explore-section::before,
+.arena-section::before,
+.founder-section::before,
+.india-section::before {
+  display: none;
+  content: none;
+}
+
+/* Clean alignment rail across Navbar + all 5 sections */
+.navbar-inner,
+.hero-container,
+.explore-container,
+.arena-container,
+.founder-container,
+.india-container {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Crisp reference buttons */
+.btn-premium {
+  color: #ffffff;
+  border: 1.5px solid #ffb74d;
+  background: var(--grad-orange-btn);
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.34);
+}
+
+.btn-premium:hover {
+  filter: brightness(1.06);
+}
+
+/* ==================== NAVBAR — CLEAN FROSTED GLASS ==================== */
+.navbar {
+  background: var(--glass-nav);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 6px 24px rgba(1, 28, 87, 0.08);
+}
+
+[data-theme='dark'] .navbar {
+  box-shadow: var(--glass-highlight), 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.btn-login,
+.btn-theme,
+.user-pill {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-color: var(--accent-blue);
+  box-shadow: var(--glass-highlight), var(--login-glow);
+}
+
+/* Prevent layout/flash tearing when switching between Light & Dark themes */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* ==================== HERO SECTION — FULL VIEWPORT (RING TO FULL CHAIR) + AIRY SPACING ==================== */
+.hero-section {
+  background: var(--bg-page);
+  min-height: calc(100vh - var(--nav-height));
+  max-height: 820px;
+}
+
+.hero-container {
+  min-height: calc(100vh - var(--nav-height));
+  max-height: 820px;
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(32px, 4vw, 56px);
+}
+
+.hero-art-stage {
+  -webkit-mask-image: linear-gradient(180deg, #000000 0%, #000000 94%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000000 0%, #000000 94%, transparent 100%);
+}
+
+/* Full 16:9 artwork frame anchored bottom-right so ZERO right-side clipping in Light or Dark mode */
+.hero-media-frame {
+  position: absolute;
+  right: 4%;
+  top: auto;
+  bottom: 0;
+  height: 98%;
+  max-width: 92%;
+  aspect-ratio: 16 / 9;
+  width: auto;
+  pointer-events: none;
+}
+
+.hero-media-frame .hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+/* Feather dark hero outer edges so right: 4% stays completely seamless on #000B18 */
+[data-theme='dark'] .hero-bg-dark {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 10%, #000000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 10%, #000000 92%, transparent 100%);
+}
+
+/* Smooth GPU-only floating drift for all 6 Hero boxes (same exact sizes!) */
+@keyframes badgeDriftDesktop {
+  0%, 100% { transform: skewX(-12deg) translate3d(0, 0, 0); }
+  50% { transform: skewX(-12deg) translate3d(0, -6px, 0); }
+}
+
+@keyframes badgeDriftMobile {
+  0%, 100% { transform: skewX(-6deg) translate3d(0, 0, 0); }
+  50% { transform: skewX(-6deg) translate3d(0, -4px, 0); }
+}
+
+.hero-left-fade {
+  background:
+    linear-gradient(90deg, var(--fade-from) 0%, var(--fade-from) 20%, transparent 48%),
+    linear-gradient(0deg, var(--fade-from) 0%, transparent 16%);
+}
+
+[data-theme='dark'] .hero-left-fade {
+  background:
+    linear-gradient(90deg, #000b18 0%, #000b18 18%, rgba(0, 11, 24, 0.65) 30%, transparent 48%),
+    linear-gradient(0deg, #000b18 0%, transparent 18%);
+}
+
+.hero-copy {
+  transform: none;
+  width: min(520px, 43%);
+}
+
+/* Enlarged, balanced Hero left-side typography with generous spacing (Create Account & boxes untouched) */
+.hero-eyebrow {
+  margin: 0 0 22px;
+  font-size: clamp(0.96rem, 1.22vw, 1.18rem);
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+}
+
+.hero-headline {
+  margin: 0 0 28px;
+  gap: 6px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.headline-line-1 {
+  font-size: clamp(2.65rem, 4.35vw, 4.2rem);
+}
+
+.headline-line-2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(3.35rem, 5.35vw, 5.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  min-height: 1.14em;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.code-tag {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.56em;
+  font-weight: 900;
+  line-height: 1;
+  user-select: none;
+  opacity: 0.9;
+}
+
+.code-tag.tag-open {
+  color: #00a8ff;
+}
+
+.code-tag.tag-close {
+  color: #ff8a00;
+}
+
+[data-theme='dark'] .code-tag.tag-open {
+  color: #38bdf8;
+  text-shadow: 0 0 14px rgba(0, 168, 255, 0.55);
+}
+
+[data-theme='dark'] .code-tag.tag-close {
+  color: #ff9e00;
+  text-shadow: 0 0 14px rgba(255, 158, 0, 0.55);
+}
+
+[data-theme='dark'] .headline-line-2 .universe-gradient {
+  filter: drop-shadow(0 0 16px rgba(0, 168, 255, 0.28));
+}
+
+.headline-line-2 .universe-cursor {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  margin-left: 1px;
+  color: #ff8a00;
+}
+
+.hero-description {
+  margin: 0 0 28px;
+  max-width: 465px;
+  font-size: clamp(1.06rem, 1.28vw, 1.26rem);
+  line-height: 1.68;
+  letter-spacing: 0.01em;
+}
+
+.hero-tagline {
+  margin: 0 0 38px;
+  font-size: clamp(1.1rem, 1.44vw, 1.38rem);
+  letter-spacing: 0.05em;
+  gap: 14px;
+}
+
+.universe-gradient {
+  background: linear-gradient(90deg, #00a8ff 0%, #0066e5 44%, #ff8a00 76%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='dark'] .universe-gradient {
+  background: linear-gradient(90deg, #38bdf8 0%, #00a8ff 42%, #ff9e00 76%, #ff6b00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Refined badge positions: 2 left boxes moved lower, 4 right boxes & sizes unchanged */
+.pos-problems { left: 47.5%; top: 34%; }
+.pos-battle { left: 45.5%; top: 60%; }
+.pos-coding { right: 0.8%; top: 13%; }
+.pos-course { right: 1%; top: 34.5%; }
+.pos-jobs { right: 1.2%; top: 56%; }
+.pos-community { right: 0.8%; top: 77.5%; }
+
+.floating-badge {
+  overflow: hidden;
+  width: clamp(114px, 9.6vw, 142px);
+  min-height: clamp(80px, 6.6vw, 98px);
+  background: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 10px 24px rgba(1, 28, 87, 0.1);
+  animation: badgeDriftDesktop 5.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s ease,
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+  will-change: transform;
+}
+
+[data-theme='dark'] .floating-badge {
+  background: #011226;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+.pos-problems { animation-duration: 6.1s; animation-delay: 0s; }
+.pos-battle { animation-duration: 6.7s; animation-delay: 0.55s; }
+.pos-coding { animation-duration: 5.9s; animation-delay: 0.25s; }
+.pos-course { animation-duration: 6.5s; animation-delay: 0.85s; }
+.pos-jobs { animation-duration: 6.3s; animation-delay: 0.4s; }
+.pos-community { animation-duration: 6.9s; animation-delay: 1.05s; }
+
+/* Smooth liquid-glass hover sheen for ALL 6 Hero boxes (visible in both Light & Dark modes) */
+.floating-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-140%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Solid crisp boxes at rest — glass effect ONLY on hover in BOTH Light & Dark mode */
+.floating-badge.badge-blue {
+  background: #ffffff;
+  border: 2px solid #00a8ff;
+  box-shadow: 0 8px 22px rgba(0, 168, 255, 0.16);
+}
+
+.floating-badge.badge-blue::before {
+  background: linear-gradient(
+    115deg,
+    transparent 14%,
+    rgba(0, 168, 255, 0.24) 38%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(0, 168, 255, 0.2) 62%,
+    transparent 86%
+  );
+}
+
+.floating-badge.badge-orange {
+  background: #ffffff;
+  border: 2px solid #ff8a00;
+  box-shadow: 0 8px 22px rgba(255, 138, 0, 0.16);
+}
+
+.floating-badge.badge-orange::before {
+  background: linear-gradient(
+    115deg,
+    transparent 14%,
+    rgba(255, 138, 0, 0.24) 38%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 158, 0, 0.2) 62%,
+    transparent 86%
+  );
+}
+
+[data-theme='dark'] .floating-badge.badge-blue,
+[data-theme='dark'] .floating-badge.badge-orange {
+  background: #011226;
+}
+
+[data-theme='dark'] .floating-badge.badge-blue::before,
+[data-theme='dark'] .floating-badge.badge-orange::before {
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.1) 58%,
+    transparent 82%
+  );
+}
+
+.floating-badge .badge-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.floating-badge .badge-icon-wrap {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+/* Activate true iPhone frosted glass + sheen ONLY while hovering */
+.floating-badge:hover {
+  animation-play-state: paused;
+  transform: skewX(-12deg) translate3d(0, -6px, 0) scale(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(200%);
+  backdrop-filter: blur(22px) saturate(200%);
+  z-index: 10;
+}
+
+.floating-badge:hover::before {
+  transform: translateX(140%);
+}
+
+.floating-badge:hover .badge-icon-wrap {
+  transform: scale(1.1);
+}
+
+.floating-badge.badge-blue:hover {
+  background: rgba(224, 242, 255, 0.62);
+  border-color: #38bdf8;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 0 22px rgba(0, 168, 255, 0.56),
+    0 0 42px rgba(0, 168, 255, 0.26),
+    0 14px 30px rgba(0, 168, 255, 0.22);
+}
+
+.floating-badge.badge-orange:hover {
+  background: rgba(255, 237, 213, 0.62);
+  border-color: #ffb74d;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 0 22px rgba(255, 158, 0, 0.6),
+    0 0 42px rgba(255, 138, 0, 0.28),
+    0 14px 30px rgba(255, 138, 0, 0.22);
+}
+
+[data-theme='dark'] .floating-badge.badge-blue:hover {
+  background: rgba(1, 32, 68, 0.54);
+  box-shadow:
+    inset 0 1.5px 0 rgba(224, 242, 255, 0.65),
+    0 0 22px rgba(0, 168, 255, 0.65),
+    0 0 42px rgba(0, 168, 255, 0.32),
+    0 14px 30px rgba(0, 168, 255, 0.28);
+}
+
+[data-theme='dark'] .floating-badge.badge-orange:hover {
+  background: rgba(46, 24, 6, 0.52);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 227, 204, 0.65),
+    0 0 22px rgba(255, 158, 0, 0.68),
+    0 0 42px rgba(255, 138, 0, 0.34),
+    0 14px 30px rgba(255, 138, 0, 0.28);
+}
+
+.floating-badge.badge-blue:hover .badge-icon-wrap {
+  filter: drop-shadow(0 0 8px rgba(0, 168, 255, 0.85));
+}
+
+.floating-badge.badge-orange:hover .badge-icon-wrap {
+  filter: drop-shadow(0 0 8px rgba(255, 158, 0, 0.9));
+}
+
+@media (max-width: 960px) {
+  .hero-section,
+  .hero-container {
+    min-height: auto;
+    max-height: none;
+  }
+  .hero-copy {
+    width: 100%;
+  }
+  .headline-line-1 {
+    font-size: clamp(2.15rem, 6.4vw, 3.2rem);
+  }
+  .headline-line-2 {
+    font-size: clamp(2.15rem, 6.8vw, 3.4rem);
+  }
+  .hero-tagline {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .hero-media-frame {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    height: 390px;
+  }
+  .floating-badge {
+    width: 100%;
+    min-height: 82px;
+    animation: badgeDriftMobile 6.2s ease-in-out infinite;
+  }
+  .floating-badge:hover {
+    animation-play-state: paused;
+    transform: skewX(-6deg) translate3d(0, -4px, 0) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-badge {
+    animation: none !important;
+  }
+  .floating-badge,
+  .floating-badge::before,
+  .floating-badge .badge-icon-wrap {
+    transition: none !important;
+  }
+}
+
+/* ==================== SHARED TWO-COLOR GRADIENT BORDER RING ==================== */
+.explore-card,
+.founder-card-outer,
+.india-banner-outer,
+.india-dash-outer,
+.top-state-outer,
+.metric-card-outer {
+  position: relative;
+  background: transparent;
+  border: 0;
+}
+
+.explore-card::after,
+.founder-card-outer::after,
+.india-banner-outer::after,
+.india-dash-outer::after,
+.top-state-outer::after,
+.metric-card-outer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: inherit;
+  background: var(--grad-brand-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==================== SECTION 2 (EXPLORE) — EXACT REFERENCE COLORS & GLASS ==================== */
+.explore-heading-row {
+  margin-bottom: clamp(48px, 5vw, 68px);
+}
+
+.explore-grid {
+  gap: clamp(28px, 3vw, 40px);
+}
+
+.explore-card {
+  padding: 54px clamp(24px, 3vw, 40px) 36px;
+  border-radius: 34px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+}
+
+.explore-card-blue,
+.explore-card-orange {
+  border: 0;
+}
+
+.explore-card-blue::after {
+  background: var(--grad-brand-border);
+}
+
+.explore-card-orange::after {
+  background: var(--grad-brand-border-rev);
+}
+
+[data-theme='dark'] .explore-card-blue {
+  box-shadow: var(--glass-highlight), 0 0 28px rgba(0, 148, 255, 0.22), 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='dark'] .explore-card-orange {
+  box-shadow: var(--glass-highlight), 0 0 28px rgba(255, 138, 0, 0.2), 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+.explore-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+}
+
+.explore-card-body {
+  position: relative;
+  z-index: 3;
+}
+
+.card-pill-wrap {
+  z-index: 5;
+}
+
+/* Match white text + crisp white icons on vibrant orange pill (exact match to 2nd_a & 2nd_b) */
+.pill-orange .pill-face {
+  color: #ffffff;
+  border: 2px solid #ffb74d;
+  box-shadow: 0 8px 22px rgba(255, 107, 0, 0.42);
+}
+
+.pill-orange .pill-icon-gamepad {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+.pill-blue .pill-face {
+  box-shadow: 0 8px 22px rgba(0, 102, 229, 0.38);
+}
+
+/* Seamless artwork blending matching #FFFFFF light / #000B18 dark */
+.explore-art-img {
+  mix-blend-mode: multiply;
+}
+
+[data-theme='dark'] .explore-art-img {
+  mix-blend-mode: lighten;
+}
+
+/* ==================== SECTION 3 (BATTLE/ARENA) — EXACT REFERENCE PALETTE ==================== */
+.arena-stat-item {
+  padding: 12px 18px 12px 12px;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.arena-stat-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+}
+
+.arena-card-frame {
+  padding: 4px;
+  border-radius: 38px;
+  background: var(--grad-brand-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.arena-card-inner {
+  border-radius: 34px;
+  background: #00112c;
+}
+
+.arena-card-frame:hover {
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+}
+
+/* ==================== SECTION 4 (FOUNDER INSIGHTS) — EXACT REFERENCE PALETTE ==================== */
+.founder-tabs {
+  margin-bottom: clamp(28px, 3vw, 42px);
+}
+
+.founder-tab-pill {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.founder-tab-pill:hover {
+  transform: translateY(-2px);
+}
+
+.founder-card-outer {
+  padding: 0;
+  border-radius: 38px;
+  box-shadow: var(--glass-shadow);
+}
+
+.founder-card-inner {
+  border-radius: 38px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight);
+}
+
+.social-tile,
+.alt-mini-card {
+  background: var(--glass-bg-soft);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 8px 18px rgba(1, 28, 87, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.social-tile:hover,
+.alt-mini-card:hover {
+  transform: translateY(-3px);
+}
+
+.nimcet-badge {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+  box-shadow: var(--glass-highlight), 0 12px 26px rgba(0, 149, 255, 0.26);
+}
+
+.nimcet-rank {
+  color: var(--accent-orange);
+}
+
+[data-theme='dark'] .nimcet-rank {
+  color: #ffb74d;
+}
+
+/* ==================== SECTION 5 (INDIA ANALYTICS) — EXACT 5th_d / 5th_l COLORS ==================== */
+.india-container {
+  gap: 24px;
+}
+
+.exploring-pill {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1.5px solid #00a8ff;
+  box-shadow: var(--glass-highlight), 0 6px 18px rgba(0, 149, 255, 0.16);
+}
+
+[data-theme='dark'] .exploring-pill {
+  background: var(--grad-blue-btn);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+.india-banner-outer,
+.india-dash-outer,
+.top-state-outer,
+.metric-card-outer {
+  padding: 0;
+  box-shadow: var(--glass-shadow);
+}
+
+.india-banner-outer::after {
+  background: var(--grad-brand-border);
+}
+
+.india-dash-outer::after {
+  background: var(--grad-brand-border);
+}
+
+.top-state-outer::after {
+  padding: 2.5px;
+  background: var(--grad-brand-border-soft);
+}
+
+.metric-card-outer::after {
+  padding: 3px;
+  background: linear-gradient(180deg, #00a8ff 0%, #0077ff 50%, #ff8a00 100%);
+}
+
+.india-banner-inner,
+.india-dash-inner {
+  border-radius: 30px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight);
+}
+
+.top-state-inner {
+  border-radius: 22px;
+  background: var(--glass-bg-soft);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--glass-highlight);
+}
+
+.metric-card-inner {
+  border-radius: 26px;
+  background: var(--glass-bg-soft);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--glass-highlight);
+}
+
+.highest-box {
+  background: var(--glass-bg-soft);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 8px 22px rgba(1, 28, 87, 0.1);
+}
+
+.top5-row:hover,
+.top5-row.is-active {
+  background: var(--glass-bg-soft);
+  box-shadow: var(--glass-highlight);
+}
+
+.rank-orange {
+  background: var(--grad-orange-btn);
+  color: #ffffff;
+}
+
+.fill-orange {
+  background: linear-gradient(90deg, #ff6b00 0%, #ff9e00 100%);
+}
+
+.fill-blue {
+  background: linear-gradient(90deg, #0057d8 0%, #00a8ff 100%);
+}
+
+[data-theme='dark'] .india-map-img,
+[data-theme='dark'] .bihar-pin-img {
+  mix-blend-mode: lighten;
+}
+
+/* ==================== MODALS — MATCHING CLEAN GLASS ==================== */
+.modal-card {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 28px 68px rgba(0, 0, 0, 0.44);
+}
+
+.plan-card,
+.about-stats-row > div {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+/* ==================== RESPONSIVE ALIGNMENT & SPACING ==================== */
+@media (max-width: 960px) {
+  .hero-left-fade {
+    background: linear-gradient(180deg, var(--fade-from) 0%, var(--fade-from) 46%, transparent 78%);
+  }
+  .explore-card {
+    padding: 48px 24px 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .explore-card {
+    padding: 44px 18px 26px;
+    border-radius: 26px;
+  }
+  .arena-card-frame {
+    border-radius: 26px;
+  }
+  .arena-card-inner {
+    border-radius: 22px;
+  }
+  .founder-card-outer,
+  .founder-card-inner,
+  .india-banner-inner,
+  .india-dash-inner {
+    border-radius: 26px;
+  }
+  .explore-card::after,
+  .founder-card-outer::after,
+  .india-banner-outer::after,
+  .india-dash-outer::after {
+    padding: 2.5px;
+  }
+  .arena-stat-item {
+    width: 100%;
+    justify-content: center;
+  }
+}

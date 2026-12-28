@@ -95,7 +95,7 @@ export function Navbar({
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {theme === 'dark' ? (
-              <Moon size={18} fill="currentColor" strokeWidth={1.4} />
+              <Sun size={18} strokeWidth={2.1} />
             ) : (
               <Moon size={18} fill="currentColor" strokeWidth={1.4} />
             )}

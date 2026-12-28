@@ -40,6 +40,35 @@ export default function App() {
   const [showPremium, setShowPremium] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
 
+  // Typewriter loop for "7-Universe"
+  const FULL_UNIVERSE_TEXT = '7-Universe';
+  const [typedUniverse, setTypedUniverse] = useState(FULL_UNIVERSE_TEXT);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    let delay = isDeleting ? 75 : 130;
+
+    if (!isDeleting && typedUniverse === FULL_UNIVERSE_TEXT) {
+      delay = 1400; // pause when full word is shown
+    } else if (isDeleting && typedUniverse === '') {
+      delay = 420; // pause before typing again
+    }
+
+    const timer = setTimeout(() => {
+      if (!isDeleting && typedUniverse === FULL_UNIVERSE_TEXT) {
+        setIsDeleting(true);
+      } else if (isDeleting && typedUniverse === '') {
+        setIsDeleting(false);
+      } else if (isDeleting) {
+        setTypedUniverse(FULL_UNIVERSE_TEXT.slice(0, typedUniverse.length - 1));
+      } else {
+        setTypedUniverse(FULL_UNIVERSE_TEXT.slice(0, typedUniverse.length + 1));
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [typedUniverse, isDeleting]);
+
   // Toast
   const [toast, setToast] = useState('');
 
@@ -77,7 +106,14 @@ export default function App() {
   }
 
   function handleToggleTheme() {
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    });
   }
 
   function handleNavClick(id) {
@@ -141,16 +177,18 @@ export default function App() {
       <main className="hero-section">
         {/* Seamless Light & Dark arena artwork layers */}
         <div className="hero-art-stage" aria-hidden="true">
-          <img
-            src="/hero-light.jpg"
-            alt=""
-            className={`hero-bg-img hero-bg-light ${theme === 'light' ? 'is-visible' : ''}`}
-          />
-          <img
-            src="/hero-dark.jpg"
-            alt=""
-            className={`hero-bg-img hero-bg-dark ${theme === 'dark' ? 'is-visible' : ''}`}
-          />
+          <div className="hero-media-frame">
+            <img
+              src="/hero-light.jpg"
+              alt=""
+              className={`hero-bg-img hero-bg-light ${theme === 'light' ? 'is-visible' : ''}`}
+            />
+            <img
+              src="/hero-dark.jpg"
+              alt=""
+              className={`hero-bg-img hero-bg-dark ${theme === 'dark' ? 'is-visible' : ''}`}
+            />
+          </div>
           <div className="hero-left-fade" />
         </div>
 
@@ -163,9 +201,11 @@ export default function App() {
 
             <h1 className="hero-headline">
               <span className="headline-line-1">Step into the</span>
-              <span className="headline-line-2">
-                <span className="universe-gradient">7-Universe</span>
-                <span className="universe-cursor">_</span>
+              <span className="headline-line-2" aria-label="7-Universe">
+                <span className="code-tag tag-open" aria-hidden="true">&lt;</span>
+                <span className="universe-gradient">{typedUniverse || '\u200B'}</span>
+                <span className="universe-cursor" aria-hidden="true">_</span>
+                <span className="code-tag tag-close" aria-hidden="true">/&gt;</span>
               </span>
             </h1>
 
