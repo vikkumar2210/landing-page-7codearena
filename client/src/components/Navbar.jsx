@@ -83,8 +83,10 @@ export function Navbar({
             className="btn-premium"
             onClick={onOpenPremium}
           >
-            <Star size={16} fill="currentColor" strokeWidth={1.8} />
-            <span>Premium</span>
+            <span className="premium-sparkle s1" aria-hidden="true" />
+            <span className="premium-sparkle s2" aria-hidden="true" />
+            <Star size={16} fill="currentColor" strokeWidth={1.8} className="premium-star" />
+            <span className="premium-label">Premium</span>
           </button>
 
           <button
