@@ -1572,22 +1572,22 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   45%, 55% { transform: scale(1.25); opacity: 1; }
 }
 
-/* ==================== FLOATING BACK-TO-TOP CIRCLE BUTTON ==================== */
+/* ==================== FLOATING BACK-TO-TOP CIRCLE BUTTON (RIGHT-ALIGNED + GLITTER SHIMMER) ==================== */
 .scroll-top-btn {
   position: fixed;
-  right: 26px;
-  bottom: 26px;
+  right: 12px;
+  bottom: 20px;
   z-index: 60;
   width: 48px;
   height: 48px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   backdrop-filter: blur(16px) saturate(180%);
   color: #011c57;
-  box-shadow: 0 10px 26px rgba(1, 28, 87, 0.16), 0 0 14px rgba(0, 168, 255, 0.2);
+  box-shadow: 0 10px 26px rgba(1, 28, 87, 0.16), 0 0 16px rgba(0, 168, 255, 0.28);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1603,15 +1603,106 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 }
 
 [data-theme='dark'] .scroll-top-btn {
-  background: rgba(1, 18, 38, 0.88);
+  background: rgba(1, 18, 38, 0.9);
   color: #ffffff;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 18px rgba(0, 168, 255, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 20px rgba(0, 168, 255, 0.34);
 }
 
 .scroll-top-btn.is-visible {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
+  animation: stGlowPulse 2.8s ease-in-out infinite;
+}
+
+/* Inner diagonal glossy shimmer sweep */
+.scroll-top-shine {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scroll-top-shine::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -80%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(0, 168, 255, 0.25) 35%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 158, 0, 0.28) 65%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: stShineSweep 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Delicate twinkling glitter sparkles around the circle */
+.st-glitter {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: stGlitterTwinkle 2s ease-in-out infinite;
+}
+
+.st-glitter::before,
+.st-glitter::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: inherit;
+}
+
+.st-glitter::before {
+  width: 11px;
+  height: 2px;
+}
+
+.st-glitter::after {
+  width: 2px;
+  height: 11px;
+}
+
+.st-glitter.g1 {
+  top: -3px;
+  right: 1px;
+  width: 4px;
+  height: 4px;
+  background: #ffcf56;
+  box-shadow: 0 0 8px 2px rgba(255, 174, 0, 0.95);
+  animation-delay: 0s;
+}
+
+.st-glitter.g2 {
+  bottom: 2px;
+  left: -3px;
+  width: 3.5px;
+  height: 3.5px;
+  background: #7dd3fc;
+  box-shadow: 0 0 8px 2px rgba(0, 168, 255, 0.95);
+  animation-delay: 0.72s;
+}
+
+.st-glitter.g3 {
+  top: 10px;
+  left: -4px;
+  width: 3px;
+  height: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 7px 1.5px rgba(255, 255, 255, 0.92);
+  animation-delay: 1.38s;
 }
 
 .scroll-top-ring {
@@ -1621,6 +1712,7 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   height: 100%;
   transform: rotate(-90deg);
   pointer-events: none;
+  z-index: 2;
 }
 
 .scroll-top-ring .ring-track {
@@ -1639,16 +1731,16 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 
 .scroll-top-icon {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease;
 }
 
 .scroll-top-btn:hover {
   transform: translate3d(0, -4px, 0) scale(1.08);
   box-shadow:
-    0 14px 32px rgba(0, 102, 229, 0.26),
-    0 0 22px rgba(0, 168, 255, 0.42),
-    0 0 14px rgba(255, 138, 0, 0.28);
+    0 14px 32px rgba(0, 102, 229, 0.28),
+    0 0 26px rgba(0, 168, 255, 0.56),
+    0 0 18px rgba(255, 158, 0, 0.44);
 }
 
 .scroll-top-btn:hover .scroll-top-icon {
@@ -1656,8 +1748,39 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   animation: arrowUpNudge 0.8s ease-in-out infinite;
 }
 
+.scroll-top-btn:hover .st-glitter {
+  animation-duration: 0.95s;
+}
+
 .scroll-top-btn:active {
   transform: translate3d(0, -1px, 0) scale(0.95);
+}
+
+@keyframes stGlowPulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 26px rgba(1, 28, 87, 0.18),
+      0 0 16px rgba(0, 168, 255, 0.38),
+      0 0 6px rgba(255, 158, 0, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 12px 30px rgba(1, 28, 87, 0.22),
+      0 0 22px rgba(255, 158, 0, 0.52),
+      0 0 14px rgba(0, 168, 255, 0.45);
+  }
+}
+
+@keyframes stShineSweep {
+  0% { left: -80%; opacity: 0; }
+  14% { opacity: 1; }
+  48% { left: 135%; opacity: 1; }
+  50%, 100% { left: 135%; opacity: 0; }
+}
+
+@keyframes stGlitterTwinkle {
+  0%, 100% { transform: scale(0.25) rotate(0deg); opacity: 0; }
+  45%, 55% { transform: scale(1.1) rotate(45deg); opacity: 1; }
 }
 
 @keyframes arrowUpNudge {
@@ -1667,8 +1790,8 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 
 @media (max-width: 640px) {
   .scroll-top-btn {
-    right: 18px;
-    bottom: 18px;
+    right: 10px;
+    bottom: 14px;
     width: 44px;
     height: 44px;
   }
@@ -1679,6 +1802,9 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   .btn-premium::before,
   .premium-star,
   .premium-sparkle,
+  .scroll-top-btn.is-visible,
+  .scroll-top-shine::before,
+  .st-glitter,
   .scroll-top-btn:hover .scroll-top-icon {
     animation: none !important;
   }

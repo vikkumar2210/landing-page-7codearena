@@ -344,7 +344,7 @@ export default function App() {
         />
       )}
 
-      {/* Floating Back-to-Top Circle Button with Scroll Progress Ring */}
+      {/* Floating Back-to-Top Circle Button with Scroll Progress Ring & Glitter Effect */}
       <button
         type="button"
         className={`scroll-top-btn ${showScrollTop ? 'is-visible' : ''}`}
@@ -352,6 +352,10 @@ export default function App() {
         aria-label="Back to top"
         title="Back to Hero"
       >
+        <span className="scroll-top-shine" aria-hidden="true" />
+        <span className="st-glitter g1" aria-hidden="true" />
+        <span className="st-glitter g2" aria-hidden="true" />
+        <span className="st-glitter g3" aria-hidden="true" />
         <svg className="scroll-top-ring" viewBox="0 0 48 48" aria-hidden="true">
           <defs>
             <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
