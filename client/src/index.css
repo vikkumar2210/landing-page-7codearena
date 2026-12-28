@@ -1441,57 +1441,78 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   }
 }
 
-/* ==================== NAVBAR: LOG IN & PREMIUM VIP ANIMATIONS ==================== */
+/* ==================== NAVBAR: LOG IN (ORBITING BLUE BORDER) & PREMIUM VIP ANIMATIONS ==================== */
+@property --login-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes loginOrbitSpin {
+  0% { --login-angle: 0deg; }
+  100% { --login-angle: 360deg; }
+}
+
 .btn-login {
   position: relative;
-  overflow: hidden;
+  border: 0;
+  background: #ffffff;
+  color: #011c57;
+  box-shadow: 0 4px 14px rgba(0, 149, 255, 0.14);
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.28s ease,
-    border-color 0.24s ease,
-    color 0.24s ease,
-    background 0.24s ease;
+    color 0.24s ease;
 }
 
-.btn-login::before {
+[data-theme='dark'] .btn-login {
+  background: #011226;
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 168, 255, 0.2);
+}
+
+/* Orbiting electric-blue light travelling round-and-round ONLY along the rounded pill border */
+.btn-login::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 18%,
-    rgba(0, 168, 255, 0.22) 44%,
-    rgba(255, 255, 255, 0.78) 52%,
-    rgba(0, 168, 255, 0.16) 62%,
-    transparent 84%
+  padding: 2.2px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from var(--login-angle),
+    rgba(0, 168, 255, 0.22) 0deg,
+    rgba(0, 168, 255, 0.22) 220deg,
+    #0066e5 268deg,
+    #00a8ff 308deg,
+    #7dd3fc 338deg,
+    #e0f2ff 352deg,
+    #00a8ff 360deg
   );
-  transform: translateX(-140%);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   pointer-events: none;
-}
-
-[data-theme='dark'] .btn-login::before {
-  background: linear-gradient(
-    115deg,
-    transparent 18%,
-    rgba(56, 189, 248, 0.28) 44%,
-    rgba(255, 255, 255, 0.36) 52%,
-    rgba(0, 168, 255, 0.22) 62%,
-    transparent 84%
-  );
+  animation: loginOrbitSpin 3.2s linear infinite;
 }
 
 .btn-login:hover {
   transform: translateY(-2px) scale(1.035);
-  border-color: #38bdf8;
+  color: #0066e5;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 0 18px rgba(0, 168, 255, 0.45),
-    0 8px 20px rgba(0, 102, 229, 0.22);
+    0 0 20px rgba(0, 168, 255, 0.42),
+    0 8px 20px rgba(0, 102, 229, 0.18);
 }
 
-.btn-login:hover::before {
-  transform: translateX(140%);
+[data-theme='dark'] .btn-login:hover {
+  color: #7dd3fc;
+  box-shadow:
+    0 0 24px rgba(0, 168, 255, 0.56),
+    0 8px 22px rgba(0, 102, 229, 0.28);
+}
+
+.btn-login:hover::after {
+  animation-duration: 1.6s;
 }
 
 .btn-login:active {
@@ -1538,7 +1559,7 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   z-index: 2;
   color: #fff8d6;
   filter: drop-shadow(0 0 6px rgba(255, 240, 160, 0.85));
-  animation: premiumStarSpin 4.6s linear infinite;
+  animation: premiumStarSway 2.2s ease-in-out infinite;
   transform-origin: center;
   flex-shrink: 0;
 }
@@ -1587,7 +1608,7 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 }
 
 .btn-premium:hover .premium-star {
-  animation-duration: 1.4s;
+  animation-duration: 0.9s;
   filter: drop-shadow(0 0 10px rgba(255, 255, 220, 1));
 }
 
@@ -1595,9 +1616,9 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   transform: translateY(0) scale(0.97);
 }
 
-@keyframes premiumStarSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes premiumStarSway {
+  0%, 100% { transform: rotate(-16deg) scale(1); }
+  50% { transform: rotate(16deg) scale(1.06); }
 }
 
 @keyframes premiumShimmerSweep {
@@ -1628,6 +1649,7 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .btn-login::after,
   .btn-premium,
   .btn-premium::before,
   .premium-star,
