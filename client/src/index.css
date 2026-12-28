@@ -1441,83 +1441,7 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   }
 }
 
-/* ==================== NAVBAR: LOG IN (ORBITING BLUE BORDER) & PREMIUM VIP ANIMATIONS ==================== */
-@property --login-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes loginOrbitSpin {
-  0% { --login-angle: 0deg; }
-  100% { --login-angle: 360deg; }
-}
-
-.btn-login {
-  position: relative;
-  border: 0;
-  background: #ffffff;
-  color: #011c57;
-  box-shadow: 0 4px 14px rgba(0, 149, 255, 0.14);
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s ease,
-    color 0.24s ease;
-}
-
-[data-theme='dark'] .btn-login {
-  background: #011226;
-  color: #ffffff;
-  box-shadow: 0 4px 18px rgba(0, 168, 255, 0.2);
-}
-
-/* Orbiting electric-blue light travelling round-and-round ONLY along the rounded pill border */
-.btn-login::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 2.2px;
-  border-radius: 999px;
-  background: conic-gradient(
-    from var(--login-angle),
-    rgba(0, 168, 255, 0.22) 0deg,
-    rgba(0, 168, 255, 0.22) 220deg,
-    #0066e5 268deg,
-    #00a8ff 308deg,
-    #7dd3fc 338deg,
-    #e0f2ff 352deg,
-    #00a8ff 360deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: loginOrbitSpin 3.2s linear infinite;
-}
-
-.btn-login:hover {
-  transform: translateY(-2px) scale(1.035);
-  color: #0066e5;
-  box-shadow:
-    0 0 20px rgba(0, 168, 255, 0.42),
-    0 8px 20px rgba(0, 102, 229, 0.18);
-}
-
-[data-theme='dark'] .btn-login:hover {
-  color: #7dd3fc;
-  box-shadow:
-    0 0 24px rgba(0, 168, 255, 0.56),
-    0 8px 22px rgba(0, 102, 229, 0.28);
-}
-
-.btn-login:hover::after {
-  animation-duration: 1.6s;
-}
-
-.btn-login:active {
-  transform: translateY(0) scale(0.97);
-}
+/* ==================== NAVBAR: PREMIUM VIP ANIMATION (Log In kept simple) ==================== */
 
 /* VIP Premium button: rotating star + golden shimmer sweep + ambient aura + twinkling sparkles */
 .btn-premium {
@@ -1648,12 +1572,117 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   45%, 55% { transform: scale(1.25); opacity: 1; }
 }
 
+/* ==================== FLOATING BACK-TO-TOP CIRCLE BUTTON ==================== */
+.scroll-top-btn {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  color: #011c57;
+  box-shadow: 0 10px 26px rgba(1, 28, 87, 0.16), 0 0 14px rgba(0, 168, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 18px, 0) scale(0.72);
+  transition:
+    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s ease,
+    background 0.25s ease;
+}
+
+[data-theme='dark'] .scroll-top-btn {
+  background: rgba(1, 18, 38, 0.88);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 18px rgba(0, 168, 255, 0.28);
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scroll-top-ring .ring-track {
+  fill: none;
+  stroke: rgba(0, 168, 255, 0.18);
+  stroke-width: 2.6;
+}
+
+.scroll-top-ring .ring-progress {
+  fill: none;
+  stroke: url(#scrollTopGrad);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.scroll-top-icon {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease;
+}
+
+.scroll-top-btn:hover {
+  transform: translate3d(0, -4px, 0) scale(1.08);
+  box-shadow:
+    0 14px 32px rgba(0, 102, 229, 0.26),
+    0 0 22px rgba(0, 168, 255, 0.42),
+    0 0 14px rgba(255, 138, 0, 0.28);
+}
+
+.scroll-top-btn:hover .scroll-top-icon {
+  color: #00a8ff;
+  animation: arrowUpNudge 0.8s ease-in-out infinite;
+}
+
+.scroll-top-btn:active {
+  transform: translate3d(0, -1px, 0) scale(0.95);
+}
+
+@keyframes arrowUpNudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 640px) {
+  .scroll-top-btn {
+    right: 18px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .btn-login::after,
   .btn-premium,
   .btn-premium::before,
   .premium-star,
-  .premium-sparkle {
+  .premium-sparkle,
+  .scroll-top-btn:hover .scroll-top-icon {
     animation: none !important;
+  }
+  .scroll-top-btn {
+    transition: opacity 0.2s ease;
   }
 }

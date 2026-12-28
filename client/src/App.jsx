@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Zap, CheckCircle2, X } from 'lucide-react';
+import { Zap, CheckCircle2, X, ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar.jsx';
 import { FloatingBadge } from './components/FloatingBadge.jsx';
 import { ExploreSection } from './components/ExploreSection.jsx';
@@ -71,6 +71,27 @@ export default function App() {
 
   // Toast
   const [toast, setToast] = useState('');
+
+  // Floating Back-to-Top button visibility + scroll progress (0..1)
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      setShowScrollTop(y > 360);
+      setScrollProgress(Math.min(1, Math.max(0, y / maxScroll)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  function handleScrollTop() {
+    setActiveNav('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -322,6 +343,36 @@ export default function App() {
           }}
         />
       )}
+
+      {/* Floating Back-to-Top Circle Button with Scroll Progress Ring */}
+      <button
+        type="button"
+        className={`scroll-top-btn ${showScrollTop ? 'is-visible' : ''}`}
+        onClick={handleScrollTop}
+        aria-label="Back to top"
+        title="Back to Hero"
+      >
+        <svg className="scroll-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#00A8FF" />
+              <stop offset="100%" stopColor="#FF9E00" />
+            </linearGradient>
+          </defs>
+          <circle className="ring-track" cx="24" cy="24" r="21" />
+          <circle
+            className="ring-progress"
+            cx="24"
+            cy="24"
+            r="21"
+            style={{
+              strokeDasharray: 131.95,
+              strokeDashoffset: 131.95 * (1 - scrollProgress),
+            }}
+          />
+        </svg>
+        <ArrowUp size={20} strokeWidth={2.6} className="scroll-top-icon" />
+      </button>
 
       {toast && (
         <div className="toast-banner" role="status">
