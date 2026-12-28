@@ -25,7 +25,7 @@ function TabIcon({ type, active }) {
         size={21}
         strokeWidth={2.2}
         className={active ? 'tab-icon-crown-active' : 'tab-icon-inactive'}
-        fill={active ? '#F98513' : 'none'}
+        fill={active ? '#FF9E00' : 'none'}
       />
     );
   }
