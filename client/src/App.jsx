@@ -1,0 +1,297 @@
+import React, { useEffect, useState } from 'react';
+import { Zap, CheckCircle2, X } from 'lucide-react';
+import { Navbar } from './components/Navbar.jsx';
+import { FloatingBadge } from './components/FloatingBadge.jsx';
+import { ExploreSection } from './components/ExploreSection.jsx';
+import { BattleArenaSection } from './components/BattleArenaSection.jsx';
+import { FounderSection } from './components/FounderSection.jsx';
+import { IndiaAnalyticsSection } from './components/IndiaAnalyticsSection.jsx';
+import {
+  AuthModal,
+  FeatureModal,
+  FeedbackModal,
+  PremiumModal,
+  AboutModal,
+} from './components/Modals.jsx';
+import { apiRequest, FALLBACK_FEATURES } from './api.js';
+
+const POSITION_MAP = {
+  '7problems': 'pos-problems',
+  'battle-arena': 'pos-battle',
+  'coding-battles': 'pos-coding',
+  course: 'pos-course',
+  '7jobs': 'pos-jobs',
+  '7community': 'pos-community',
+};
+
+export default function App() {
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('7ca_theme');
+    return saved === 'dark' ? 'dark' : 'light';
+  });
+  const [features, setFeatures] = useState(FALLBACK_FEATURES);
+  const [user, setUser] = useState(null);
+  const [activeNav, setActiveNav] = useState('home');
+
+  // Modals
+  const [authMode, setAuthMode] = useState(null); // 'login' | 'register' | null
+  const [selectedFeature, setSelectedFeature] = useState(null);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [showPremium, setShowPremium] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
+
+  // Toast
+  const [toast, setToast] = useState('');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('7ca_theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    // Load features from Express / MongoDB backend (gracefully falls back if server isn't running)
+    apiRequest('/arena/features')
+      .then((data) => {
+        if (Array.isArray(data.features) && data.features.length > 0) {
+          setFeatures(data.features);
+        }
+      })
+      .catch(() => {
+        // Keep exact default features when previewing frontend standalone
+      });
+
+    // Restore logged-in session if JWT exists
+    const token = localStorage.getItem('7ca_token');
+    if (token) {
+      apiRequest('/auth/me')
+        .then((data) => setUser(data.user))
+        .catch(() => localStorage.removeItem('7ca_token'));
+    }
+  }, []);
+
+  function notify(msg) {
+    setToast(msg);
+    setTimeout(() => {
+      setToast((prev) => (prev === msg ? '' : prev));
+    }, 3800);
+  }
+
+  function handleToggleTheme() {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }
+
+  function handleNavClick(id) {
+    setActiveNav(id);
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (id === 'explore') {
+      const el = document.getElementById('explore');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+    if (id === 'battle-arena') {
+      const el = document.getElementById('battle-arena');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+    if (id === 'about') {
+      const el = document.getElementById('about-founder');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+    if (id === 'feedback') {
+      setShowFeedback(true);
+    }
+  }
+
+  function handleAuthSuccess(loggedUser, storage) {
+    setUser(loggedUser);
+    notify(
+      `Welcome, ${loggedUser.fullName}! Signed in (${storage === 'mongodb' ? 'MongoDB' : 'Demo API'}).`
+    );
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('7ca_token');
+    setUser(null);
+    notify('You have been logged out.');
+  }
+
+  return (
+    <div className="app-shell" id="top">
+      <Navbar
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onOpenAuth={(mode) => setAuthMode(mode)}
+        onOpenPremium={() => setShowPremium(true)}
+        onNavClick={handleNavClick}
+        user={user}
+        onLogout={handleLogout}
+        activeNav={activeNav}
+      />
+
+      <main className="hero-section">
+        {/* Seamless Light & Dark arena artwork layers */}
+        <div className="hero-art-stage" aria-hidden="true">
+          <img
+            src="/hero-light.jpg"
+            alt=""
+            className={`hero-bg-img hero-bg-light ${theme === 'light' ? 'is-visible' : ''}`}
+          />
+          <img
+            src="/hero-dark.jpg"
+            alt=""
+            className={`hero-bg-img hero-bg-dark ${theme === 'dark' ? 'is-visible' : ''}`}
+          />
+          <div className="hero-left-fade" />
+        </div>
+
+        <div className="hero-container">
+          {/* Left Hero Typography & CTA */}
+          <div className="hero-copy">
+            <p className="hero-eyebrow">
+              WELCOME TO <span className="eyebrow-brand">7CODEARENA</span>
+            </p>
+
+            <h1 className="hero-headline">
+              <span className="headline-line-1">Step into the</span>
+              <span className="headline-line-2">
+                <span className="universe-gradient">7-Universe</span>
+                <span className="universe-cursor">_</span>
+              </span>
+            </h1>
+
+            <p className="hero-description">
+              <strong>7CodeArena</strong> is the one-stop for developers. Our mission is
+              to help you evolve and land your dream legacy.
+            </p>
+
+            <p className="hero-tagline">
+              <span className="tagline-blue">BATTLE TODAY</span>
+              <span className="tagline-sep">|</span>
+              <span className="tagline-orange">HIRED TOMORROW</span>
+            </p>
+
+            <div className="hero-cta-wrap">
+              <button
+                type="button"
+                className="btn-create-account"
+                onClick={() => setAuthMode('register')}
+              >
+                <span className="cta-shadow-layer" aria-hidden="true" />
+                <span className="cta-face">
+                  <Zap size={24} fill="currentColor" strokeWidth={1.6} className="cta-bolt" />
+                  <span className="cta-text">Create Account</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right Floating Interactive Badges positioned around the Arena illustration */}
+          <div className="hero-badges-layer" aria-label="7CodeArena ecosystem features">
+            {features.map((feature) => (
+              <FloatingBadge
+                key={feature.slug}
+                feature={feature}
+                positionClass={POSITION_MAP[feature.slug] || ''}
+                onSelect={(f) => setSelectedFeature(f)}
+              />
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* 2nd Page — EXPLORE Section */}
+      <ExploreSection
+        theme={theme}
+        onExploreClick={() => {
+          const coding = features.find((f) => f.slug === 'coding-battles') || features[2];
+          setSelectedFeature(coding);
+        }}
+        onPracticeClick={() => {
+          const problems = features.find((f) => f.slug === '7problems') || features[0];
+          setSelectedFeature(problems);
+        }}
+      />
+
+      {/* 3rd Page — Battle/Arena Showcase Section */}
+      <BattleArenaSection
+        onLoginClick={() => setAuthMode(user ? 'register' : 'login')}
+        onLaunchBattle={() => {
+          const battle = features.find((f) => f.slug === 'battle-arena') || features[1];
+          setSelectedFeature(battle);
+        }}
+      />
+
+      {/* 4th Page — Founder Insights / Partnerships / Team Recognition */}
+      <FounderSection onActionClick={(msg) => notify(msg)} />
+
+      {/* 5th Page — 7CodeArena Users Across India Analytics */}
+      <IndiaAnalyticsSection theme={theme} />
+
+      {/* Modals */}
+      {authMode && (
+        <AuthModal
+          mode={authMode}
+          onClose={() => setAuthMode(null)}
+          onSwitchMode={(next) => setAuthMode(next)}
+          onSuccess={handleAuthSuccess}
+        />
+      )}
+
+      {selectedFeature && (
+        <FeatureModal
+          feature={selectedFeature}
+          onClose={() => setSelectedFeature(null)}
+          onGetStarted={() => {
+            setSelectedFeature(null);
+            setAuthMode('register');
+          }}
+        />
+      )}
+
+      {showFeedback && (
+        <FeedbackModal onClose={() => setShowFeedback(false)} />
+      )}
+
+      {showPremium && (
+        <PremiumModal
+          onClose={() => setShowPremium(false)}
+          onSelectPlan={(plan) => {
+            setShowPremium(false);
+            notify(`${plan.name} selected! Create an account to activate.`);
+            setAuthMode('register');
+          }}
+        />
+      )}
+
+      {showAbout && (
+        <AboutModal
+          onClose={() => setShowAbout(false)}
+          onGetStarted={() => {
+            setShowAbout(false);
+            setAuthMode('register');
+          }}
+        />
+      )}
+
+      {toast && (
+        <div className="toast-banner" role="status">
+          <CheckCircle2 size={18} />
+          <span>{toast}</span>
+          <button type="button" onClick={() => setToast('')} aria-label="Dismiss notification">
+            <X size={15} />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

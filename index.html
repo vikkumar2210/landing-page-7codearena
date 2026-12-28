@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7CodeArena | Connect, Conquer, Create</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Brand Logo -->
+      <a href="#" class="brand" aria-label="7CodeArena Home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ringBlue" x1="8" y1="8" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="50%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#1d4ed8" />
+              </linearGradient>
+              <linearGradient id="ringGold" x1="18" y1="20" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="55%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#ea580c" />
+              </linearGradient>
+              <linearGradient id="sevenGrad" x1="10" y1="10" x2="40" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#1e40af" />
+              </linearGradient>
+            </defs>
+            <!-- Outer blue arc -->
+            <path
+              d="M44 13.5C38.5 9.2 31.1 7.6 24 9.5C13.6 12.2 6.8 22.4 8.6 33.1C9.2 36.8 10.8 40.2 13.2 43"
+              stroke="url(#ringBlue)"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+            <!-- Inner white halo cutout -->
+            <circle cx="32" cy="33" r="18" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" />
+            <!-- Gold swoosh C/A arc -->
+            <path
+              d="M46.5 23.5C52.2 29.8 52.8 39.6 47.4 46.6C41.8 53.9 31.4 55.6 23.7 50.6C17.2 46.4 14.3 38.4 16.5 31.2"
+              stroke="url(#ringGold)"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <!-- Stylized 7 -->
+            <path
+              d="M17 17H39L24.5 47"
+              stroke="url(#sevenGrad)"
+              stroke-width="6.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Stylized A crossbar inside gold arc -->
+            <path
+              d="M31.5 41L38.5 26L45 41"
+              stroke="#1d4ed8"
+              stroke-width="4.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M33.8 36.5H42.6"
+              stroke="#f59e0b"
+              stroke-width="3.6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">
+            <span class="brand-dark">7CODE</span><span class="brand-teal">ARENA</span>
+          </div>
+          <div class="brand-sub">PRIVATE LIMITED</div>
+        </div>
+      </a>
+
+      <!-- Mobile menu toggle -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Navigation Links & Actions -->
+      <nav class="nav-right" id="navRight">
+        <ul class="nav-links">
+          <li><a href="#explore" data-modal-trigger="Explore 7CodeArena" data-modal-desc="Discover coding battles, structured courses, curated problems, tech jobs, and developer communities all in one universe.">Explore</a></li>
+          <li><a href="#arena" data-modal-trigger="Battle / Arena" data-modal-desc="Challenge developers worldwide in real-time 1v1 and tournament coding battles. Climb the leaderboard and earn rewards.">Battle/Arena</a></li>
+          <li><a href="#about" data-modal-trigger="About 7CodeArena" data-modal-desc="7CodeArena Private Limited is the one-stop ecosystem helping developers sharpen their craft, compete fearlessly, and land their dream legacy.">About Us</a></li>
+          <li><a href="#feedback" data-modal-trigger="Send Feedback" data-modal-desc="We love hearing from our community! Share your thoughts, feature requests, or bug reports to help shape the 7-Universe.">Feedback</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn-login" id="loginBtn" type="button">Log In</button>
+          <button class="btn-premium" id="premiumBtn" type="button">
+            <svg class="star-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>Premium</span>
+          </button>
+          <button class="btn-theme" id="themeToggle" type="button" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+            <!-- Moon icon -->
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+            <!-- Sun icon -->
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <!-- Floating Translucent Glass Bubbles -->
+    <div class="bubbles-layer" aria-hidden="true">
+      <div class="bubble b1"></div>
+      <div class="bubble b2"></div>
+      <div class="bubble b3"></div>
+      <div class="bubble b4"></div>
+      <div class="bubble b5"></div>
+      <div class="bubble b6"></div>
+      <div class="bubble b7"></div>
+    </div>
+
+    <div class="hero-container">
+      <!-- Left Column: Copy & CTA -->
+      <section class="hero-content">
+        <p class="eyebrow">
+          <span>WELCOME TO</span> <strong>7CODEARENA</strong>
+        </p>
+
+        <h1 class="hero-title">
+          Step into the<br />
+          <span class="title-accent">7-Universe</span><span class="cursor-block" aria-hidden="true"></span>
+        </h1>
+
+        <p class="hero-description">
+          <strong>7CodeArena</strong> is the one-stop for developers. Our mission is
+          to help you evolve and land your dream legacy.
+        </p>
+
+        <p class="hero-tagline">BATTLE TODAY | HIRED TOMORROW</p>
+
+        <button class="btn-cta" id="createAccountBtn" type="button">
+          <svg class="bolt-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+          </svg>
+          <span>Create Account</span>
+        </button>
+      </section>
+
+      <!-- Right Column: 3D Laptop on Pedestal + Floating Badge Cards -->
+      <section class="hero-visual" aria-label="7CodeArena Platform Ecosystem">
+        <!-- Ambient glow behind laptop -->
+        <div class="visual-glow" aria-hidden="true"></div>
+
+        <!-- 3D Pedestal & Laptop Assembly -->
+        <div class="laptop-stage">
+          <!-- Lavender 3D circular pedestal -->
+          <div class="pedestal" aria-hidden="true">
+            <div class="pedestal-shadow"></div>
+            <div class="pedestal-side"></div>
+            <div class="pedestal-top">
+              <div class="laptop-contact-shadow"></div>
+            </div>
+          </div>
+
+          <!-- 3D Laptop -->
+          <div class="laptop">
+            <!-- Screen Lid -->
+            <div class="laptop-lid">
+              <div class="laptop-lid-edge"></div>
+              <div class="laptop-bezel">
+                <div class="webcam"></div>
+                <div class="laptop-screen">
+                  <img
+                    src="assets/hero-screen.jpg"
+                    alt="Developer wearing 7CA hoodie facing golden trophy and coding flags at sunset"
+                    class="screen-art"
+                  />
+                  <div class="screen-glare" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aluminum Base / Keyboard Deck -->
+            <div class="laptop-base-wrapper" aria-hidden="true">
+              <div class="laptop-hinge"></div>
+              <div class="laptop-deck">
+                <div class="keyboard-well">
+                  <div class="key-row r1"></div>
+                  <div class="key-row r2"></div>
+                  <div class="key-row r3"></div>
+                  <div class="key-row r4"></div>
+                  <div class="key-row r5"></div>
+                </div>
+                <div class="trackpad"></div>
+              </div>
+              <div class="laptop-front-edge">
+                <div class="front-notch"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Feature Badge Cards -->
+        <!-- 1. 7Coding Battles -->
+        <button
+          class="feature-card card-purple card-battles"
+          type="button"
+          data-modal-trigger="7Coding Battles"
+          data-modal-desc="Compete head-to-head in timed algorithmic duels, debug races, and global coding tournaments."
+        >
+          <div class="card-icon icon-purple">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="8 7 3 12 8 17" />
+              <polyline points="16 7 21 12 16 17" />
+              <line x1="14" y1="4" x2="10" y2="20" />
+            </svg>
+          </div>
+          <span class="card-title">7Coding</span>
+          <span class="card-sub">Battles</span>
+        </button>
+
+        <!-- 2. 7Course (Learn) -->
+        <button
+          class="feature-card card-blue card-course"
+          type="button"
+          data-modal-trigger="7Course (Learn)"
+          data-modal-desc="Master DSA, full-stack development, system design, and AI engineering through interactive tracks."
+        >
+          <div class="card-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 0 0-2 1 2 2 0 0 0-2-1H3.5A1.5 1.5 0 0 1 2 18.5z" />
+              <line x1="12" y1="4" x2="12" y2="21" />
+            </svg>
+          </div>
+          <span class="card-title">7Course</span>
+          <span class="card-sub">(Learn)</span>
+        </button>
+
+        <!-- 3. 7Jobs (Get Hired) -->
+        <button
+          class="feature-card card-purple card-jobs"
+          type="button"
+          data-modal-trigger="7Jobs (Get Hired)"
+          data-modal-desc="Showcase your arena rank and verified skills directly to top hiring teams and startups."
+        >
+          <div class="card-icon icon-purple">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2.5" ry="2.5" />
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              <path d="M2 13h20" />
+            </svg>
+          </div>
+          <span class="card-title">7Jobs</span>
+          <span class="card-sub">(Get Hired)</span>
+        </button>
+
+        <!-- 4. 7Community (Connect) -->
+        <button
+          class="feature-card card-blue card-community"
+          type="button"
+          data-modal-trigger="7Community (Connect)"
+          data-modal-desc="Connect with builders, mentors, and competitive programmers across guilds and study rooms."
+        >
+          <div class="card-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.2" />
+              <path d="M6.8 19a5.2 5.2 0 0 1 10.4 0" />
+              <circle cx="5.2" cy="9.8" r="2.2" />
+              <path d="M2.2 18a3.4 3.4 0 0 1 3.5-3" />
+              <circle cx="18.8" cy="9.8" r="2.2" />
+              <path d="M21.8 18a3.4 3.4 0 0 0-3.5-3" />
+            </svg>
+          </div>
+          <span class="card-title">7Community</span>
+          <span class="card-sub">(Connect)</span>
+        </button>
+
+        <!-- 5. Battle/Arena (Compete) -->
+        <button
+          class="feature-card card-orange card-arena"
+          type="button"
+          data-modal-trigger="Battle/Arena (Compete)"
+          data-modal-desc="Enter seasonal arena championships, solve live challenges under pressure, and claim the trophy."
+        >
+          <div class="card-icon icon-orange">
+            <svg viewBox="0 0 24 24" width="31" height="31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </div>
+          <span class="card-title">Battle/Arena</span>
+          <span class="card-sub">(Compete)</span>
+        </button>
+
+        <!-- 6. 7Problems (Practice) -->
+        <button
+          class="feature-card card-blue card-problems"
+          type="button"
+          data-modal-trigger="7Problems (Practice)"
+          data-modal-desc="Sharpen problem-solving speed across thousands of curated easy, medium, and hard coding problems."
+        >
+          <div class="card-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 12 12 17 22 12" />
+              <polyline points="2 17 12 22 22 17" />
+            </svg>
+          </div>
+          <span class="card-title">7Problems</span>
+          <span class="card-sub">(Practice)</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Reusable Interactive Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-badge" id="modalBadge">7CODEARENA</div>
+      <h2 class="modal-title" id="modalTitle">Welcome to 7CodeArena</h2>
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <form class="modal-form" id="modalForm" hidden>
+        <div class="form-group" id="nameGroup" hidden>
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Alex Mercer" />
+        </div>
+        <div class="form-group">
+          <label for="emailInput">Email Address</label>
+          <input type="email" id="emailInput" placeholder="dev@7codearena.com" required />
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="modal-submit" id="modalSubmitBtn">Continue</button>
+      </form>
+
+      <div class="modal-footer-actions" id="modalInfoActions" hidden>
+        <button type="button" class="modal-submit" id="modalActionBtn">Join Free</button>
+      </div>
+      <p class="modal-status" id="modalStatus" hidden></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

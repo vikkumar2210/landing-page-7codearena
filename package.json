@@ -1,0 +1,13 @@
+{
+  "name": "7codearena-mern",
+  "version": "1.0.0",
+  "description": "7CodeArena MERN Stack Landing Page & API (Light & Dark Mode)",
+  "private": true,
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "start": "npm --prefix server start"
+  }
+}

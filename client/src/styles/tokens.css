@@ -1,0 +1,172 @@
+/* =========================================================
+   7CODEARENA — OFFICIAL BRAND COLOR SPECIFICATION SYSTEM
+   ========================================================= */
+:root {
+  /* Blue Scale (Official) */
+  --blue-100: #e0f2ff;
+  --blue-200: #bae6fd;
+  --blue-300: #7dd3fc;
+  --blue-400: #38bdf8;
+  --blue-500: #00a8ff; /* Electric Sky Blue — Primary Action */
+  --blue-600: #0284c7;
+  --blue-700: #0047ab; /* Deep Royal Blue — Primary Anchor */
+  --blue-800: #075985;
+  --blue-900: #0a2540; /* Deep Brand Navy — High-Contrast Ink */
+
+  /* Orange Scale (Official) */
+  --orange-100: #fff1e6;
+  --orange-200: #ffe3cc;
+  --orange-300: #ffcc80;
+  --orange-400: #ffb74d;
+  --orange-500: #ff9e00; /* Vibrant Golden Orange */
+  --orange-600: #f57c00;
+  --orange-700: #e65100; /* Deep Burnt Orange (light mode only) */
+  --orange-800: #c63b00;
+  --orange-900: #631b00;
+
+  /* Typography & Layout */
+  --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --header-height: 78px;
+  --container-max: 1480px;
+}
+
+/* Light Mode — Crisp, authoritative, balanced Blue & Orange */
+:root,
+[data-theme='light'] {
+  --bg-page: #ffffff;
+  --bg-section-dark: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-surface: #f4f7fb;
+  --bg-surface-alt: var(--blue-100);
+  --bg-card: rgba(255, 255, 255, 0.78);
+  --bg-card-inner: rgba(255, 255, 255, 0.82);
+  --bg-tint-blue: var(--blue-100);
+  --bg-tint-orange: var(--orange-100);
+
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-bg-hover: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(10, 37, 64, 0.11);
+  --glass-border-blue: var(--blue-500);
+  --glass-border-orange: var(--orange-600);
+  --glass-shadow: 0 8px 26px rgba(10, 37, 64, 0.05), 0 1px 2px rgba(10, 37, 64, 0.04);
+  --glass-shadow-hover-blue: 0 14px 34px rgba(0, 71, 171, 0.1), 0 0 0 1px rgba(0, 168, 255, 0.25);
+  --glass-shadow-hover-orange: 0 14px 34px rgba(230, 81, 0, 0.1), 0 0 0 1px rgba(255, 158, 0, 0.28);
+
+  --border-header: rgba(10, 37, 64, 0.08);
+  --border-subtle: rgba(10, 37, 64, 0.09);
+  --border-strong: rgba(10, 37, 64, 0.16);
+
+  --text-primary: var(--blue-900);
+  --text-secondary: #334e68;
+  --text-muted: #627d98;
+  --text-inverse: #ffffff;
+
+  --brand-navy: var(--blue-900);
+  --brand-blue: var(--blue-500);
+  --brand-blue-deep: var(--blue-700);
+  --brand-blue-mid: var(--blue-600);
+  --brand-blue-soft: var(--blue-100);
+  --brand-orange: var(--orange-600);
+  --brand-orange-bright: var(--orange-500);
+  --brand-orange-deep: var(--orange-700);
+  --brand-orange-soft: var(--orange-100);
+
+  --nav-link: var(--blue-900);
+  --nav-link-hover: var(--blue-700);
+
+  --login-bg: #ffffff;
+  --login-text: var(--blue-900);
+  --login-border: var(--blue-500);
+
+  --toggle-bg: #ffffff;
+  --toggle-border: var(--blue-200);
+  --toggle-icon: var(--blue-900);
+
+  --card-blue: var(--blue-500);
+  --card-orange: var(--orange-600);
+  --card-shadow-blue: 0 10px 26px rgba(10, 37, 64, 0.08), 0 2px 6px rgba(0, 71, 171, 0.08);
+  --card-shadow-orange: 0 10px 26px rgba(10, 37, 64, 0.08), 0 2px 6px rgba(230, 81, 0, 0.08);
+
+  --hero-gradient: linear-gradient(96deg, var(--blue-500) 0%, var(--blue-700) 40%, var(--orange-500) 68%, var(--orange-700) 100%);
+  --split-border: linear-gradient(95deg, var(--blue-500) 0%, var(--blue-700) 36%, var(--orange-500) 72%, var(--orange-700) 100%);
+  --split-border-soft: linear-gradient(110deg, var(--orange-400) 0%, var(--orange-200) 38%, var(--blue-200) 68%, var(--blue-500) 100%);
+  --hero-art-bg: #ffffff;
+
+  --btn-blue-grad: linear-gradient(180deg, var(--blue-500) 0%, var(--blue-600) 45%, var(--blue-700) 100%);
+  --btn-orange-grad: linear-gradient(180deg, var(--orange-500) 0%, var(--orange-600) 100%);
+  --btn-orange-edge: linear-gradient(135deg, var(--orange-400) 0%, var(--orange-500) 55%, var(--orange-700) 100%);
+
+  --shadow-card: 0 14px 34px rgba(10, 37, 64, 0.07), 0 2px 8px rgba(10, 37, 64, 0.04);
+  --shadow-elevated: 0 20px 44px rgba(10, 37, 64, 0.12);
+}
+
+/* Dark Mode — Deep Brand Navy (#0A2540) with Golden Orange (#FF9E00) per official guidelines
+   (No overused Deep Burnt Orange #E65100 on dark backgrounds!) */
+[data-theme='dark'] {
+  --bg-page: #030f1b;
+  --bg-section-dark: #030f1b;
+  --bg-header: rgba(3, 15, 27, 0.84);
+  --bg-surface: #0a2540;
+  --bg-surface-alt: #0c2e4e;
+  --bg-card: rgba(10, 37, 64, 0.56);
+  --bg-card-inner: rgba(10, 37, 64, 0.58);
+  --bg-tint-blue: rgba(0, 168, 255, 0.14);
+  --bg-tint-orange: rgba(255, 158, 0, 0.14);
+
+  --glass-bg: rgba(10, 37, 64, 0.52);
+  --glass-bg-hover: rgba(10, 37, 64, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-border-blue: var(--blue-500);
+  --glass-border-orange: var(--orange-500);
+  --glass-shadow: 0 12px 32px rgba(2, 10, 22, 0.36);
+  --glass-shadow-hover-blue: 0 16px 38px rgba(0, 168, 255, 0.16), 0 0 0 1px rgba(0, 168, 255, 0.35);
+  --glass-shadow-hover-orange: 0 16px 38px rgba(255, 158, 0, 0.16), 0 0 0 1px rgba(255, 158, 0, 0.35);
+
+  --border-header: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0a2540;
+
+  --brand-navy: #f8fbff;
+  --brand-blue: var(--blue-400);
+  --brand-blue-deep: var(--blue-500);
+  --brand-blue-mid: var(--blue-500);
+  --brand-blue-soft: rgba(0, 168, 255, 0.16);
+  --brand-orange: var(--orange-500); /* Golden Orange on dark — high contrast */
+  --brand-orange-bright: var(--orange-400);
+  --brand-orange-deep: var(--orange-600);
+  --brand-orange-soft: rgba(255, 158, 0, 0.16);
+
+  --nav-link: #f1f7ff;
+  --nav-link-hover: var(--blue-400);
+
+  --login-bg: rgba(10, 37, 64, 0.9);
+  --login-text: #f8fbff;
+  --login-border: var(--blue-500);
+
+  --toggle-bg: rgba(10, 37, 64, 0.95);
+  --toggle-border: rgba(125, 211, 252, 0.32);
+  --toggle-icon: #f8fbff;
+
+  --card-blue: var(--blue-400);
+  --card-orange: var(--orange-500);
+  --card-shadow-blue: 0 12px 28px rgba(0, 14, 28, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.16);
+  --card-shadow-orange: 0 12px 28px rgba(0, 14, 28, 0.45), 0 0 0 1px rgba(255, 158, 0, 0.18);
+
+  --hero-gradient: linear-gradient(96deg, var(--blue-300) 0%, var(--blue-500) 40%, var(--orange-400) 68%, var(--orange-500) 100%);
+  --split-border: linear-gradient(95deg, var(--blue-500) 0%, var(--blue-400) 42%, var(--orange-400) 74%, var(--orange-500) 100%);
+  --split-border-soft: linear-gradient(110deg, var(--orange-400) 0%, var(--orange-500) 38%, var(--blue-500) 72%, var(--blue-400) 100%);
+  --hero-art-bg: #030f1b;
+
+  --btn-blue-grad: linear-gradient(180deg, var(--blue-500) 0%, var(--blue-600) 48%, var(--blue-700) 100%);
+  --btn-orange-grad: linear-gradient(180deg, var(--orange-400) 0%, var(--orange-500) 100%);
+  --btn-orange-edge: linear-gradient(135deg, var(--orange-400) 0%, var(--orange-500) 65%, var(--orange-600) 100%);
+
+  --shadow-card: 0 18px 40px rgba(2, 12, 24, 0.5);
+  --shadow-elevated: 0 24px 52px rgba(2, 12, 24, 0.62);
+}
