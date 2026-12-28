@@ -359,8 +359,9 @@ export default function App() {
         <svg className="scroll-top-ring" viewBox="0 0 48 48" aria-hidden="true">
           <defs>
             <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00A8FF" />
-              <stop offset="100%" stopColor="#FF9E00" />
+              <stop offset="0%" stopColor="#39AEA9" />
+              <stop offset="60%" stopColor="#A2D5AB" />
+              <stop offset="100%" stopColor="#E5EFC1" />
             </linearGradient>
           </defs>
           <circle className="ring-track" cx="24" cy="24" r="21" />
