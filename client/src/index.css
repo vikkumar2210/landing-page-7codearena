@@ -1805,10 +1805,390 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   .scroll-top-btn.is-visible,
   .scroll-top-shine::before,
   .st-glitter,
-  .scroll-top-btn:hover .scroll-top-icon {
+  .scroll-top-btn:hover .scroll-top-icon,
+  .state-blink-dot .dot-ping,
+  .state-blink-dot .dot-core {
     animation: none !important;
   }
   .scroll-top-btn {
     transition: opacity 0.2s ease;
+  }
+}
+
+/* ==================== PAGES 2, 3, 4, 5 — BORDERLESS CLEAN IPHONE GLASS (LIGHT & DARK) ==================== */
+:root {
+  --p-glass-bg: rgba(255, 255, 255, 0.56);
+  --p-glass-bg-soft: rgba(255, 255, 255, 0.44);
+  --p-glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --p-glass-border: 1px solid rgba(255, 255, 255, 0.85);
+  --p-glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(1, 28, 87, 0.04);
+  --p-glass-shadow: 0 18px 42px rgba(1, 28, 87, 0.08), 0 4px 12px rgba(0, 102, 229, 0.04);
+  --p-glass-shadow-hover: 0 24px 52px rgba(1, 28, 87, 0.12), 0 8px 20px rgba(0, 168, 255, 0.08);
+  --p-glass-blur: blur(26px) saturate(195%);
+}
+
+[data-theme='dark'] {
+  --p-glass-bg: rgba(4, 22, 46, 0.52);
+  --p-glass-bg-soft: rgba(6, 28, 56, 0.4);
+  --p-glass-bg-strong: rgba(6, 28, 56, 0.66);
+  --p-glass-border: 1px solid rgba(255, 255, 255, 0.14);
+  --p-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(0, 168, 255, 0.08);
+  --p-glass-shadow: 0 22px 50px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --p-glass-shadow-hover: 0 28px 60px rgba(0, 0, 0, 0.58), 0 8px 24px rgba(0, 168, 255, 0.14);
+  --p-glass-blur: blur(26px) saturate(185%);
+}
+
+/* Subtle ambient depth behind Pages 2-5 so frosted glass visibly refracts in Light & Dark modes */
+.explore-section {
+  background:
+    radial-gradient(ellipse 46% 52% at 14% 48%, rgba(0, 168, 255, 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 86% 52%, rgba(255, 138, 0, 0.1) 0%, transparent 72%);
+}
+
+.arena-section {
+  background:
+    radial-gradient(ellipse 48% 58% at 72% 50%, rgba(0, 168, 255, 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 48% at 22% 50%, rgba(255, 138, 0, 0.08) 0%, transparent 72%);
+}
+
+.founder-section {
+  background:
+    radial-gradient(ellipse 48% 56% at 20% 44%, rgba(0, 168, 255, 0.1) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 54% at 82% 58%, rgba(255, 138, 0, 0.09) 0%, transparent 72%);
+}
+
+.india-section {
+  background:
+    radial-gradient(ellipse 50% 52% at 18% 60%, rgba(0, 168, 255, 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 48% at 84% 42%, rgba(255, 138, 0, 0.1) 0%, transparent 72%);
+}
+
+[data-theme='dark'] .explore-section {
+  background:
+    radial-gradient(ellipse 48% 56% at 14% 48%, rgba(0, 168, 255, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 56% at 86% 52%, rgba(255, 138, 0, 0.13) 0%, transparent 72%);
+}
+
+[data-theme='dark'] .arena-section {
+  background:
+    radial-gradient(ellipse 48% 60% at 72% 50%, rgba(0, 168, 255, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 50% at 22% 50%, rgba(255, 138, 0, 0.11) 0%, transparent 72%);
+}
+
+[data-theme='dark'] .founder-section {
+  background:
+    radial-gradient(ellipse 48% 58% at 20% 44%, rgba(0, 168, 255, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 54% at 82% 58%, rgba(255, 138, 0, 0.11) 0%, transparent 72%);
+}
+
+[data-theme='dark'] .india-section {
+  background:
+    radial-gradient(ellipse 52% 54% at 18% 60%, rgba(0, 168, 255, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 84% 42%, rgba(255, 138, 0, 0.13) 0%, transparent 72%);
+}
+
+/* Remove ALL colored plate borders (::after rings + gradient padding frames) on Pages 2, 3, 4, 5 */
+.explore-card::after,
+.founder-card-outer::after,
+.india-banner-outer::after,
+.india-dash-outer::after,
+.top-state-outer::after,
+.metric-card-outer::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* PAGE 2 — EXPLORE (clean borderless frosted glass cards) */
+.explore-card,
+.explore-card-blue,
+.explore-card-orange,
+[data-theme='dark'] .explore-card-blue,
+[data-theme='dark'] .explore-card-orange {
+  background: var(--p-glass-bg);
+  -webkit-backdrop-filter: var(--p-glass-blur);
+  backdrop-filter: var(--p-glass-blur);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+.explore-card:hover {
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow-hover);
+}
+
+/* PAGE 3 — BATTLE/ARENA (clean glass frame + stat cards, no colored plate border) */
+.arena-card-frame {
+  padding: 6px;
+  border-radius: 38px;
+  background: var(--p-glass-bg);
+  -webkit-backdrop-filter: var(--p-glass-blur);
+  backdrop-filter: var(--p-glass-blur);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+.arena-card-frame:hover {
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow-hover);
+}
+
+.arena-card-inner {
+  border-radius: 32px;
+}
+
+.arena-stat-item {
+  background: var(--p-glass-bg);
+  -webkit-backdrop-filter: var(--p-glass-blur);
+  backdrop-filter: var(--p-glass-blur);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+.arena-stat-item:hover {
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow-hover);
+}
+
+/* PAGE 4 — FOUNDER INSIGHTS (clean glass panel, tabs, photo frame, badges & cards) */
+.founder-tab-pill {
+  background: var(--p-glass-bg);
+  -webkit-backdrop-filter: var(--p-glass-blur);
+  backdrop-filter: var(--p-glass-blur);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+.founder-tab-pill.is-active {
+  background: var(--grad-blue-btn);
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 26px rgba(0, 102, 229, 0.34);
+}
+
+.founder-card-outer {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.founder-card-inner {
+  border-radius: 38px;
+  background: var(--p-glass-bg);
+  -webkit-backdrop-filter: var(--p-glass-blur);
+  backdrop-filter: var(--p-glass-blur);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+.founder-photo-frame {
+  padding: 5px;
+  border-radius: 28px;
+  background: var(--p-glass-bg-strong);
+  -webkit-backdrop-filter: var(--p-glass-blur);
+  backdrop-filter: var(--p-glass-blur);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+.founder-divider {
+  background: linear-gradient(180deg, transparent 0%, rgba(125, 211, 252, 0.45) 50%, transparent 100%);
+}
+
+.social-tile,
+.alt-mini-card {
+  background: var(--p-glass-bg-soft);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), 0 8px 22px rgba(1, 28, 87, 0.08);
+}
+
+.nimcet-badge {
+  background: var(--p-glass-bg-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+/* PAGE 5 — INDIA ANALYTICS (clean glass banner, dashboard, top state, metric & highest box) */
+.india-banner-outer,
+.india-dash-outer,
+.top-state-outer,
+.metric-card-outer {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.india-banner-inner,
+.india-dash-inner {
+  border-radius: 30px;
+  background: var(--p-glass-bg);
+  -webkit-backdrop-filter: var(--p-glass-blur);
+  backdrop-filter: var(--p-glass-blur);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), var(--p-glass-shadow);
+}
+
+.top-state-inner,
+.metric-card-inner,
+.highest-box {
+  background: var(--p-glass-bg-soft);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), 0 10px 24px rgba(1, 28, 87, 0.08);
+}
+
+.exploring-pill {
+  background: var(--p-glass-bg-strong);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: var(--p-glass-border);
+  box-shadow: var(--p-glass-rim), 0 6px 18px rgba(1, 28, 87, 0.08);
+}
+
+.top5-row:hover,
+.top5-row.is-active {
+  background: var(--p-glass-bg-strong);
+  box-shadow: var(--p-glass-rim);
+}
+
+.india-col-divider {
+  background: linear-gradient(180deg, transparent 0%, rgba(125, 211, 252, 0.45) 50%, transparent 100%);
+}
+
+/* ==================== INDIA MAP BLINKING STATE DOTS (ALL 32 STATES & UTs) ==================== */
+.map-hotspot {
+  z-index: 2;
+}
+
+.map-hotspot:hover,
+.map-hotspot.is-selected {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.state-blink-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.state-blink-dot.is-hovered {
+  z-index: 20;
+}
+
+.state-blink-dot .dot-core {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1.5px rgba(0, 168, 255, 0.85),
+    0 0 8px rgba(0, 168, 255, 0.95);
+  animation: stateDotBlink 1.8s ease-in-out infinite;
+  animation-delay: var(--dot-delay, 0s);
+}
+
+.state-blink-dot .dot-ping {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.6px solid rgba(0, 168, 255, 0.9);
+  animation: statePingRing 2s ease-out infinite;
+  animation-delay: var(--dot-delay, 0s);
+  pointer-events: none;
+}
+
+/* Highlight Top Registered State (Bihar) in bright glowing orange */
+.state-blink-dot.is-top .dot-core {
+  width: 10px;
+  height: 10px;
+  background: #ffcf56;
+  box-shadow:
+    0 0 0 2px #ff6b00,
+    0 0 12px rgba(255, 138, 0, 1);
+}
+
+.state-blink-dot.is-top .dot-ping {
+  width: 14px;
+  height: 14px;
+  border-color: rgba(255, 138, 0, 0.95);
+  border-width: 2px;
+}
+
+.state-blink-dot:hover .dot-core,
+.state-blink-dot.is-hovered .dot-core {
+  transform: scale(1.4);
+  animation-play-state: paused;
+}
+
+.dot-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 11px;
+  border-radius: 10px;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  background: rgba(1, 20, 44, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.dot-tooltip strong {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.dot-tooltip small {
+  font-weight: 700;
+  color: #ffb74d;
+  font-size: 0.64rem;
+}
+
+@keyframes stateDotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.38; transform: scale(0.76); }
+}
+
+@keyframes statePingRing {
+  0% { transform: scale(0.7); opacity: 0.95; }
+  100% { transform: scale(2.35); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .founder-card-inner,
+  .india-banner-inner,
+  .india-dash-inner {
+    border-radius: 26px;
+  }
+  .state-blink-dot .dot-core {
+    width: 6px;
+    height: 6px;
+  }
+  .state-blink-dot.is-top .dot-core {
+    width: 8px;
+    height: 8px;
   }
 }

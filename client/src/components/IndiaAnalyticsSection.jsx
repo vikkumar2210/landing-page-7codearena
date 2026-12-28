@@ -29,6 +29,41 @@ const DEFAULT_REGIONAL = {
   },
 };
 
+const STATE_DOTS = [
+  { name: 'Jammu & Kashmir', left: 36, top: 9, delay: '0s' },
+  { name: 'Himachal Pradesh', left: 41, top: 18, delay: '0.35s' },
+  { name: 'Punjab', left: 35, top: 22, delay: '0.7s' },
+  { name: 'Uttarakhand', left: 47, top: 23, delay: '0.2s' },
+  { name: 'Haryana', left: 37, top: 28, delay: '1.05s' },
+  { name: 'Delhi', left: 40, top: 31, delay: '0.45s' },
+  { name: 'Rajasthan', left: 29, top: 36, delay: '0.9s' },
+  { name: 'Uttar Pradesh', left: 50, top: 35, delay: '0.15s' },
+  { name: 'Bihar', left: 66, top: 39, delay: '0s', topState: true },
+  { name: 'Sikkim', left: 75, top: 33, delay: '1.2s' },
+  { name: 'Arunachal Pradesh', left: 90, top: 28, delay: '0.6s' },
+  { name: 'Assam', left: 84, top: 35, delay: '1.1s' },
+  { name: 'Nagaland', left: 92, top: 35, delay: '0.3s' },
+  { name: 'Manipur', left: 91, top: 41, delay: '0.85s' },
+  { name: 'Mizoram', left: 88, top: 47, delay: '1.4s' },
+  { name: 'Tripura', left: 84, top: 45, delay: '0.5s' },
+  { name: 'Meghalaya', left: 81, top: 40, delay: '1.0s' },
+  { name: 'West Bengal', left: 72, top: 47, delay: '0.25s' },
+  { name: 'Jharkhand', left: 64, top: 47, delay: '0.75s' },
+  { name: 'Madhya Pradesh', left: 43, top: 47, delay: '1.3s' },
+  { name: 'Gujarat', left: 20, top: 50, delay: '0.4s' },
+  { name: 'Chhattisgarh', left: 55, top: 55, delay: '0.95s' },
+  { name: 'Odisha', left: 64, top: 57, delay: '0.1s' },
+  { name: 'Maharashtra', left: 35, top: 62, delay: '0.65s' },
+  { name: 'Telangana', left: 44, top: 66, delay: '1.25s' },
+  { name: 'Goa', left: 28, top: 74, delay: '0.55s' },
+  { name: 'Andhra Pradesh', left: 45, top: 75, delay: '1.15s' },
+  { name: 'Karnataka', left: 34, top: 77, delay: '0.35s' },
+  { name: 'Kerala', left: 35, top: 89, delay: '0.8s' },
+  { name: 'Tamil Nadu', left: 43, top: 88, delay: '1.45s' },
+  { name: 'Lakshadweep', left: 9, top: 78, delay: '0.95s' },
+  { name: 'Andaman & Nicobar', left: 81, top: 80, delay: '0.5s' },
+];
+
 const MAP_HOTSPOTS = [
   { name: 'Rajasthan', left: '16%', top: '26%', width: '18%', height: '16%' },
   { name: 'Delhi', left: '34%', top: '21%', width: '7%', height: '7%' },
@@ -72,6 +107,7 @@ export function IndiaAnalyticsSection({ theme }) {
   const isDark = theme === 'dark';
   const [data, setData] = useState(DEFAULT_REGIONAL);
   const [selectedState, setSelectedState] = useState('All India');
+  const [hoveredDot, setHoveredDot] = useState(null);
 
   useEffect(() => {
     apiRequest('/arena/regional-stats')
@@ -132,7 +168,13 @@ export function IndiaAnalyticsSection({ theme }) {
 
         <div className="india-dash-outer">
           <div className="india-dash-inner">
-            <div className="india-map-col" onMouseLeave={() => setSelectedState('All India')}>
+            <div
+              className="india-map-col"
+              onMouseLeave={() => {
+                setSelectedState('All India');
+                setHoveredDot(null);
+              }}
+            >
               <div className="india-map-stage">
                 <img
                   src={isDark ? '/india-map-dark.png' : '/india-map-light.png'}
@@ -152,6 +194,49 @@ export function IndiaAnalyticsSection({ theme }) {
                     title={`${spot.name} — ${formatNum(data.allStates[spot.name])} users`}
                   />
                 ))}
+
+                {/* Blinking state dots covering every state & UT across India */}
+                {STATE_DOTS.map((dot) => {
+                  const isTop = Boolean(dot.topState);
+                  const isHovered = hoveredDot === dot.name;
+                  const count = data.allStates[dot.name];
+                  return (
+                    <button
+                      key={dot.name}
+                      type="button"
+                      className={`state-blink-dot ${isTop ? 'is-top' : ''} ${isHovered ? 'is-hovered' : ''}`}
+                      style={{
+                        left: `${dot.left}%`,
+                        top: `${dot.top}%`,
+                        '--dot-delay': dot.delay,
+                      }}
+                      onMouseEnter={() => {
+                        setHoveredDot(dot.name);
+                        if (count !== undefined) setSelectedState(dot.name);
+                      }}
+                      onMouseLeave={() => setHoveredDot(null)}
+                      onFocus={() => {
+                        setHoveredDot(dot.name);
+                        if (count !== undefined) setSelectedState(dot.name);
+                      }}
+                      onBlur={() => setHoveredDot(null)}
+                      onClick={() => {
+                        setHoveredDot(dot.name);
+                        if (count !== undefined) setSelectedState(dot.name);
+                      }}
+                      aria-label={count !== undefined ? `${dot.name}: ${formatNum(count)} users` : dot.name}
+                    >
+                      <span className="dot-ping" aria-hidden="true" />
+                      <span className="dot-core" aria-hidden="true" />
+                      {isHovered && (
+                        <span className="dot-tooltip" role="tooltip">
+                          <strong>{dot.name}</strong>
+                          {count !== undefined && <small>{formatNum(count)} users</small>}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
