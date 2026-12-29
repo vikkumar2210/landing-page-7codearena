@@ -1,5 +1,5 @@
 import React from 'react';
-import { Rocket, Gamepad2, Compass, BarChart3, ArrowRight } from 'lucide-react';
+import { Rocket, Swords, Compass, Terminal, ArrowUpRight } from 'lucide-react';
 import { SectionBubbles } from './AmbientBubbles.jsx';
 
 export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
@@ -30,11 +30,10 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
         <div className="explore-grid">
           <article className="explore-card explore-card-blue explore-card-classic">
             <div className="card-pill-wrap">
-              <div className="card-pill pill-blue">
-                <span className="pill-rim" aria-hidden="true" />
+              <div className="card-pill pill-blue pill-glow-clean">
                 <span className="pill-face">
                   <span className="classic-pill-icon" aria-hidden="true">
-                    <Rocket size={16} className="pill-icon-rocket" strokeWidth={1.9} />
+                    <Rocket size={16} strokeWidth={1.8} />
                   </span>
                   <span>Ignite Your Experience</span>
                 </span>
@@ -51,21 +50,24 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
               </div>
 
               <button type="button" className="explore-cta-btn explore-cta-pro" onClick={onExploreClick}>
-                <Compass size={18} strokeWidth={2} className="explore-pro-icon" />
+                <Compass size={17} strokeWidth={1.85} className="explore-pro-icon" />
                 <span>Let&rsquo;s Explore</span>
-                <ArrowRight size={17} strokeWidth={2.2} className="explore-pro-arrow" />
+                <ArrowUpRight size={17} strokeWidth={2} className="explore-pro-arrow" />
               </button>
             </div>
           </article>
 
           <article className="explore-card explore-card-orange explore-card-classic">
             <div className="card-pill-wrap">
-              <div className="card-pill pill-orange">
+              <div className="card-pill pill-orange pill-glow-clean">
                 <span className="pill-face">
                   <span className="classic-pill-icon" aria-hidden="true">
-                    <Gamepad2 size={17} strokeWidth={1.9} className="pill-icon-gamepad" />
+                    <Swords size={16} strokeWidth={1.8} />
                   </span>
-                  <span>Live Battle Problems</span>
+                  <span className="pill-live-label">
+                    <span className="live-red-dot" aria-hidden="true" />
+                    Live Battle Problems
+                  </span>
                 </span>
               </div>
             </div>
@@ -94,9 +96,9 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
               </p>
 
               <button type="button" className="explore-cta-btn explore-cta-pro" onClick={onPracticeClick}>
-                <BarChart3 size={17} strokeWidth={2.2} className="explore-pro-icon" />
+                <Terminal size={17} strokeWidth={1.85} className="explore-pro-icon" />
                 <span>Let&rsquo;s Practice</span>
-                <ArrowRight size={17} strokeWidth={2.2} className="explore-pro-arrow" />
+                <ArrowUpRight size={17} strokeWidth={2} className="explore-pro-arrow" />
               </button>
             </div>
           </article>

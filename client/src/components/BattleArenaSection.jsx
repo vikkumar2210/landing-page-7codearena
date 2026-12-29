@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Code2, Gamepad2, Gem, Swords, Trophy, Briefcase } from 'lucide-react';
+import { Terminal, Swords, Gem, Trophy, Briefcase } from 'lucide-react';
 import { SectionBubbles } from './AmbientBubbles.jsx';
 
 const LIVE_POPUPS = [
@@ -70,7 +70,7 @@ export function BattleArenaSection({ onLaunchBattle }) {
               onClick={onLaunchBattle}
             >
               <span className="arena-stat-icon stat-blue">
-                <Code2 size={22} strokeWidth={1.9} />
+                <Terminal size={21} strokeWidth={1.85} />
               </span>
               <span className="arena-stat-text">
                 <strong>2+</strong>
@@ -86,7 +86,7 @@ export function BattleArenaSection({ onLaunchBattle }) {
               onClick={onLaunchBattle}
             >
               <span className="arena-stat-icon stat-orange">
-                <Gamepad2 size={22} strokeWidth={1.9} />
+                <Swords size={21} strokeWidth={1.85} />
               </span>
               <span className="arena-stat-text">
                 <strong className="live-word">

@@ -6915,3 +6915,108 @@ html {
   transform: scale(1.08);
   background: rgba(224, 242, 255, 0.34);
 }
+
+/* ==================== CLEAN GLOWING EXPLORE ICONS + NO EXTRA UNDER-COLOR + BLINKING RED LIVE DOT ==================== */
+.explore-card-classic .pill-rim {
+  display: none !important;
+}
+
+.explore-card-classic .pill-glow-clean .pill-face {
+  box-shadow:
+    0 0 22px rgba(0, 168, 255, 0.42),
+    0 0 8px rgba(125, 211, 252, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48) !important;
+  border: 1px solid rgba(186, 230, 253, 0.78) !important;
+  transition: box-shadow 0.25s ease, transform 0.25s ease !important;
+}
+
+.explore-card-classic:hover .pill-glow-clean .pill-face {
+  box-shadow:
+    0 0 30px rgba(56, 189, 248, 0.62),
+    0 0 12px rgba(224, 242, 255, 0.5),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62) !important;
+}
+
+.explore-card-classic .classic-pill-icon {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  box-shadow:
+    0 0 14px rgba(125, 211, 252, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.explore-card-classic .classic-pill-icon svg {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+}
+
+/* Remove extra colored rim/glow underneath Explore cards */
+.explore-card-classic::after,
+.explore-card-classic::before {
+  display: none !important;
+}
+
+.explore-card-classic {
+  box-shadow: var(--b-glass-rim), 0 14px 34px rgba(10, 37, 64, 0.1) !important;
+}
+
+[data-theme='dark'] .explore-card-classic {
+  box-shadow: var(--b-glass-rim), 0 18px 42px rgba(2, 11, 24, 0.52) !important;
+}
+
+.pill-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Crisp blinking RED LIVE indicator dot */
+.live-red-dot {
+  position: relative;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff2b2b;
+  box-shadow: 0 0 8px rgba(255, 43, 43, 0.95), 0 0 14px rgba(255, 43, 43, 0.65);
+  animation: liveRedBlink 1.15s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.live-red-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 59, 59, 0.9);
+  animation: liveRedPing 1.15s ease-out infinite;
+}
+
+@keyframes liveRedBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.42; transform: scale(0.86); }
+}
+
+@keyframes liveRedPing {
+  0%   { transform: scale(0.65); opacity: 0.95; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Match blinking red live dot on Battle/Arena "Live PVP Battles" & floating popup */
+.arena-stat-text .live-dot,
+.arena-live-popup .arena-popup-dot {
+  background: #ff2b2b !important;
+  box-shadow: 0 0 8px rgba(255, 43, 43, 0.95), 0 0 14px rgba(255, 43, 43, 0.6) !important;
+  animation: liveRedBlink 1.15s ease-in-out infinite !important;
+}
+
+/* Subtle diagonal nudge for ArrowUpRight button icons */
+.explore-cta-btn.explore-cta-pro:hover .explore-pro-arrow {
+  transform: translate(2px, -2px) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-red-dot,
+  .live-red-dot::after {
+    animation: none !important;
+  }
+}
