@@ -168,8 +168,23 @@ export function IndiaAnalyticsSection() {
         </div>
 
         <div className="india-dash-outer">
-          <div className="india-dash-inner india-dash-2col">
-            {/* MAIN LEFT: Single Enlarged Transparent India Map (only map visible in Light & Dark!) */}
+          <div className="india-dash-inner india-dash-top3">
+            {/* TOP-LEFT OPTION: Region Metric */}
+            <div className="india-side-slot india-slot-left">
+              <div className="metric-card-outer">
+                <div className="metric-pill">
+                  <MapPin size={16} strokeWidth={2.5} className="metric-pin-icon" />
+                  <span>REGION METRIC</span>
+                </div>
+                <div className="metric-card-inner">
+                  <div className="metric-region-name">{selectedState}</div>
+                  <div className="metric-region-count">{formatNum(activeCount)}</div>
+                  <div className="metric-region-label">registered users</div>
+                </div>
+              </div>
+            </div>
+
+            {/* CENTER: Compact Transparent India Map */}
             <div
               className="india-map-col"
               onMouseLeave={() => {
@@ -242,23 +257,11 @@ export function IndiaAnalyticsSection() {
               </div>
             </div>
 
-            {/* RIGHT SIDE: 2 Cards (Region Metric + Highest Registrations) */}
-            <div className="india-right-col">
-              <div className="metric-card-outer">
-                <div className="metric-pill">
-                  <MapPin size={16} strokeWidth={2.5} className="metric-pin-icon" />
-                  <span>REGION METRIC</span>
-                </div>
-                <div className="metric-card-inner">
-                  <div className="metric-region-name">{selectedState}</div>
-                  <div className="metric-region-count">{formatNum(activeCount)}</div>
-                  <div className="metric-region-label">registered users</div>
-                </div>
-              </div>
-
+            {/* TOP-RIGHT OPTION: Highest Registrations */}
+            <div className="india-side-slot india-slot-right">
               <div className="highest-box-wrap">
                 <div className="highest-users-icon" aria-hidden="true">
-                  <Users size={38} strokeWidth={2} fill="currentColor" fillOpacity="0.22" />
+                  <Users size={34} strokeWidth={2} fill="currentColor" fillOpacity="0.22" />
                 </div>
                 <div className="highest-box">
                   <span>Highest registrations</span>

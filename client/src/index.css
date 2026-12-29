@@ -4562,3 +4562,133 @@ body {
     max-width: 380px;
   }
 }
+
+/* ==================== INDIA MAP: COMPACT SECTION + TOP-LEFT & TOP-RIGHT OPTIONS + SMALLER CENTER MAP ==================== */
+.india-section {
+  padding-top: 0 !important;
+  padding-bottom: clamp(24px, 2.8vw, 38px) !important;
+}
+
+.india-container {
+  gap: 14px !important;
+}
+
+.india-banner-inner {
+  padding: 15px clamp(18px, 2.4vw, 28px) !important;
+}
+
+.india-dash-inner.india-dash-top3 {
+  padding: clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 30px) !important;
+  display: grid !important;
+  grid-template-columns: minmax(210px, 0.76fr) minmax(260px, 1.15fr) minmax(210px, 0.76fr) !important;
+  gap: clamp(16px, 2.2vw, 28px) !important;
+  align-items: start !important;
+}
+
+.india-side-slot {
+  width: 100%;
+  max-width: 280px;
+  align-self: start;
+}
+
+.india-slot-left {
+  justify-self: start;
+}
+
+.india-slot-right {
+  justify-self: end;
+}
+
+.india-dash-top3 .metric-card-outer {
+  margin-top: 16px;
+}
+
+.india-dash-top3 .metric-card-inner {
+  padding: 26px 16px 20px !important;
+}
+
+.india-dash-top3 .highest-box-wrap {
+  margin-top: 4px;
+}
+
+.india-dash-top3 .india-map-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  background: transparent !important;
+}
+
+.india-dash-top3 .india-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 420px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* True transparent PNG cutout — zero box, zero border, zero blend artifacts in Light & Dark! */
+.india-dash-top3 .india-map-img,
+[data-theme='dark'] .india-dash-top3 .india-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: drop-shadow(0 10px 20px rgba(10, 37, 64, 0.14));
+}
+
+@media (max-width: 900px) {
+  .india-dash-inner.india-dash-top3 {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+  }
+
+  .india-dash-top3 .india-map-col {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .india-slot-left {
+    order: 1;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .india-slot-right {
+    order: 1;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .india-dash-top3 .india-map-stage {
+    max-width: 380px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .india-dash-inner.india-dash-top3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .india-slot-left {
+    order: 1;
+  }
+
+  .india-dash-top3 .india-map-col {
+    order: 2;
+  }
+
+  .india-slot-right {
+    order: 3;
+  }
+}
