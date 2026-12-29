@@ -2,7 +2,8 @@ import React from 'react';
 import { Rocket, Gamepad2, Compass, BarChart3 } from 'lucide-react';
 import { SectionBubbles } from './AmbientBubbles.jsx';
 
-export function ExploreSection({ onExploreClick, onPracticeClick }) {
+export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
+  const isDark = theme === 'dark';
 
   return (
     <section id="explore" className="explore-section" aria-labelledby="explore-heading">
@@ -41,7 +42,7 @@ export function ExploreSection({ onExploreClick, onPracticeClick }) {
             <div className="explore-card-body body-left">
               <div className="explore-art-wrap art-keyboard-wrap">
                 <img
-                  src="/explore-keyboard-light.png"
+                  src={isDark ? '/explore-keyboard-dark.png' : '/explore-keyboard-light.png'}
                   alt="7CodeArena – Battle Today | Hired Tomorrow holographic screen and mechanical keyboard"
                   className="explore-art-img art-keyboard-img"
                 />
@@ -78,7 +79,7 @@ export function ExploreSection({ onExploreClick, onPracticeClick }) {
 
               <div className="explore-art-wrap art-chibi-wrap">
                 <img
-                  src="/explore-chibi-light.png"
+                  src={isDark ? '/explore-chibi-dark.png' : '/explore-chibi-light.png'}
                   alt="Two developers practicing coding problems and reading a course book together"
                   className="explore-art-img art-chibi-img"
                 />

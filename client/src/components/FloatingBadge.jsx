@@ -37,6 +37,9 @@ export function FloatingBadge({ feature, positionClass, onSelect }) {
       onClick={() => onSelect(feature)}
       aria-label={`${feature.title} ${feature.subtitle}`}
     >
+      <svg className="badge-orbit-svg" viewBox="0 0 120 82" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="2" y="2" width="116" height="78" rx="15" ry="15" className="badge-orbit-rect" />
+      </svg>
       <div className="badge-inner">
         <div className="badge-icon-wrap">
           <BadgeIcon type={feature.icon} accent={feature.accent} />

@@ -4797,3 +4797,558 @@ body {
     max-width: 360px;
   }
 }
+
+/* ==================== FULL BLUE 100-900 PALETTE (NO ORANGE / NO WHITE-RED GLARE) + 6-BOX ORBITING DOTS + SMALLER 7-UNIVERSE ==================== */
+:root {
+  /* Official 7CodeArena Blue Scale (100 → 900) */
+  --blue-100: #e0f2ff;
+  --blue-200: #bae6fd;
+  --blue-300: #7dd3fc;
+  --blue-400: #38bdf8;
+  --blue-500: #00a8ff;
+  --blue-600: #0284c7;
+  --blue-700: #0047ab;
+  --blue-800: #075985;
+  --blue-900: #0a2540;
+
+  /* Replace orange vars across the whole UI with cohesive Blue 100-900 shades */
+  --orange-100: #e0f2ff;
+  --orange-200: #bae6fd;
+  --orange-300: #7dd3fc;
+  --orange-400: #38bdf8;
+  --orange-500: #0284c7;
+  --orange-600: #075985;
+  --accent-orange: #0284c7;
+  --accent-orange-bright: #38bdf8;
+  --accent-blue: #00a8ff;
+  --bg-orange-soft: #e0f2ff;
+
+  /* Blue 100-900 Gradients */
+  --grad-blue-btn: linear-gradient(135deg, #00a8ff 0%, #0284c7 52%, #0047ab 100%);
+  --grad-orange-btn: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #075985 100%);
+  --grad-brand-border: linear-gradient(90deg, #7dd3fc 0%, #00a8ff 45%, #0047ab 100%);
+  --grad-brand-border-rev: linear-gradient(90deg, #0047ab 0%, #00a8ff 55%, #7dd3fc 100%);
+  --grad-brand-border-soft: linear-gradient(90deg, #bae6fd 0%, #00a8ff 100%);
+
+  /* Light Mode Page BG (Blue 100 -> 200 -> 300 airy glow) */
+  --unified-page-bg:
+    radial-gradient(ellipse 48% 54% at 14% 24%, rgba(125, 211, 252, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 86% 30%, rgba(56, 189, 248, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 42% at 54% 78%, rgba(186, 230, 253, 0.62) 0%, transparent 72%),
+    linear-gradient(180deg, #e0f2ff 0%, #f4faff 52%, #e0f2ff 100%);
+
+  /* Light Mode Frosted Blue-100 Glass */
+  --b-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(224, 242, 255, 0.78) 100%);
+  --b-glass-nav: rgba(244, 250, 255, 0.92);
+  --b-glass-border: 1px solid #bae6fd;
+  --b-glass-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(2, 132, 199, 0.12);
+  --b-glass-shadow: 0 20px 48px rgba(10, 37, 64, 0.12), 0 4px 14px rgba(0, 71, 171, 0.08);
+}
+
+[data-theme='dark'] {
+  --accent-orange: #38bdf8;
+  --accent-orange-bright: #7dd3fc;
+  --accent-blue: #00a8ff;
+
+  /* Dark Mode Page BG (Deep Blue 900 -> 800 -> 700, zero red/orange glare) */
+  --unified-page-bg:
+    radial-gradient(ellipse 52% 54% at 22% 24%, rgba(7, 89, 133, 0.52) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 84% 66%, rgba(0, 71, 171, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 38% at 52% 50%, rgba(2, 132, 199, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #061529 0%, #0a2540 52%, #061529 100%);
+
+  /* Dark Mode Sleek Sapphire Glass (NO white glare, NO red/orange tint!) */
+  --b-glass-bg: linear-gradient(145deg, rgba(10, 37, 64, 0.84) 0%, rgba(7, 89, 133, 0.42) 100%);
+  --b-glass-nav: rgba(10, 37, 64, 0.88);
+  --b-glass-border: 1px solid rgba(125, 211, 252, 0.3);
+  --b-glass-rim:
+    inset 0 1.5px 0 rgba(224, 242, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 168, 255, 0.16);
+  --b-glass-shadow: 0 24px 56px rgba(3, 12, 26, 0.58), 0 4px 18px rgba(2, 132, 199, 0.2);
+}
+
+/* Unified Page 1 -> Last Background */
+html,
+body,
+.app-shell {
+  background: var(--unified-page-bg) fixed !important;
+}
+
+/* Apply cohesive Blue 100-900 glassmorphism across cards & navbar (NO harsh white block in Dark Mode!) */
+.navbar,
+[data-theme='dark'] .navbar {
+  background: var(--b-glass-nav) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  border: 0 !important;
+  border-bottom: var(--b-glass-border) !important;
+  box-shadow: var(--b-glass-rim), 0 10px 28px rgba(10, 37, 64, 0.14) !important;
+}
+
+.explore-card,
+.explore-card-blue,
+.explore-card-orange,
+.arena-card-frame,
+.arena-stat-item,
+.founder-card-inner,
+.founder-tab-pill:not(.is-active),
+.india-banner-inner,
+.india-dash-inner,
+.top-state-inner,
+.metric-card-inner,
+.highest-box,
+.social-tile,
+.alt-mini-card,
+.founder-photo-frame,
+.nimcet-badge,
+.exploring-pill,
+[data-theme='dark'] .explore-card,
+[data-theme='dark'] .explore-card-blue,
+[data-theme='dark'] .explore-card-orange,
+[data-theme='dark'] .arena-card-frame,
+[data-theme='dark'] .arena-stat-item,
+[data-theme='dark'] .founder-card-inner,
+[data-theme='dark'] .founder-tab-pill:not(.is-active),
+[data-theme='dark'] .india-banner-inner,
+[data-theme='dark'] .india-dash-inner,
+[data-theme='dark'] .top-state-inner,
+[data-theme='dark'] .metric-card-inner,
+[data-theme='dark'] .highest-box,
+[data-theme='dark'] .social-tile,
+[data-theme='dark'] .alt-mini-card,
+[data-theme='dark'] .founder-photo-frame,
+[data-theme='dark'] .nimcet-badge,
+[data-theme='dark'] .exploring-pill {
+  background: var(--b-glass-bg) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  border: var(--b-glass-border) !important;
+  box-shadow: var(--b-glass-rim), var(--b-glass-shadow) !important;
+}
+
+/* Dark Mode crisp light-blue/white ink on deep sapphire glass */
+[data-theme='dark'] .navbar .brand-code,
+[data-theme='dark'] .navbar .nav-link,
+[data-theme='dark'] .navbar .btn-theme,
+[data-theme='dark'] .navbar .user-pill,
+[data-theme='dark'] .navbar .logout-icon-btn,
+[data-theme='dark'] .skills-main,
+[data-theme='dark'] .arena-stat-text strong,
+[data-theme='dark'] .founder-tab-pill:not(.is-active),
+[data-theme='dark'] .connect-title,
+[data-theme='dark'] .connect-title strong,
+[data-theme='dark'] .made-by-line,
+[data-theme='dark'] .vision-top,
+[data-theme='dark'] .vision-text,
+[data-theme='dark'] .alt-tab-title,
+[data-theme='dark'] .alt-mini-card h3,
+[data-theme='dark'] .voice-author,
+[data-theme='dark'] .banner-title,
+[data-theme='dark'] .banner-live-row,
+[data-theme='dark'] .top-state-name,
+[data-theme='dark'] .top5-heading,
+[data-theme='dark'] .top5-name,
+[data-theme='dark'] .top5-value,
+[data-theme='dark'] .metric-region-name,
+[data-theme='dark'] .highest-box,
+[data-theme='dark'] .nimcet-label,
+[data-theme='dark'] .exploring-pill {
+  color: #e0f2ff !important;
+}
+
+[data-theme='dark'] .navbar .brand-sub,
+[data-theme='dark'] .skills-caption,
+[data-theme='dark'] .arena-stat-text small,
+[data-theme='dark'] .connect-sub,
+[data-theme='dark'] .vision-eyebrow,
+[data-theme='dark'] .alt-mini-card p,
+[data-theme='dark'] .banner-desc,
+[data-theme='dark'] .top-state-label,
+[data-theme='dark'] .metric-region-label,
+[data-theme='dark'] .founder-tab-pill:not(.is-active) .tab-icon-inactive {
+  color: #bae6fd !important;
+}
+
+[data-theme='dark'] .navbar .nav-link:hover,
+[data-theme='dark'] .navbar .nav-link.is-active {
+  color: #38bdf8 !important;
+}
+
+[data-theme='dark'] .navbar .btn-theme,
+[data-theme='dark'] .navbar .user-pill {
+  background: rgba(7, 89, 133, 0.45) !important;
+  border-color: rgba(125, 211, 252, 0.35) !important;
+  color: #e0f2ff !important;
+}
+
+[data-theme='dark'] .social-link-tile {
+  color: #7dd3fc !important;
+}
+
+/* Light Mode crisp Blue 900/800 ink */
+.brand-code,
+.hero-headline,
+.explore-title .title-main,
+.arena-headline,
+.arena-line-1,
+.founder-section .vision-top,
+.india-title,
+.banner-title,
+.metric-region-name,
+.highest-box {
+  color: #0a2540;
+}
+
+/* Harmonize ALL previously orange/red accents strictly into Blue 100-900 scale */
+.brand-arena,
+.eyebrow-brand,
+.tagline-blue,
+.banner-blue,
+.vb-blue,
+.hl-blue,
+.metric-region-count,
+.top5-heading-icon,
+.highest-users-icon,
+.sky-brand,
+.arena-blue {
+  color: #0047ab !important;
+}
+
+.tagline-orange,
+.title-o,
+.skills-orange,
+.arena-orange,
+.arena-cursor,
+.vb-orange,
+.hl-orange,
+.nimcet-rank,
+.title-india-orange,
+.highest-orange,
+.universe-cursor,
+.code-tag.tag-close {
+  color: #0284c7 !important;
+}
+
+.code-tag.tag-open {
+  color: #00a8ff !important;
+}
+
+[data-theme='dark'] .brand-arena,
+[data-theme='dark'] .eyebrow-brand,
+[data-theme='dark'] .tagline-blue,
+[data-theme='dark'] .banner-blue,
+[data-theme='dark'] .vb-blue,
+[data-theme='dark'] .hl-blue,
+[data-theme='dark'] .metric-region-count,
+[data-theme='dark'] .top5-heading-icon,
+[data-theme='dark'] .highest-users-icon,
+[data-theme='dark'] .sky-brand,
+[data-theme='dark'] .arena-blue {
+  color: #38bdf8 !important;
+}
+
+[data-theme='dark'] .tagline-orange,
+[data-theme='dark'] .title-o,
+[data-theme='dark'] .skills-orange,
+[data-theme='dark'] .arena-orange,
+[data-theme='dark'] .arena-cursor,
+[data-theme='dark'] .vb-orange,
+[data-theme='dark'] .hl-orange,
+[data-theme='dark'] .nimcet-rank,
+[data-theme='dark'] .title-india-orange,
+[data-theme='dark'] .highest-orange,
+[data-theme='dark'] .universe-cursor,
+[data-theme='dark'] .code-tag.tag-close,
+[data-theme='dark'] .code-tag.tag-open {
+  color: #7dd3fc !important;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.38) !important;
+}
+
+[data-theme='dark'] .explore-title .title-o {
+  color: #38bdf8 !important;
+  text-shadow: 0 4px 22px rgba(56, 189, 248, 0.35) !important;
+}
+
+.universe-gradient {
+  background: linear-gradient(90deg, #0047ab 0%, #0284c7 48%, #00a8ff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+[data-theme='dark'] .universe-gradient {
+  background: linear-gradient(90deg, #e0f2ff 0%, #7dd3fc 42%, #00a8ff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Buttons, Pills, Badges, Bars, Borders -> Blue 100-900 only! */
+.btn-premium,
+.pill-orange .pill-face,
+.stat-orange,
+.rank-orange,
+.plan-badge {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 52%, #0047ab 100%) !important;
+  border-color: #bae6fd !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(0, 71, 171, 0.32) !important;
+}
+
+.btn-premium .premium-star {
+  color: #e0f2ff !important;
+}
+
+.btn-login {
+  border-color: #0284c7 !important;
+  color: #0a2540 !important;
+}
+
+[data-theme='dark'] .btn-login {
+  background: rgba(7, 89, 133, 0.42) !important;
+  border-color: #38bdf8 !important;
+  color: #e0f2ff !important;
+}
+
+.btn-create-account .cta-face {
+  background: linear-gradient(135deg, #00a8ff 0%, #0284c7 52%, #0047ab 100%) !important;
+  border-color: #bae6fd !important;
+  color: #ffffff !important;
+}
+
+.btn-create-account .cta-shadow-layer {
+  background: #075985 !important;
+}
+
+.bars-left .bar-orange {
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0) 0%, #38bdf8 100%) !important;
+}
+
+.bars-right .bar-orange {
+  background: linear-gradient(270deg, rgba(125, 211, 252, 0) 0%, #38bdf8 100%) !important;
+}
+
+.bars-left .bar-blue {
+  background: linear-gradient(90deg, rgba(0, 71, 171, 0) 0%, #0047ab 100%) !important;
+}
+
+.bars-right .bar-blue {
+  background: linear-gradient(270deg, rgba(0, 71, 171, 0) 0%, #0047ab 100%) !important;
+}
+
+.fill-orange,
+.fill-blue {
+  background: linear-gradient(90deg, #0047ab 0%, #00a8ff 100%) !important;
+}
+
+.analytics-badge-icon,
+.metric-pin-icon,
+.tab-icon-crown-active {
+  color: #bae6fd !important;
+}
+
+.live-dot,
+.live-green-dot {
+  background: #38bdf8 !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85) !important;
+}
+
+/* State dots on India Map -> crisp Electric Blue 100-500 scale */
+.state-blink-dot .dot-core {
+  background: #e0f2ff !important;
+  box-shadow: 0 0 0 1.5px #00a8ff, 0 0 9px rgba(0, 168, 255, 0.92) !important;
+}
+
+.state-blink-dot .dot-ping {
+  border-color: rgba(56, 189, 248, 0.95) !important;
+}
+
+.state-blink-dot.is-top .dot-core {
+  background: #38bdf8 !important;
+  box-shadow: 0 0 0 2.4px #0047ab, 0 0 14px rgba(0, 168, 255, 1) !important;
+}
+
+.state-blink-dot.is-top .dot-ping {
+  border-color: rgba(125, 211, 252, 0.98) !important;
+}
+
+/* Explore section art blend: light PNG on light blue glass, dark PNG on dark sapphire glass */
+.explore-art-img {
+  mix-blend-mode: multiply !important;
+}
+
+[data-theme='dark'] .explore-art-img {
+  mix-blend-mode: lighten !important;
+  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%) !important;
+}
+
+/* Scroll-to-top button harmonized into Blue 100-900 */
+.scroll-top-btn {
+  background: linear-gradient(145deg, rgba(224, 242, 255, 0.94), rgba(186, 230, 253, 0.9)) !important;
+  border-color: #7dd3fc !important;
+  color: #0047ab !important;
+  box-shadow: 0 10px 26px rgba(0, 71, 171, 0.25) !important;
+}
+
+[data-theme='dark'] .scroll-top-btn {
+  background: linear-gradient(145deg, rgba(10, 37, 64, 0.92), rgba(7, 89, 133, 0.85)) !important;
+  border-color: #38bdf8 !important;
+  color: #e0f2ff !important;
+  box-shadow: 0 10px 28px rgba(0, 168, 255, 0.28) !important;
+}
+
+/* ==================== SMALLER <7-Universe_/> FONT SIZE ==================== */
+.headline-line-2 {
+  font-size: clamp(2.45rem, 3.85vw, 3.65rem) !important;
+}
+
+@media (max-width: 960px) {
+  .headline-line-2 {
+    font-size: clamp(2.05rem, 6.4vw, 2.95rem) !important;
+  }
+}
+
+/* ==================== HERO 6 BOXES: ANIMATED BLUE DOTS ORBITING ALL 4 SIDES (NO RAYS!) ==================== */
+.hero-signal-rays {
+  display: none !important;
+}
+
+.floating-badge,
+.floating-badge.badge-blue,
+.floating-badge.badge-orange {
+  border: 1.5px solid rgba(125, 211, 252, 0.55) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(224, 242, 255, 0.72) 100%) !important;
+  box-shadow: 0 12px 26px rgba(10, 37, 64, 0.14), inset 0 1px 0 #ffffff !important;
+}
+
+[data-theme='dark'] .floating-badge,
+[data-theme='dark'] .floating-badge.badge-blue,
+[data-theme='dark'] .floating-badge.badge-orange {
+  border: 1.5px solid rgba(56, 189, 248, 0.4) !important;
+  background: linear-gradient(145deg, rgba(10, 37, 64, 0.82) 0%, rgba(7, 89, 133, 0.46) 100%) !important;
+  box-shadow: 0 14px 30px rgba(3, 12, 26, 0.55), inset 0 1px 0 rgba(224, 242, 255, 0.16) !important;
+}
+
+.floating-badge::before {
+  display: none !important;
+}
+
+.floating-badge .badge-icon,
+.floating-badge .badge-icon.icon-blue,
+.floating-badge .badge-icon.icon-orange {
+  color: #0284c7 !important;
+}
+
+.floating-badge .badge-title {
+  color: #0a2540 !important;
+}
+
+.floating-badge .badge-subtitle {
+  color: #075985 !important;
+}
+
+[data-theme='dark'] .floating-badge .badge-icon,
+[data-theme='dark'] .floating-badge .badge-icon.icon-blue,
+[data-theme='dark'] .floating-badge .badge-icon.icon-orange {
+  color: #7dd3fc !important;
+}
+
+[data-theme='dark'] .floating-badge .badge-title {
+  color: #e0f2ff !important;
+}
+
+[data-theme='dark'] .floating-badge .badge-subtitle {
+  color: #bae6fd !important;
+}
+
+.floating-badge.badge-blue:hover,
+.floating-badge.badge-orange:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 255, 0.88) 100%) !important;
+  box-shadow: 0 0 22px rgba(0, 168, 255, 0.45), inset 0 1.5px 0 #ffffff !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-blue:hover,
+[data-theme='dark'] .floating-badge.badge-orange:hover {
+  background: linear-gradient(145deg, rgba(7, 89, 133, 0.78) 0%, rgba(10, 37, 64, 0.88) 100%) !important;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.5), inset 0 1.5px 0 rgba(224, 242, 255, 0.28) !important;
+}
+
+/* Smooth animated dotted border orbiting all 4 sides of each of the 6 Hero boxes */
+.badge-orbit-svg {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.badge-orbit-rect {
+  fill: none;
+  stroke: #00a8ff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  animation: badgeDotOrbit 3.4s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(0, 168, 255, 0.65));
+}
+
+.floating-badge.badge-orange .badge-orbit-rect {
+  stroke: #0284c7;
+}
+
+[data-theme='dark'] .badge-orbit-rect {
+  stroke: #7dd3fc;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.85));
+}
+
+[data-theme='dark'] .floating-badge.badge-orange .badge-orbit-rect {
+  stroke: #38bdf8;
+}
+
+.floating-badge:hover .badge-orbit-rect {
+  stroke-width: 2.6;
+  animation-duration: 1.9s;
+}
+
+@keyframes badgeDotOrbit {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+/* Make sure mobile keeps static readable boxes */
+@media (max-width: 960px) {
+  .badge-orbit-svg {
+    inset: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-orbit-rect {
+    animation: none !important;
+  }
+}
+
+/* Guarantee crisp Blue-100/200 text on deep Blue-900 sky in Dark Mode */
+[data-theme='dark'] .hero-eyebrow,
+[data-theme='dark'] .hero-headline,
+[data-theme='dark'] .headline-line-1,
+[data-theme='dark'] .explore-title .title-main,
+[data-theme='dark'] .arena-headline,
+[data-theme='dark'] .arena-line-1,
+[data-theme='dark'] .india-title {
+  color: #e0f2ff !important;
+}
+
+[data-theme='dark'] .hero-description,
+[data-theme='dark'] .arena-desc,
+[data-theme='dark'] .india-subtitle {
+  color: #bae6fd !important;
+}

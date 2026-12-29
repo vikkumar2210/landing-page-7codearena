@@ -198,29 +198,8 @@ export default function App() {
 
       <main className="hero-section">
         <SectionBubbles variant="hero" />
-        {/* Transparent 7CodeArena coder cutout with live dual-screen coding & radiating feature rays */}
+        {/* Transparent 7CodeArena coder cutout with live dual-screen coding */}
         <div className="hero-art-stage" aria-hidden="true">
-          {/* Subtle animated beams radiating from the laptop & monitor toward the 6 boxes */}
-          <svg className="hero-signal-rays" viewBox="0 0 1440 720" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="rayBlue" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#00A8FF" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#7DD3FC" stopOpacity="0.18" />
-              </linearGradient>
-              <linearGradient id="rayOrange" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#FF9E00" stopOpacity="0.62" />
-                <stop offset="100%" stopColor="#FFCC80" stopOpacity="0.18" />
-              </linearGradient>
-            </defs>
-            {/* Circular arc rays emerging tightly from laptop & monitor to all 6 boxes */}
-            <path className="signal-ray ray-o" d="M840 465 Q765 445 710 420" />
-            <path className="signal-ray ray-b" d="M860 390 Q810 315 760 250" />
-            <path className="signal-ray ray-b" d="M935 350 Q905 235 880 155" />
-            <path className="signal-ray ray-b" d="M1045 340 Q1065 235 1080 155" />
-            <path className="signal-ray ray-o" d="M1115 385 Q1165 315 1215 250" />
-            <path className="signal-ray ray-b" d="M1140 455 Q1225 452 1320 445" />
-          </svg>
-
           <div className="hero-rig">
             {/* Layer 1 (Back): Clean dual-screen laptop + monitor + glowing orange desk ring */}
             <img
@@ -456,7 +435,7 @@ export default function App() {
             <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#00A8FF" />
               <stop offset="52%" stopColor="#0047AB" />
-              <stop offset="100%" stopColor="#FF9E00" />
+              <stop offset="100%" stopColor="#7DD3FC" />
             </linearGradient>
           </defs>
           <circle className="ring-track" cx="24" cy="24" r="21" />
