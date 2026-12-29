@@ -201,9 +201,9 @@ export default function App() {
         {/* Transparent 7CodeArena coder cutout with live dual-screen coding */}
         <div className="hero-art-stage" aria-hidden="true">
           <div className="hero-rig">
-            {/* Layer 1 (Back): Clean dual-screen laptop + monitor + glowing orange desk ring */}
+            {/* Layer 1 (Back): New 7CodeArena stadium desk with trophy, banners, crowd & dual blank displays */}
             <img
-              src="/hero-desk.png"
+              src="/hero-arena-desk.png"
               alt=""
               className="hero-rig-desk"
             />
@@ -247,33 +247,41 @@ export default function App() {
               <div className="cs-scan" />
             </div>
 
-            {/* Layer 2 (Middle): Live running code inside RIGHT monitor blank display */}
-            <div className="rig-screen rig-screen-right">
-              <div className="cs-bar">
-                <i className="cs-dot cs-live" />
-                <span>battle.live</span>
+            {/* Layer 2 (Middle): Live Battle Telemetry Dashboard inside RIGHT monitor display */}
+            <div className="rig-screen rig-screen-right rig-screen-dash">
+              <div className="bd-head">
+                <span className="bd-live"><i className="bd-dot" /> LIVE 1v1</span>
+                <span className="bd-rank">DIAMOND</span>
               </div>
-              <div className="cs-viewport">
-                <div className="cs-track cs-track-slow">
-                  <span className="cs-cm">// 7CodeArena Engine</span>
-                  <span><em className="ck">class</em> <em className="ct">Battle</em> {'{'}</span>
-                  <span>&nbsp;&nbsp;<em className="cf">status</em>: <em className="cs">&quot;LIVE&quot;</em>,</span>
-                  <span>&nbsp;&nbsp;<em className="cf">rank</em>: <em className="cn">#1 Diamond</em>,</span>
-                  <span>&nbsp;&nbsp;<em className="cf">speed</em>: <em className="cn">O(n)</em>,</span>
-                  <span>{'}'}</span>
-                  <span><em className="ck">emit</em>(<em className="cs">&quot;win:streak&quot;</em>);</span>
-                  <span className="cs-ok">▶ Ready: 7Jobs</span>
-                  <span className="cs-accent">● Compiling <em className="cs-cur">▌</em></span>
-                  <span className="cs-cm">// 7CodeArena Engine</span>
-                  <span><em className="ck">class</em> <em className="ct">Battle</em> {'{'}</span>
-                  <span>&nbsp;&nbsp;<em className="cf">status</em>: <em className="cs">&quot;LIVE&quot;</em>,</span>
-                  <span>&nbsp;&nbsp;<em className="cf">rank</em>: <em className="cn">#1 Diamond</em>,</span>
-                  <span>&nbsp;&nbsp;<em className="cf">speed</em>: <em className="cn">O(n)</em>,</span>
-                  <span>{'}'}</span>
-                  <span><em className="ck">emit</em>(<em className="cs">&quot;win:streak&quot;</em>);</span>
-                  <span className="cs-ok">▶ Ready: 7Jobs</span>
-                  <span className="cs-accent">● Compiling <em className="cs-cur">▌</em></span>
+              <div className="bd-bars">
+                <div className="bd-row">
+                  <span>YOU</span>
+                  <div className="bd-track"><i className="bd-fill bd-blue" /></div>
+                  <b>98%</b>
                 </div>
+                <div className="bd-row">
+                  <span>RIVAL</span>
+                  <div className="bd-track"><i className="bd-fill bd-orange" /></div>
+                  <b>82%</b>
+                </div>
+              </div>
+              <div className="bd-metrics">
+                <div className="bd-tile">
+                  <small>TESTS</small>
+                  <strong>12/12</strong>
+                </div>
+                <div className="bd-tile">
+                  <small>SPEED</small>
+                  <strong>4ms</strong>
+                </div>
+                <div className="bd-tile bd-tile-win">
+                  <small>STREAK</small>
+                  <strong>7x 🔥</strong>
+                </div>
+              </div>
+              <div className="bd-footer">
+                <span>● Arena Match #409</span>
+                <span className="bd-ok">WINNING</span>
               </div>
               <div className="cs-scan" />
             </div>

@@ -7765,3 +7765,243 @@ html {
     animation: none !important;
   }
 }
+
+/* ==================== NEW STADIUM ARENA DESK + DUAL LIVE SCREENS + BOY + FLANKING 6 BOXES (LIGHT & DARK) ==================== */
+.hero-rig {
+  position: absolute !important;
+  left: 69% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: clamp(500px, 47vw, 735px) !important;
+  max-width: 53vw !important;
+  aspect-ratio: 1280 / 807 !important;
+  z-index: 2 !important;
+  pointer-events: none;
+}
+
+.hero-rig-desk {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 92.59% !important;
+  object-fit: contain !important;
+  z-index: 1 !important;
+  display: block !important;
+}
+
+/* Pixel-locked LEFT laptop screen: live scrolling arena.js code */
+.rig-screen-left {
+  left: 21.8% !important;
+  top: 55.74% !important;
+  width: 30.4% !important;
+  height: 21.3% !important;
+  clip-path: polygon(7.89% 0%, 94.74% 0%, 100% 100%, 0% 100%) !important;
+  z-index: 2 !important;
+  background: linear-gradient(160deg, #041226 0%, #061b36 100%) !important;
+  overflow: hidden !important;
+}
+
+/* Pixel-locked RIGHT monitor screen: Live 1v1 Battle Telemetry Dashboard */
+.rig-screen-right.rig-screen-dash {
+  left: 53.3% !important;
+  top: 50.37% !important;
+  width: 26.1% !important;
+  height: 23.15% !important;
+  clip-path: polygon(0% 12.8%, 100% 0%, 100% 98.7%, 0% 100%) !important;
+  z-index: 2 !important;
+  background: linear-gradient(155deg, #061830 0%, #082447 100%) !important;
+  padding: 15% 6% 5% 6% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 3% !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #e0f2ff !important;
+  overflow: hidden !important;
+}
+
+.bd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(5.5px, 0.56vw, 8px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.bd-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #ff6b6b;
+}
+
+.bd-dot {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #ff2b2b;
+  box-shadow: 0 0 6px #ff2b2b;
+  animation: liveRedBlink 1.1s ease-in-out infinite;
+}
+
+.bd-rank {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00a8ff, #0047ab);
+  color: #ffffff;
+  font-size: clamp(4.8px, 0.48vw, 7px);
+}
+
+.bd-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bd-row {
+  display: grid;
+  grid-template-columns: 22% 1fr 18%;
+  align-items: center;
+  gap: 4px;
+  font-size: clamp(4.8px, 0.46vw, 6.8px);
+  font-weight: 700;
+  color: #bae6fd;
+}
+
+.bd-row b {
+  text-align: right;
+  color: #ffffff;
+}
+
+.bd-track {
+  height: 4.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.bd-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.bd-fill.bd-blue {
+  width: 92%;
+  background: linear-gradient(90deg, #0047ab, #38bdf8);
+  animation: bdPulseBlue 2.8s ease-in-out infinite;
+}
+
+.bd-fill.bd-orange {
+  width: 74%;
+  background: linear-gradient(90deg, #ff6a00, #ff9e00);
+  animation: bdPulseOrange 3.2s ease-in-out infinite;
+}
+
+@keyframes bdPulseBlue {
+  0%, 100% { width: 88%; }
+  50%      { width: 98%; }
+}
+
+@keyframes bdPulseOrange {
+  0%, 100% { width: 70%; }
+  50%      { width: 84%; }
+}
+
+.bd-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.bd-tile {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 4px;
+  padding: 2px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.bd-tile small {
+  font-size: clamp(3.6px, 0.34vw, 5px);
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+.bd-tile strong {
+  font-size: clamp(5px, 0.48vw, 7.2px);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.bd-tile-win {
+  border-color: rgba(255, 158, 0, 0.48);
+  background: rgba(255, 158, 0, 0.14);
+}
+
+.bd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(4.2px, 0.4vw, 6px);
+  color: #7dd3fc;
+  opacity: 0.92;
+}
+
+.bd-ok {
+  color: #4ade80;
+  font-weight: 800;
+}
+
+/* Layer 3 (Front): Boy centered cleanly in front of BOTH live screens & trophy */
+.hero-rig-boy {
+  position: absolute !important;
+  left: 33% !important;
+  bottom: 0 !important;
+  width: 34% !important;
+  height: auto !important;
+  z-index: 4 !important;
+  display: block !important;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+}
+
+/* Symmetrical 6 Boxes flanking the blue/orange stadium banners & cheering crowd */
+.pos-coding    { left: 47%   !important; top: 18% !important; right: auto !important; }
+.pos-problems  { left: 42.5% !important; top: 39% !important; right: auto !important; }
+.pos-battle    { left: 43%   !important; top: 61% !important; right: auto !important; }
+.pos-course    { left: 82.5% !important; top: 18% !important; right: auto !important; }
+.pos-jobs      { left: 87.5% !important; top: 39% !important; right: auto !important; }
+.pos-community { left: 86.5% !important; top: 61% !important; right: auto !important; }
+
+@media (max-width: 1200px) {
+  .pos-coding    { left: 46% !important; top: 19% !important; }
+  .pos-problems  { left: 41.5% !important; top: 40% !important; }
+  .pos-battle    { left: 42% !important; top: 62% !important; }
+  .pos-course    { left: 82% !important; top: 19% !important; }
+  .pos-jobs      { left: 86.5% !important; top: 40% !important; }
+  .pos-community { left: 85.5% !important; top: 62% !important; }
+}
+
+@media (max-width: 960px) {
+  .hero-rig {
+    left: 50% !important;
+    width: min(500px, 95vw) !important;
+    max-width: 95vw !important;
+  }
+
+  .pos-coding,
+  .pos-problems,
+  .pos-battle,
+  .pos-course,
+  .pos-jobs,
+  .pos-community {
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+  }
+}
