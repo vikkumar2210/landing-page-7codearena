@@ -7367,3 +7367,71 @@ html {
   border-color: rgba(186, 230, 253, 0.26) !important;
   box-shadow: 0 10px 24px rgba(2, 8, 18, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
+
+/* ==================== ENLARGED HERO TEXT & ALIGNMENT (ON PREVIOUS BLUE 100-900 THEME) ==================== */
+.hero-copy {
+  max-width: 560px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  position: relative;
+  z-index: 6;
+}
+
+.hero-eyebrow {
+  margin: 0 0 12px !important;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.16em !important;
+  font-weight: 800 !important;
+}
+
+.hero-headline {
+  margin: 0 !important;
+  line-height: 1.07 !important;
+}
+
+.headline-line-1,
+.headline-line-2 {
+  font-size: clamp(3rem, 4.75vw, 4.55rem) !important;
+  line-height: 1.08 !important;
+}
+
+.hero-description {
+  margin: 20px 0 16px !important;
+  max-width: 500px !important;
+  font-size: clamp(1.08rem, 1.28vw, 1.24rem) !important;
+  line-height: 1.58 !important;
+}
+
+.hero-tagline {
+  margin: 0 0 26px !important;
+  font-size: 0.86rem !important;
+  letter-spacing: 0.11em !important;
+}
+
+.hero-cta-wrap {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 960px) {
+  .hero-copy {
+    max-width: 100% !important;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem !important;
+  }
+
+  .headline-line-1,
+  .headline-line-2 {
+    font-size: clamp(2.25rem, 7.2vw, 3.3rem) !important;
+  }
+
+  .hero-description {
+    font-size: 1rem !important;
+  }
+
+  .hero-tagline {
+    font-size: 0.78rem !important;
+  }
+}
