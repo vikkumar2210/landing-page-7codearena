@@ -33,7 +33,9 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
               <div className="card-pill pill-blue">
                 <span className="pill-rim" aria-hidden="true" />
                 <span className="pill-face">
-                  <Rocket size={21} className="pill-icon-rocket" strokeWidth={2.2} fill="#ffffff" />
+                  <span className="classic-pill-icon" aria-hidden="true">
+                    <Rocket size={16} className="pill-icon-rocket" strokeWidth={1.9} />
+                  </span>
                   <span>Ignite Your Experience</span>
                 </span>
               </div>
@@ -60,7 +62,9 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
             <div className="card-pill-wrap">
               <div className="card-pill pill-orange">
                 <span className="pill-face">
-                  <Gamepad2 size={23} strokeWidth={2.2} fill="#ffffff" className="pill-icon-gamepad" />
+                  <span className="classic-pill-icon" aria-hidden="true">
+                    <Gamepad2 size={17} strokeWidth={1.9} className="pill-icon-gamepad" />
+                  </span>
                   <span>Live Battle Problems</span>
                 </span>
               </div>

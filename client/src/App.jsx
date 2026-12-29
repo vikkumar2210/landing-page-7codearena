@@ -6,7 +6,6 @@ import { ExploreSection } from './components/ExploreSection.jsx';
 import { BattleArenaSection } from './components/BattleArenaSection.jsx';
 import { FounderSection } from './components/FounderSection.jsx';
 import { IndiaAnalyticsSection } from './components/IndiaAnalyticsSection.jsx';
-import { FooterSection } from './components/FooterSection.jsx';
 import { SectionBubbles } from './components/AmbientBubbles.jsx';
 import {
   AuthModal,
@@ -372,12 +371,6 @@ export default function App() {
 
       {/* 5th Page — 7CodeArena Users Across India Analytics */}
       <IndiaAnalyticsSection theme={theme} />
-
-      {/* 6th — Official 7CodeArena Footer (Light & Dark Modes) */}
-      <FooterSection
-        onNavClick={handleNavClick}
-        onActionClick={(msg) => notify(msg)}
-      />
 
       {/* Modals */}
       {authMode && (
