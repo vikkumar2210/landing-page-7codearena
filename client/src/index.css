@@ -4190,3 +4190,304 @@ body {
     top: auto !important;
   }
 }
+
+/* ==================== PURE WHITE GLASSMORPHISM (ZERO BG COLOR BLEED) + INDIA 3-COL MAP LAYOUT ==================== */
+:root,
+[data-theme='dark'] {
+  --ios-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 100%);
+  --ios-glass-bg-soft: linear-gradient(145deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 100%);
+  --ios-glass-bg-strong: rgba(255, 255, 255, 0.97);
+  --ios-glass-border: 1px solid #ffffff;
+  --ios-glass-rim:
+    inset 0 2px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(16, 24, 40, 0.06),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.96);
+  --ios-glass-shadow: 0 24px 56px rgba(10, 37, 64, 0.16), 0 6px 18px rgba(10, 37, 64, 0.08);
+  --ios-glass-blur: blur(24px) saturate(0%);
+}
+
+[data-theme='dark'] {
+  --ios-glass-shadow: 0 26px 64px rgba(0, 0, 0, 0.48), 0 6px 20px rgba(10, 37, 64, 0.18);
+}
+
+/* Force zero background hue/tint bleed on every glass surface */
+.navbar,
+[data-theme='dark'] .navbar,
+.explore-card,
+.explore-card-blue,
+.explore-card-orange,
+.arena-card-frame,
+.arena-stat-item,
+.founder-card-inner,
+.founder-tab-pill:not(.is-active),
+.india-banner-inner,
+.india-dash-inner,
+.top-state-inner,
+.metric-card-inner,
+.highest-box,
+.social-tile,
+.alt-mini-card,
+.founder-photo-frame,
+.nimcet-badge,
+.exploring-pill,
+[data-theme='dark'] .explore-card,
+[data-theme='dark'] .explore-card-blue,
+[data-theme='dark'] .explore-card-orange,
+[data-theme='dark'] .arena-card-frame,
+[data-theme='dark'] .arena-stat-item,
+[data-theme='dark'] .founder-card-inner,
+[data-theme='dark'] .founder-tab-pill:not(.is-active),
+[data-theme='dark'] .india-banner-inner,
+[data-theme='dark'] .india-dash-inner,
+[data-theme='dark'] .top-state-inner,
+[data-theme='dark'] .metric-card-inner,
+[data-theme='dark'] .highest-box,
+[data-theme='dark'] .social-tile,
+[data-theme='dark'] .alt-mini-card,
+[data-theme='dark'] .founder-photo-frame,
+[data-theme='dark'] .nimcet-badge,
+[data-theme='dark'] .exploring-pill {
+  background: var(--ios-glass-bg) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(0%) !important;
+  backdrop-filter: blur(24px) saturate(0%) !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: var(--ios-glass-rim), var(--ios-glass-shadow) !important;
+}
+
+.navbar,
+[data-theme='dark'] .navbar {
+  background: var(--ios-glass-bg-strong) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(16, 24, 40, 0.08) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.9), 0 8px 26px rgba(10, 37, 64, 0.1) !important;
+}
+
+/* Pure white hover glass on Hero 6 skewed badges too (no color bleed into glass) */
+.floating-badge.badge-blue:hover,
+.floating-badge.badge-orange:hover,
+[data-theme='dark'] .floating-badge.badge-blue:hover,
+[data-theme='dark'] .floating-badge.badge-orange:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 100%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(0%) !important;
+  backdrop-filter: blur(20px) saturate(0%) !important;
+  color: #0a2540 !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-blue:hover .badge-title,
+[data-theme='dark'] .floating-badge.badge-orange:hover .badge-title {
+  color: #0a2540 !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-blue:hover .badge-sub,
+[data-theme='dark'] .floating-badge.badge-orange:hover .badge-sub {
+  color: #475569 !important;
+}
+
+/* Crisp dark ink inside pure white glass cards & navbar in Dark Mode */
+[data-theme='dark'] .navbar .brand-code,
+[data-theme='dark'] .navbar .nav-link,
+[data-theme='dark'] .navbar .btn-theme,
+[data-theme='dark'] .navbar .user-pill,
+[data-theme='dark'] .navbar .logout-icon-btn {
+  color: #0a2540 !important;
+}
+
+[data-theme='dark'] .navbar .brand-sub {
+  color: #475569 !important;
+}
+
+[data-theme='dark'] .navbar .nav-link:hover,
+[data-theme='dark'] .navbar .nav-link.is-active {
+  color: #0047ab !important;
+}
+
+[data-theme='dark'] .navbar .btn-theme {
+  background: #f1f5f9 !important;
+  border-color: rgba(10, 37, 64, 0.14) !important;
+}
+
+[data-theme='dark'] .navbar .user-pill {
+  background: #f1f5f9 !important;
+  border-color: rgba(10, 37, 64, 0.14) !important;
+}
+
+[data-theme='dark'] .skills-main,
+[data-theme='dark'] .arena-stat-text strong,
+[data-theme='dark'] .founder-tab-pill:not(.is-active),
+[data-theme='dark'] .connect-title,
+[data-theme='dark'] .connect-title strong,
+[data-theme='dark'] .made-by-line,
+[data-theme='dark'] .vision-top,
+[data-theme='dark'] .vision-text,
+[data-theme='dark'] .alt-tab-title,
+[data-theme='dark'] .alt-mini-card h3,
+[data-theme='dark'] .voice-author,
+[data-theme='dark'] .banner-title,
+[data-theme='dark'] .banner-live-row,
+[data-theme='dark'] .top-state-name,
+[data-theme='dark'] .top5-heading,
+[data-theme='dark'] .top5-name,
+[data-theme='dark'] .top5-value,
+[data-theme='dark'] .metric-region-name,
+[data-theme='dark'] .highest-box,
+[data-theme='dark'] .nimcet-label,
+[data-theme='dark'] .exploring-pill {
+  color: #0a2540 !important;
+}
+
+[data-theme='dark'] .skills-caption,
+[data-theme='dark'] .arena-stat-text small,
+[data-theme='dark'] .connect-sub,
+[data-theme='dark'] .vision-eyebrow,
+[data-theme='dark'] .alt-mini-card p,
+[data-theme='dark'] .banner-desc,
+[data-theme='dark'] .top-state-label,
+[data-theme='dark'] .metric-region-label {
+  color: #475569 !important;
+}
+
+[data-theme='dark'] .founder-tab-pill:not(.is-active) .tab-icon-inactive {
+  color: #475569 !important;
+}
+
+[data-theme='dark'] .social-link-tile {
+  color: #0047ab !important;
+}
+
+[data-theme='dark'] .banner-blue,
+[data-theme='dark'] .vb-blue,
+[data-theme='dark'] .hl-blue,
+[data-theme='dark'] .metric-region-count,
+[data-theme='dark'] .top5-heading-icon,
+[data-theme='dark'] .highest-users-icon,
+[data-theme='dark'] .sky-brand {
+  color: #0047ab !important;
+}
+
+[data-theme='dark'] .skills-orange,
+[data-theme='dark'] .vb-orange,
+[data-theme='dark'] .hl-orange,
+[data-theme='dark'] .highest-orange,
+[data-theme='dark'] .nimcet-rank {
+  color: #e65100 !important;
+}
+
+[data-theme='dark'] .top-state-count-pill {
+  background: #fff1e6 !important;
+  border-color: #ffb74d !important;
+  color: #e65100 !important;
+}
+
+[data-theme='dark'] .top5-track {
+  background: rgba(10, 37, 64, 0.1) !important;
+}
+
+[data-theme='dark'] .top5-row:hover,
+[data-theme='dark'] .top5-row.is-active {
+  background: rgba(0, 168, 255, 0.08) !important;
+}
+
+/* Blend light-background artwork seamlessly onto pure white glass in BOTH modes */
+.explore-art-img,
+[data-theme='dark'] .explore-art-img,
+.india-map-img,
+[data-theme='dark'] .india-map-img {
+  mix-blend-mode: multiply !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* ==================== INDIA MAP SECTION: NO TOP HEIGHT + BIG CENTER MAP + LEFT/RIGHT OPTIONS ==================== */
+.founder-section {
+  padding-bottom: clamp(22px, 2.5vw, 36px) !important;
+}
+
+.india-section {
+  padding-top: 0 !important;
+  padding-bottom: clamp(36px, 4vw, 56px) !important;
+}
+
+.india-container {
+  max-width: 1400px !important;
+  gap: 18px !important;
+}
+
+.india-dash-inner.india-dash-3col {
+  padding: clamp(20px, 2.4vw, 30px) clamp(18px, 2.2vw, 28px) !important;
+  display: grid !important;
+  grid-template-columns: minmax(275px, 0.96fr) minmax(380px, 1.5fr) minmax(220px, 0.72fr) !important;
+  gap: clamp(16px, 2vw, 26px) !important;
+  align-items: center !important;
+}
+
+.india-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.top-state-inner.top-state-solo {
+  justify-content: center !important;
+  text-align: center;
+  padding: 26px 18px 20px !important;
+}
+
+.top-state-inner.top-state-solo .top-state-info {
+  align-items: center !important;
+}
+
+.india-map-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.india-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 600px !important;
+}
+
+.india-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* Tablet & Mobile: keep the BIG map centered on top, then Left & Right options below */
+@media (max-width: 1080px) {
+  .india-dash-inner.india-dash-3col {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+  }
+
+  .india-map-col {
+    order: 1;
+  }
+
+  .india-left-col {
+    order: 2;
+  }
+
+  .india-right-col {
+    order: 3;
+    max-width: 380px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .india-map-stage {
+    max-width: 520px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .top5-row {
+    grid-template-columns: 24px minmax(78px, 102px) 1fr 48px;
+    gap: 6px;
+  }
+}

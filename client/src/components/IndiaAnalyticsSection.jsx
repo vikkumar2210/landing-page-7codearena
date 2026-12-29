@@ -104,8 +104,7 @@ function GrowthChartSvg() {
   );
 }
 
-export function IndiaAnalyticsSection({ theme }) {
-  const isDark = theme === 'dark';
+export function IndiaAnalyticsSection() {
   const [data, setData] = useState(DEFAULT_REGIONAL);
   const [selectedState, setSelectedState] = useState('All India');
   const [hoveredDot, setHoveredDot] = useState(null);
@@ -169,7 +168,54 @@ export function IndiaAnalyticsSection({ theme }) {
         </div>
 
         <div className="india-dash-outer">
-          <div className="india-dash-inner">
+          <div className="india-dash-inner india-dash-3col">
+            {/* LEFT OPTION: Top Registered State + Top 5 States */}
+            <div className="india-left-col">
+              <div className="top-state-outer">
+                <div className="top-state-pill">
+                  <Crown size={17} strokeWidth={2.3} fill="#ffffff" />
+                  <span>Top Registered State</span>
+                </div>
+                <div className="top-state-inner top-state-solo">
+                  <div className="top-state-info">
+                    <div className="top-state-name">{data.topState.name}</div>
+                    <div className="top-state-count-pill">{formatNum(data.topState.users)}</div>
+                    <div className="top-state-label">Registered Users</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="top5-block">
+                <div className="top5-heading">
+                  <BarChart3 size={20} strokeWidth={2.6} className="top5-heading-icon" />
+                  <span>Top 5 States by Registrations</span>
+                </div>
+                <div className="top5-list">
+                  {data.topStates.map((st) => {
+                    const isOrange = st.accent === 'orange';
+                    const isActive = selectedState === st.name;
+                    return (
+                      <button
+                        key={st.name}
+                        type="button"
+                        className={`top5-row ${isActive ? 'is-active' : ''}`}
+                        onMouseEnter={() => setSelectedState(st.name)}
+                        onClick={() => setSelectedState(st.name)}
+                      >
+                        <span className={`top5-rank ${isOrange ? 'rank-orange' : 'rank-blue'}`}>{st.rank}</span>
+                        <span className="top5-name">{st.name}</span>
+                        <span className="top5-track">
+                          <span className={`top5-fill ${isOrange ? 'fill-orange' : 'fill-blue'}`} style={{ width: `${st.share}%` }} />
+                        </span>
+                        <span className="top5-value">{formatNum(st.users)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* CENTER: Single Enlarged Interactive India Map */}
             <div
               className="india-map-col"
               onMouseLeave={() => {
@@ -179,7 +225,7 @@ export function IndiaAnalyticsSection({ theme }) {
             >
               <div className="india-map-stage">
                 <img
-                  src={isDark ? '/india-map-dark.png' : '/india-map-light.png'}
+                  src="/india-map-light.png"
                   alt="Colorful map of India showing 7CodeArena registered users by state"
                   className="india-map-img"
                 />
@@ -242,60 +288,7 @@ export function IndiaAnalyticsSection({ theme }) {
               </div>
             </div>
 
-            <div className="india-center-col">
-              <div className="top-state-outer">
-                <div className="top-state-pill">
-                  <Crown size={17} strokeWidth={2.3} fill="#ffffff" />
-                  <span>Top Registered State</span>
-                </div>
-                <div className="top-state-inner">
-                  <div className="top-state-info">
-                    <div className="top-state-name">{data.topState.name}</div>
-                    <div className="top-state-count-pill">{formatNum(data.topState.users)}</div>
-                    <div className="top-state-label">Registered Users</div>
-                  </div>
-                  <div className="top-state-map">
-                    <img
-                      src={isDark ? '/bihar-pin-dark.png' : '/bihar-pin-light.png'}
-                      alt="Bihar map highlight with location pin"
-                      className="bihar-pin-img"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="top5-block">
-                <div className="top5-heading">
-                  <BarChart3 size={20} strokeWidth={2.6} className="top5-heading-icon" />
-                  <span>Top 5 States by Registrations</span>
-                </div>
-                <div className="top5-list">
-                  {data.topStates.map((st) => {
-                    const isOrange = st.accent === 'orange';
-                    const isActive = selectedState === st.name;
-                    return (
-                      <button
-                        key={st.name}
-                        type="button"
-                        className={`top5-row ${isActive ? 'is-active' : ''}`}
-                        onMouseEnter={() => setSelectedState(st.name)}
-                        onClick={() => setSelectedState(st.name)}
-                      >
-                        <span className={`top5-rank ${isOrange ? 'rank-orange' : 'rank-blue'}`}>{st.rank}</span>
-                        <span className="top5-name">{st.name}</span>
-                        <span className="top5-track">
-                          <span className={`top5-fill ${isOrange ? 'fill-orange' : 'fill-blue'}`} style={{ width: `${st.share}%` }} />
-                        </span>
-                        <span className="top5-value">{formatNum(st.users)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="india-col-divider" aria-hidden="true" />
-
+            {/* RIGHT OPTION: Region Metric + Highest Registrations */}
             <div className="india-right-col">
               <div className="metric-card-outer">
                 <div className="metric-pill">
