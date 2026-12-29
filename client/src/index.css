@@ -7563,3 +7563,10 @@ html {
     transform: skewX(-12deg) translate(5px, 5px) !important;
   }
 }
+
+/* Tighten Hero description spacing and pull the whole block closer up under 7-Universe_ */
+.hero-description {
+  margin: 8px 0 16px !important;
+  max-width: 580px !important;
+  line-height: 1.28 !important;
+}

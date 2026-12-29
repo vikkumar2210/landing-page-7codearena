@@ -303,8 +303,8 @@ export default function App() {
             </h1>
 
             <p className="hero-description">
-              <strong>7CodeArena</strong> is the one-stop for developers. Our mission is
-              <br className="hero-desc-br" /> to help you evolve and land your dream legacy.
+              <strong>7CodeArena</strong> is the one-stop for developers. Our mission is{' '}
+              <br className="hero-desc-br" />to help you evolve and land your dream legacy.
             </p>
 
             <p className="hero-tagline">
