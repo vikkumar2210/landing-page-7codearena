@@ -198,21 +198,15 @@ export default function App() {
 
       <main className="hero-section">
         <SectionBubbles variant="hero" />
-        {/* Seamless Light & Dark arena artwork layers */}
+        {/* Transparent 7CodeArena coder cutout framed cleanly between the 6 floating boxes (Light & Dark) */}
         <div className="hero-art-stage" aria-hidden="true">
-          <div className="hero-media-frame">
+          <div className="hero-media-frame hero-coder-frame">
             <img
-              src="/hero-light.jpg"
-              alt=""
-              className={`hero-bg-img hero-bg-light ${theme === 'light' ? 'is-visible' : ''}`}
-            />
-            <img
-              src="/hero-dark.jpg"
-              alt=""
-              className={`hero-bg-img hero-bg-dark ${theme === 'dark' ? 'is-visible' : ''}`}
+              src="/hero-coder.png"
+              alt="7CodeArena developer coding at dual-screen arena desk"
+              className="hero-coder-img"
             />
           </div>
-          <div className="hero-left-fade" />
         </div>
 
         <div className="hero-container">

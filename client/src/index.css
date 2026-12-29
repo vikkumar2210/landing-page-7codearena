@@ -3270,3 +3270,86 @@ body {
     animation: none !important;
   }
 }
+
+/* ==================== HERO TRANSPARENT CODER CUTOUT (CENTERED BETWEEN 6 BOXES, LIGHT & DARK) ==================== */
+.hero-art-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+.hero-media-frame.hero-coder-frame {
+  position: absolute;
+  left: 69.5%;
+  right: auto;
+  top: auto;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: clamp(360px, 36.5vw, 560px);
+  max-width: 44vw;
+  height: auto;
+  aspect-ratio: 1100 / 840;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-coder-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: normal !important;
+  filter: drop-shadow(0 18px 34px rgba(16, 24, 40, 0.18));
+  user-select: none;
+}
+
+[data-theme='dark'] .hero-coder-img {
+  filter:
+    drop-shadow(0 0 28px rgba(0, 168, 255, 0.28))
+    drop-shadow(0 12px 34px rgba(0, 0, 0, 0.56));
+}
+
+/* Re-frame all 6 boxes symmetrically around the centered coder cutout */
+.pos-problems { left: 42.5%; top: 28%; }
+.pos-battle   { left: 41%;   top: 56%; }
+.pos-coding   { right: 1.5%; top: 12%; }
+.pos-course   { right: 1.8%; top: 33.5%; }
+.pos-jobs     { right: 1.8%; top: 55%; }
+.pos-community { right: 1.5%; top: 76.5%; }
+
+/* Give hero left typography clean breathing space away from the left 2 boxes */
+.hero-copy {
+  width: min(490px, 40%);
+}
+
+@media (max-width: 1220px) {
+  .hero-media-frame.hero-coder-frame {
+    left: 69%;
+    width: clamp(320px, 34vw, 460px);
+  }
+  .pos-problems { left: 43%; }
+  .pos-battle   { left: 41.5%; }
+}
+
+@media (max-width: 960px) {
+  .hero-container {
+    padding-bottom: clamp(290px, 52vw, 390px);
+  }
+  .hero-copy {
+    width: 100%;
+  }
+  .hero-media-frame.hero-coder-frame {
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(430px, 88vw);
+    max-width: 92vw;
+    height: auto;
+  }
+}
