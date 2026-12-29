@@ -6,6 +6,7 @@ import { ExploreSection } from './components/ExploreSection.jsx';
 import { BattleArenaSection } from './components/BattleArenaSection.jsx';
 import { FounderSection } from './components/FounderSection.jsx';
 import { IndiaAnalyticsSection } from './components/IndiaAnalyticsSection.jsx';
+import { AmbientBubbles } from './components/AmbientBubbles.jsx';
 import {
   AuthModal,
   FeatureModal,
@@ -184,6 +185,7 @@ export default function App() {
 
   return (
     <div className="app-shell" id="top">
+      <AmbientBubbles />
       <Navbar
         theme={theme}
         onToggleTheme={handleToggleTheme}
