@@ -23,17 +23,16 @@ function TabIcon({ type, active }) {
   if (type === 'crown') {
     return (
       <Crown
-        size={21}
-        strokeWidth={2.2}
+        size={17}
+        strokeWidth={1.9}
         className={active ? 'tab-icon-crown-active' : 'tab-icon-inactive'}
-        fill={active ? '#7DD3FC' : 'none'}
       />
     );
   }
   if (type === 'handshake') {
-    return <Handshake size={21} strokeWidth={2.2} className={active ? 'tab-icon-active' : 'tab-icon-inactive'} />;
+    return <Handshake size={17} strokeWidth={1.9} className={active ? 'tab-icon-active' : 'tab-icon-inactive'} />;
   }
-  return <Users size={21} strokeWidth={2.2} className={active ? 'tab-icon-active' : 'tab-icon-inactive'} />;
+  return <Users size={17} strokeWidth={1.9} className={active ? 'tab-icon-active' : 'tab-icon-inactive'} />;
 }
 
 function InstagramIcon() {

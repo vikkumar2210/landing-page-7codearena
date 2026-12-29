@@ -6331,3 +6331,334 @@ html {
     font-size: 0.98rem !important;
   }
 }
+
+/* ==================== UNIFIED PRO UI: PAGE 2 SIMPLE DESIGN/ICONS + PAGES 3/4/5 MODERN BUTTONS (BLUE 100-900) ==================== */
+
+/* ---------- PAGE 2: EXPLORE — Clean Simple Cards, Minimal Badges & Executive Buttons ---------- */
+.explore-card-pro {
+  padding: 28px 28px 30px !important;
+  border-radius: 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.explore-card-pro:hover {
+  transform: translateY(-4px) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 22px 48px rgba(0, 71, 171, 0.14), 0 0 0 1px rgba(56, 189, 248, 0.24) !important;
+}
+
+[data-theme='dark'] .explore-card-pro:hover {
+  border-color: rgba(125, 211, 252, 0.48) !important;
+  box-shadow: 0 24px 56px rgba(2, 11, 24, 0.68), 0 0 24px rgba(0, 168, 255, 0.16) !important;
+}
+
+.explore-pro-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.explore-pro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #e0f2ff;
+  border: 1px solid #bae6fd;
+  color: #075985;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .explore-pro-badge {
+  background: rgba(7, 89, 133, 0.42);
+  border-color: rgba(125, 211, 252, 0.34);
+  color: #e0f2ff;
+}
+
+.explore-card-pro .explore-card-body {
+  gap: 18px !important;
+  align-items: center !important;
+}
+
+.explore-card-pro .skills-title {
+  font-size: clamp(1.38rem, 1.9vw, 1.72rem) !important;
+  letter-spacing: -0.01em !important;
+}
+
+.explore-card-pro .skills-underline {
+  height: 3px !important;
+  width: 64px !important;
+  border-radius: 999px !important;
+}
+
+.explore-card-pro .skills-caption {
+  font-size: 0.94rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Unified sleek executive button style matching Hero CTA */
+.explore-cta-btn.explore-cta-pro {
+  position: relative !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  height: 46px !important;
+  padding: 0 26px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #00a8ff 0%, #0284c7 48%, #0047ab 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.72) !important;
+  color: #ffffff !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.94rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 22px rgba(0, 71, 171, 0.28) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease !important;
+}
+
+[data-theme='dark'] .explore-cta-btn.explore-cta-pro {
+  background: linear-gradient(135deg, #38bdf8 0%, #00a8ff 38%, #0047ab 100%) !important;
+  border-color: rgba(186, 230, 253, 0.5) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 255, 0.48),
+    0 12px 26px rgba(0, 168, 255, 0.32) !important;
+}
+
+.explore-cta-btn.explore-cta-pro::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.explore-cta-btn.explore-cta-pro:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.06) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    0 14px 28px rgba(0, 168, 255, 0.38) !important;
+}
+
+.explore-cta-btn.explore-cta-pro:hover::after {
+  left: 145%;
+}
+
+.explore-cta-btn.explore-cta-pro .explore-pro-arrow {
+  transition: transform 0.22s ease;
+}
+
+.explore-cta-btn.explore-cta-pro:hover .explore-pro-arrow {
+  transform: translateX(4px);
+}
+
+.explore-cta-btn.explore-cta-pro:active {
+  transform: translateY(0) scale(0.985) !important;
+}
+
+/* ---------- PAGE 3: BATTLE/ARENA — Modern Interactive Stat Metric Buttons ---------- */
+.arena-stats {
+  gap: 14px !important;
+}
+
+.arena-stat-divider {
+  display: none !important;
+}
+
+.arena-stat-item {
+  height: 62px !important;
+  padding: 0 20px 0 12px !important;
+  border-radius: 14px !important;
+  gap: 13px !important;
+  cursor: pointer !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.arena-stat-item:hover {
+  transform: translateY(-3px) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 14px 28px rgba(0, 71, 171, 0.18), 0 0 0 1px rgba(56, 189, 248, 0.3) !important;
+}
+
+[data-theme='dark'] .arena-stat-item:hover {
+  border-color: #7dd3fc !important;
+  box-shadow: 0 14px 32px rgba(0, 168, 255, 0.26), 0 0 0 1px rgba(125, 211, 252, 0.3) !important;
+}
+
+.arena-stat-item:active {
+  transform: translateY(-1px) scale(0.985) !important;
+}
+
+.arena-stat-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 14px rgba(0, 71, 171, 0.26) !important;
+}
+
+.arena-stat-text strong {
+  font-size: 1.15rem !important;
+  line-height: 1.1 !important;
+}
+
+.arena-stat-text small {
+  font-size: 0.7rem !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- PAGE 4: FOUNDER — Sleek Segmented Tab Buttons & Minimal Social Buttons ---------- */
+.founder-tabs {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 6px !important;
+  border-radius: 16px !important;
+  background: rgba(224, 242, 255, 0.72) !important;
+  border: 1px solid #bae6fd !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 8px 22px rgba(10, 37, 64, 0.08) !important;
+  align-self: center !important;
+  margin: 0 auto 24px !important;
+}
+
+[data-theme='dark'] .founder-tabs {
+  background: rgba(10, 37, 64, 0.78) !important;
+  border-color: rgba(125, 211, 252, 0.26) !important;
+  box-shadow: 0 10px 26px rgba(2, 11, 24, 0.45) !important;
+}
+
+.founder-tab-pill,
+[data-theme='dark'] .founder-tab-pill {
+  height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 11px !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  gap: 8px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.founder-tab-pill:not(.is-active):hover {
+  background: rgba(0, 168, 255, 0.1) !important;
+  color: #0047ab !important;
+}
+
+[data-theme='dark'] .founder-tab-pill:not(.is-active):hover {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: #e0f2ff !important;
+}
+
+.founder-tab-pill.is-active,
+[data-theme='dark'] .founder-tab-pill.is-active {
+  background: linear-gradient(135deg, #00a8ff 0%, #0284c7 48%, #0047ab 100%) !important;
+  border-color: rgba(186, 230, 253, 0.65) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 18px rgba(0, 71, 171, 0.3) !important;
+}
+
+.social-tile,
+[data-theme='dark'] .social-tile {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.social-tile:hover {
+  transform: translateY(-3px) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 10px 22px rgba(0, 168, 255, 0.26) !important;
+}
+
+.social-tile .social-svg-icon {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* ---------- PAGE 5: INDIA ANALYTICS — Clean Filter Chip Button & Refined Controls ---------- */
+.exploring-pill,
+[data-theme='dark'] .exploring-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 30px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  font-size: 0.82rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  background: linear-gradient(135deg, #00a8ff 0%, #0284c7 52%, #0047ab 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.7) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 6px 14px rgba(0, 71, 171, 0.24) !important;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.exploring-pill:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.08) !important;
+  box-shadow: 0 8px 18px rgba(0, 168, 255, 0.36) !important;
+}
+
+.india-right-stack .metric-pill {
+  border-radius: 999px !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 14px rgba(0, 71, 171, 0.28) !important;
+}
+
+.india-right-stack .highest-box {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.india-right-stack .highest-box:hover {
+  transform: translateY(-2px) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 12px 24px rgba(0, 168, 255, 0.2) !important;
+}
+
+@media (max-width: 640px) {
+  .explore-card-pro {
+    padding: 22px 18px 24px !important;
+  }
+
+  .founder-tabs {
+    width: 100%;
+    padding: 5px !important;
+  }
+
+  .founder-tab-pill,
+  [data-theme='dark'] .founder-tab-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}

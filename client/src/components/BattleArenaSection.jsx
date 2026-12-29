@@ -38,7 +38,7 @@ export function BattleArenaSection({ onLoginClick, onLaunchBattle }) {
               onClick={onLaunchBattle}
             >
               <span className="arena-stat-icon stat-blue">
-                <Code2 size={28} strokeWidth={2.7} />
+                <Code2 size={22} strokeWidth={1.9} />
               </span>
               <span className="arena-stat-text">
                 <strong>2+</strong>
@@ -54,7 +54,7 @@ export function BattleArenaSection({ onLoginClick, onLaunchBattle }) {
               onClick={onLaunchBattle}
             >
               <span className="arena-stat-icon stat-orange">
-                <Gamepad2 size={30} strokeWidth={2.1} fill="#ffffff" />
+                <Gamepad2 size={22} strokeWidth={1.9} />
               </span>
               <span className="arena-stat-text">
                 <strong className="live-word">
