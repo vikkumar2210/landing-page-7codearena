@@ -7020,3 +7020,350 @@ html {
     animation: none !important;
   }
 }
+
+/* ==================== FOUNDER NAME OVERLAY + REFINED HERO + CALM DARK MODE + RICH GLASSMORPHISM ==================== */
+
+/* 1. Founder & CEO — Saket Kumar sleek glass overlay on photo */
+.founder-photo-wrap {
+  margin-bottom: 58px !important;
+}
+
+.founder-photo-frame {
+  position: relative !important;
+}
+
+.founder-name-overlay {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(6, 19, 34, 0.72), rgba(10, 37, 64, 0.62));
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 8px 20px rgba(2, 11, 24, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.founder-name-text {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #f8fbff;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.founder-role-text {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #bae6fd;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.32);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  white-space: nowrap;
+}
+
+.nimcet-badge {
+  bottom: -44px !important;
+}
+
+@media (max-width: 520px) {
+  .founder-name-overlay {
+    padding: 7px 10px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .founder-name-text {
+    font-size: 0.84rem;
+  }
+
+  .founder-role-text {
+    font-size: 0.62rem;
+    padding: 2px 7px;
+  }
+}
+
+/* 2. Hero Text, Design, Alignment + Bigger Right Rig + Smaller Tightly-Arced 6 Boxes */
+.hero-copy {
+  max-width: 500px !important;
+  gap: 0 !important;
+  position: relative;
+  z-index: 6;
+}
+
+.hero-eyebrow {
+  margin: 0 0 10px !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.16em !important;
+  font-weight: 800 !important;
+}
+
+.hero-headline {
+  margin: 0 !important;
+  line-height: 1.05 !important;
+}
+
+.hero-description {
+  margin: 16px 0 14px !important;
+  max-width: 440px !important;
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem) !important;
+  line-height: 1.56 !important;
+}
+
+.hero-tagline {
+  margin: 0 0 24px !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.1em !important;
+}
+
+.hero-cta-wrap {
+  margin-top: 0 !important;
+}
+
+/* Bigger commanding dual-screen rig on the right */
+.hero-rig {
+  left: 69% !important;
+  bottom: 0 !important;
+  width: clamp(460px, 44vw, 680px) !important;
+  max-width: 52vw !important;
+}
+
+/* Smaller, tidy, studio-aligned 6 skewed boxes in a tight balanced arc around the bigger rig */
+.floating-badge,
+.floating-badge.badge-blue,
+.floating-badge.badge-orange {
+  width: clamp(92px, 7.3vw, 108px) !important;
+  min-height: clamp(60px, 4.6vw, 70px) !important;
+  padding: 7px 6px !important;
+  border-radius: 14px !important;
+}
+
+.floating-badge .badge-icon-wrap svg {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+.floating-badge .badge-title {
+  font-size: 0.68rem !important;
+  line-height: 1.14 !important;
+  margin-top: 3px !important;
+}
+
+.floating-badge .badge-subtitle {
+  font-size: 0.56rem !important;
+  line-height: 1.1 !important;
+}
+
+.pos-battle    { left: 46.5% !important; top: 57% !important; right: auto !important; }
+.pos-problems  { left: 49.5% !important; top: 31% !important; right: auto !important; }
+.pos-coding    { left: 59%   !important; top: 14% !important; right: auto !important; }
+.pos-course    { left: 73.5% !important; top: 14% !important; right: auto !important; }
+.pos-jobs      { left: 82.8% !important; top: 31% !important; right: auto !important; }
+.pos-community { left: 86%   !important; top: 57% !important; right: auto !important; }
+
+@media (max-width: 1180px) {
+  .pos-battle    { left: 45% !important; top: 58% !important; }
+  .pos-problems  { left: 48% !important; top: 31% !important; }
+  .pos-coding    { left: 58% !important; top: 14% !important; }
+  .pos-course    { left: 72% !important; top: 14% !important; }
+  .pos-jobs      { left: 82% !important; top: 31% !important; }
+  .pos-community { left: 85% !important; top: 58% !important; }
+}
+
+@media (max-width: 960px) {
+  .hero-rig {
+    left: 50% !important;
+    width: min(460px, 94vw) !important;
+    max-width: 94vw !important;
+  }
+
+  .pos-battle,
+  .pos-problems,
+  .pos-coding,
+  .pos-course,
+  .pos-jobs,
+  .pos-community {
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+  }
+
+  .floating-badge,
+  .floating-badge.badge-blue,
+  .floating-badge.badge-orange {
+    width: 100% !important;
+    min-height: 70px !important;
+  }
+}
+
+/* 3. Rich iPhone-Grade Glassmorphism EVERYWHERE + Calm, Non-Glaring Dark Mode Color Grading */
+:root {
+  --glass-heavy-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(224, 242, 255, 0.48) 100%);
+  --glass-heavy-nav: rgba(244, 250, 255, 0.74);
+  --glass-heavy-border: 1px solid rgba(255, 255, 255, 0.82);
+  --glass-heavy-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(2, 132, 199, 0.1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.52);
+  --glass-heavy-shadow: 0 20px 44px rgba(10, 37, 64, 0.1), 0 4px 14px rgba(0, 71, 171, 0.06);
+}
+
+[data-theme='dark'] {
+  /* Calm deep midnight sapphire — ZERO harsh bulb-like neon glare! */
+  --unified-page-bg:
+    radial-gradient(ellipse 48% 50% at 18% 20%, rgba(7, 89, 133, 0.24) 0%, transparent 74%),
+    radial-gradient(ellipse 44% 46% at 84% 70%, rgba(0, 71, 171, 0.2) 0%, transparent 74%),
+    linear-gradient(180deg, #061322 0%, #091d34 52%, #061322 100%) !important;
+
+  --glass-heavy-bg: linear-gradient(145deg, rgba(16, 40, 68, 0.58) 0%, rgba(8, 26, 48, 0.44) 100%);
+  --glass-heavy-nav: rgba(7, 20, 36, 0.68);
+  --glass-heavy-border: 1px solid rgba(186, 230, 253, 0.18);
+  --glass-heavy-rim:
+    inset 0 1px 0 rgba(224, 242, 255, 0.16),
+    inset 0 -1px 0 rgba(10, 37, 64, 0.26),
+    inset 1px 0 0 rgba(224, 242, 255, 0.08);
+  --glass-heavy-shadow: 0 22px 48px rgba(2, 8, 18, 0.52), 0 2px 10px rgba(2, 8, 18, 0.28);
+}
+
+/* Heavy frosted glass applied uniformly across all surfaces */
+.navbar,
+[data-theme='dark'] .navbar {
+  background: var(--glass-heavy-nav) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(155%) !important;
+  backdrop-filter: blur(26px) saturate(155%) !important;
+  border-bottom: var(--glass-heavy-border) !important;
+  box-shadow: var(--glass-heavy-rim), 0 8px 24px rgba(2, 11, 24, 0.18) !important;
+}
+
+.explore-card-classic,
+.arena-card-frame,
+.arena-stat-item,
+.founder-card-inner,
+.founder-tabs,
+.india-banner-inner,
+.india-dash-inner,
+.top-state-inner,
+.metric-card-inner,
+.highest-box,
+.social-tile,
+.alt-mini-card,
+.nimcet-badge,
+.floating-badge,
+.floating-badge.badge-blue,
+.floating-badge.badge-orange,
+[data-theme='dark'] .explore-card-classic,
+[data-theme='dark'] .arena-card-frame,
+[data-theme='dark'] .arena-stat-item,
+[data-theme='dark'] .founder-card-inner,
+[data-theme='dark'] .founder-tabs,
+[data-theme='dark'] .india-banner-inner,
+[data-theme='dark'] .india-dash-inner,
+[data-theme='dark'] .top-state-inner,
+[data-theme='dark'] .metric-card-inner,
+[data-theme='dark'] .highest-box,
+[data-theme='dark'] .social-tile,
+[data-theme='dark'] .alt-mini-card,
+[data-theme='dark'] .nimcet-badge,
+[data-theme='dark'] .floating-badge,
+[data-theme='dark'] .floating-badge.badge-blue,
+[data-theme='dark'] .floating-badge.badge-orange {
+  background: var(--glass-heavy-bg) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+  backdrop-filter: blur(24px) saturate(155%) !important;
+  border: var(--glass-heavy-border) !important;
+  box-shadow: var(--glass-heavy-rim), var(--glass-heavy-shadow) !important;
+}
+
+/* Tone down harsh Dark Mode "bulb-like" glows into calm, refined luxury polish */
+[data-theme='dark'] .explore-title .title-main,
+[data-theme='dark'] .explore-title .title-o,
+[data-theme='dark'] .hero-headline,
+[data-theme='dark'] .headline-line-1,
+[data-theme='dark'] .tagline-orange,
+[data-theme='dark'] .title-o,
+[data-theme='dark'] .skills-orange,
+[data-theme='dark'] .arena-orange,
+[data-theme='dark'] .arena-cursor,
+[data-theme='dark'] .vb-orange,
+[data-theme='dark'] .hl-orange,
+[data-theme='dark'] .nimcet-rank,
+[data-theme='dark'] .title-india-orange,
+[data-theme='dark'] .highest-orange,
+[data-theme='dark'] .universe-cursor,
+[data-theme='dark'] .code-tag.tag-open,
+[data-theme='dark'] .code-tag.tag-close {
+  text-shadow: none !important;
+}
+
+[data-theme='dark'] .headline-line-2 .universe-gradient {
+  filter: none !important;
+}
+
+[data-theme='dark'] .badge-orbit-rect,
+[data-theme='dark'] .floating-badge.badge-orange .badge-orbit-rect,
+[data-theme='dark'] .floating-badge.badge-blue .badge-orbit-rect {
+  stroke: rgba(125, 211, 252, 0.56) !important;
+  filter: none !important;
+}
+
+[data-theme='dark'] .explore-card-classic .pill-glow-clean .pill-face {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.62), rgba(0, 71, 171, 0.68)) !important;
+  border-color: rgba(186, 230, 253, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 8px 20px rgba(2, 8, 18, 0.36) !important;
+}
+
+[data-theme='dark'] .explore-card-classic .classic-pill-icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme='dark'] .explore-card-classic .classic-pill-icon svg {
+  filter: none !important;
+}
+
+[data-theme='dark'] .btn-create-account .cta-face {
+  background: linear-gradient(135deg, #0284c7 0%, #0047ab 100%) !important;
+  border-color: rgba(186, 230, 253, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 24px rgba(2, 8, 18, 0.44) !important;
+}
+
+[data-theme='dark'] .explore-cta-btn.explore-cta-pro,
+[data-theme='dark'] .founder-tab-pill.is-active,
+[data-theme='dark'] .btn-premium,
+[data-theme='dark'] .exploring-pill {
+  background: linear-gradient(135deg, #0284c7 0%, #0047ab 100%) !important;
+  border-color: rgba(186, 230, 253, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px rgba(2, 8, 18, 0.36) !important;
+}
+
+[data-theme='dark'] .arena-live-popup {
+  background: rgba(8, 26, 48, 0.72) !important;
+  border-color: rgba(186, 230, 253, 0.24) !important;
+  box-shadow: 0 10px 24px rgba(2, 8, 18, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-theme='dark'] .state-blink-dot .dot-core {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7), 0 0 5px rgba(56, 189, 248, 0.5) !important;
+}
+
+[data-theme='dark'] .state-blink-dot.is-top .dot-core {
+  box-shadow: 0 0 0 1.5px rgba(0, 71, 171, 0.85), 0 0 8px rgba(56, 189, 248, 0.65) !important;
+}
+
+[data-theme='dark'] .scroll-top-btn {
+  background: rgba(12, 34, 58, 0.66) !important;
+  border-color: rgba(186, 230, 253, 0.26) !important;
+  box-shadow: 0 10px 24px rgba(2, 8, 18, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}

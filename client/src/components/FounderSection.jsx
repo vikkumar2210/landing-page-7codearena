@@ -109,9 +109,13 @@ export function FounderSection({ onActionClick }) {
                     <div className="founder-photo-frame">
                       <img
                         src="/founder-photo-real.jpg"
-                        alt="Founder & CEO of 7CodeArena"
+                        alt="Saket Kumar — Founder & CEO of 7CodeArena"
                         className="founder-photo-img founder-photo-zoomed"
                       />
+                      <div className="founder-name-overlay">
+                        <strong className="founder-name-text">Saket Kumar</strong>
+                        <span className="founder-role-text">Founder &amp; CEO</span>
+                      </div>
                     </div>
                     <div className="nimcet-badge">
                       <span className="nimcet-label">NIMCET 2023</span>
