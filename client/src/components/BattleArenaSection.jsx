@@ -2,7 +2,7 @@ import React from 'react';
 import { Code2, Gamepad2 } from 'lucide-react';
 import { SectionBubbles } from './AmbientBubbles.jsx';
 
-export function BattleArenaSection({ onLoginClick, onLaunchBattle }) {
+export function BattleArenaSection({ onLaunchBattle }) {
   return (
     <section
       id="battle-arena"
@@ -66,21 +66,19 @@ export function BattleArenaSection({ onLoginClick, onLaunchBattle }) {
           </div>
         </div>
 
-        {/* Right Arena Preview Card with blue-to-orange gradient border */}
+        {/* Right Arena Showcase Card with looped animated video (exact same box shape, zoomed, no login button) */}
         <div className="arena-visual-col">
           <div className="arena-card-frame">
-            <div className="arena-card-inner">
-              <img
-                src="/battle-arena-card.png"
-                alt="7CodeArena live battle arena — Ankit reached Diamond rank!"
-                className="arena-card-img"
-              />
-              {/* Interactive hit area directly over the exact "Login with Account →" pill */}
-              <button
-                type="button"
-                className="arena-login-hotspot"
-                onClick={onLoginClick}
-                aria-label="Login with Account"
+            <div className="arena-card-inner arena-video-box">
+              <video
+                src="/arena-gif.mp4"
+                className="arena-card-video"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label="7CodeArena live battle arena animation"
               />
             </div>
           </div>

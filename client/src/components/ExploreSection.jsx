@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Swords, ArrowRight, Code2 } from 'lucide-react';
+import { Rocket, Gamepad2, Compass, BarChart3, ArrowRight } from 'lucide-react';
 import { SectionBubbles } from './AmbientBubbles.jsx';
 
 export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
@@ -30,8 +30,10 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
         <div className="explore-grid">
           <article className="explore-card explore-card-blue explore-card-pro">
             <div className="explore-pro-header">
-              <span className="explore-pro-badge">
-                <Sparkles size={14} strokeWidth={2} />
+              <span className="explore-pro-badge explore-badge-top">
+                <span className="explore-badge-icon" aria-hidden="true">
+                  <Rocket size={16} strokeWidth={2} />
+                </span>
                 <span>Ignite Your Experience</span>
               </span>
             </div>
@@ -46,7 +48,7 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
               </div>
 
               <button type="button" className="explore-cta-btn explore-cta-pro" onClick={onExploreClick}>
-                <Code2 size={18} strokeWidth={2} className="explore-pro-icon" />
+                <Compass size={18} strokeWidth={2} className="explore-pro-icon" />
                 <span>Let&rsquo;s Explore</span>
                 <ArrowRight size={17} strokeWidth={2.2} className="explore-pro-arrow" />
               </button>
@@ -55,8 +57,10 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
 
           <article className="explore-card explore-card-orange explore-card-pro">
             <div className="explore-pro-header">
-              <span className="explore-pro-badge">
-                <Swords size={14} strokeWidth={2} />
+              <span className="explore-pro-badge explore-badge-top">
+                <span className="explore-badge-icon" aria-hidden="true">
+                  <Gamepad2 size={17} strokeWidth={2} />
+                </span>
                 <span>Live Battle Problems</span>
               </span>
             </div>
@@ -85,7 +89,7 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
               </p>
 
               <button type="button" className="explore-cta-btn explore-cta-pro" onClick={onPracticeClick}>
-                <Swords size={17} strokeWidth={2} className="explore-pro-icon" />
+                <BarChart3 size={17} strokeWidth={2.2} className="explore-pro-icon" />
                 <span>Let&rsquo;s Practice</span>
                 <ArrowRight size={17} strokeWidth={2.2} className="explore-pro-arrow" />
               </button>

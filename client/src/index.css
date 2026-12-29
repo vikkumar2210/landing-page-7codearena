@@ -6662,3 +6662,76 @@ html {
     justify-content: center;
   }
 }
+
+/* ==================== FOUNDER ZOOMED PHOTO + PAGE 3 LOOPING VIDEO BOX + PRO ORIGINAL PAGE 2 TOP ICONS ==================== */
+/* Page 4: Keep exact Founder photo frame shape/length, smoothly zoom the new photo inside */
+.founder-photo-frame {
+  aspect-ratio: 540 / 386;
+  overflow: hidden !important;
+}
+
+.founder-photo-img.founder-photo-zoomed {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 34% !important;
+  transform: scale(1.16) !important;
+  transform-origin: center 40% !important;
+  display: block !important;
+}
+
+/* Page 3: Keep exact original box shape (902 / 658), fit & zoom the looping video cleanly inside */
+.arena-card-inner.arena-video-box {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 902 / 658 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: #0a2540 !important;
+}
+
+.arena-card-video {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: scale(1.18) !important;
+  transform-origin: center center !important;
+}
+
+/* Page 2: Crisp professional top badge with original Rocket & Gamepad2 icons */
+.explore-pro-badge.explore-badge-top {
+  height: 38px !important;
+  padding: 0 16px 0 6px !important;
+  gap: 9px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(224, 242, 255, 0.88)) !important;
+  border: 1px solid #bae6fd !important;
+  color: #0a2540 !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: 0 8px 20px rgba(0, 71, 171, 0.12), inset 0 1px 0 #ffffff !important;
+}
+
+[data-theme='dark'] .explore-pro-badge.explore-badge-top {
+  background: linear-gradient(145deg, rgba(10, 37, 64, 0.88), rgba(7, 89, 133, 0.56)) !important;
+  border-color: rgba(125, 211, 252, 0.36) !important;
+  color: #e0f2ff !important;
+  box-shadow: 0 10px 24px rgba(2, 11, 24, 0.45), inset 0 1px 0 rgba(224, 242, 255, 0.2) !important;
+}
+
+.explore-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00a8ff 0%, #0284c7 52%, #0047ab 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 71, 171, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}

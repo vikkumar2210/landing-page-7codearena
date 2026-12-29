@@ -108,9 +108,9 @@ export function FounderSection({ onActionClick }) {
                   <div className="founder-photo-wrap">
                     <div className="founder-photo-frame">
                       <img
-                        src="/founder-photo.png"
+                        src="/founder-photo-real.jpg"
                         alt="Founder & CEO of 7CodeArena"
-                        className="founder-photo-img"
+                        className="founder-photo-img founder-photo-zoomed"
                       />
                     </div>
                     <div className="nimcet-badge">
