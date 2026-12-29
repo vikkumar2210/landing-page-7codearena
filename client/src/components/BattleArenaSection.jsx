@@ -1,5 +1,6 @@
 import React from 'react';
 import { Code2, Gamepad2 } from 'lucide-react';
+import { SectionBubbles } from './AmbientBubbles.jsx';
 
 export function BattleArenaSection({ onLoginClick, onLaunchBattle }) {
   return (
@@ -8,6 +9,7 @@ export function BattleArenaSection({ onLoginClick, onLaunchBattle }) {
       className="arena-section"
       aria-labelledby="arena-heading"
     >
+      <SectionBubbles variant="arena" />
       <div className="arena-container">
         {/* Left Copy Column */}
         <div className="arena-copy">

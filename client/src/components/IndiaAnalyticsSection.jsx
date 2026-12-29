@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BarChart3, Crown, MapPin, Users } from 'lucide-react';
 import { apiRequest } from '../api.js';
+import { SectionBubbles } from './AmbientBubbles.jsx';
 
 const DEFAULT_REGIONAL = {
   totalUsers: 36820,
@@ -124,6 +125,7 @@ export function IndiaAnalyticsSection({ theme }) {
 
   return (
     <section id="india-analytics" className="india-section" aria-labelledby="india-heading">
+      <SectionBubbles variant="india" />
       <div className="india-container">
         <div className="india-header">
           <h2 id="india-heading" className="india-title">

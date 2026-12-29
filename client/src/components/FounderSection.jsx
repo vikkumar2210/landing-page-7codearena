@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SectionBubbles } from './AmbientBubbles.jsx';
 import {
   Crown,
   Handshake,
@@ -76,6 +77,7 @@ export function FounderSection({ onActionClick }) {
       className="founder-section"
       aria-labelledby="founder-heading"
     >
+      <SectionBubbles variant="founder" />
       <div className="founder-container">
         {/* Top 3 Pill Tabs */}
         <div className="founder-tabs" role="tablist" aria-label="About 7CodeArena">

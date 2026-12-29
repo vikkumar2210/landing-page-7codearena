@@ -6,7 +6,7 @@ import { ExploreSection } from './components/ExploreSection.jsx';
 import { BattleArenaSection } from './components/BattleArenaSection.jsx';
 import { FounderSection } from './components/FounderSection.jsx';
 import { IndiaAnalyticsSection } from './components/IndiaAnalyticsSection.jsx';
-import { AmbientBubbles } from './components/AmbientBubbles.jsx';
+import { SectionBubbles } from './components/AmbientBubbles.jsx';
 import {
   AuthModal,
   FeatureModal,
@@ -185,7 +185,6 @@ export default function App() {
 
   return (
     <div className="app-shell" id="top">
-      <AmbientBubbles />
       <Navbar
         theme={theme}
         onToggleTheme={handleToggleTheme}
@@ -198,6 +197,7 @@ export default function App() {
       />
 
       <main className="hero-section">
+        <SectionBubbles variant="hero" />
         {/* Seamless Light & Dark arena artwork layers */}
         <div className="hero-art-stage" aria-hidden="true">
           <div className="hero-media-frame">

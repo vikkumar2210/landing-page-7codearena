@@ -1,11 +1,13 @@
 import React from 'react';
 import { Rocket, Gamepad2, Compass, BarChart3 } from 'lucide-react';
+import { SectionBubbles } from './AmbientBubbles.jsx';
 
 export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
   const isDark = theme === 'dark';
 
   return (
     <section id="explore" className="explore-section" aria-labelledby="explore-heading">
+      <SectionBubbles variant="explore" />
       <div className="explore-container">
         <div className="explore-heading-row">
           <div className="explore-bars bars-left" aria-hidden="true">

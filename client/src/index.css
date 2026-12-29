@@ -2970,249 +2970,126 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   }
 }
 
-/* ==================== PURE CSS AMBIENT GRADIENT + 3D GLASS BUBBLES BACKGROUND (LIGHT & DARK) ==================== */
-.ambient-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+/* ==================== SEAMLESS PER-SECTION BACKGROUNDS + MIXED 3D GLASS BUBBLES ==================== */
+/* Every section shares identical top & bottom edge colors (#EAF2FF Light / #000717 Dark) so ZERO seam is visible! */
+:root {
+  --seam-bg: #eaf2ff;
 }
 
-.ambient-gradient {
-  position: absolute;
-  inset: 0;
-  /* Light Mode — exact dreamy pastel sky / lavender / soft pink mesh from reference image */
-  background:
-    radial-gradient(ellipse 46% 52% at 8% 12%, #a8e0ff 0%, rgba(168, 224, 255, 0) 68%),
-    radial-gradient(ellipse 44% 46% at 28% 22%, #fdf7fb 0%, rgba(253, 247, 251, 0) 70%),
-    radial-gradient(ellipse 52% 58% at 84% 24%, #cfa9ff 0%, rgba(207, 169, 255, 0) 70%),
-    radial-gradient(ellipse 48% 54% at 96% 58%, #9dc5ff 0%, rgba(157, 197, 255, 0) 72%),
-    radial-gradient(ellipse 50% 48% at 24% 88%, #fad0f2 0%, rgba(250, 208, 242, 0) 70%),
-    radial-gradient(ellipse 46% 44% at 56% 84%, #b9ecff 0%, rgba(185, 236, 255, 0) 70%),
-    linear-gradient(135deg, #dff3ff 0%, #ede6ff 48%, #d2e0ff 100%);
+[data-theme='dark'] {
+  --seam-bg: #000717;
 }
 
-[data-theme='dark'] .ambient-gradient {
-  /* Dark Mode — exact deep midnight sapphire glow from reference image */
-  background:
-    radial-gradient(ellipse 48% 52% at 26% 18%, rgba(2, 52, 132, 0.72) 0%, rgba(2, 32, 84, 0) 68%),
-    radial-gradient(ellipse 44% 48% at 82% 86%, rgba(0, 62, 148, 0.48) 0%, rgba(0, 32, 82, 0) 68%),
-    radial-gradient(ellipse 58% 60% at 6% 74%, rgba(0, 36, 98, 0.44) 0%, rgba(0, 20, 58, 0) 72%),
-    radial-gradient(ellipse 50% 48% at 92% 16%, rgba(2, 34, 92, 0.34) 0%, rgba(0, 14, 42, 0) 72%),
-    linear-gradient(160deg, #00040e 0%, #010b22 46%, #000718 100%);
+html,
+body {
+  background: var(--seam-bg) !important;
 }
 
-.ambient-bubbles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Base photorealistic 3D glass sphere (Light Mode iridescent pearl-glass default) */
-.ambient-bubble {
-  position: absolute;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.34) 16%, rgba(212, 232, 255, 0.14) 44%, rgba(196, 178, 255, 0.24) 74%, rgba(255, 210, 242, 0.38) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
-  box-shadow:
-    inset 4px 5px 16px rgba(255, 255, 255, 0.95),
-    inset -5px -6px 18px rgba(148, 128, 255, 0.32),
-    inset -2px 5px 14px rgba(110, 205, 255, 0.28),
-    0 12px 30px rgba(110, 130, 210, 0.14);
-  animation: bubbleDriftA 11s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Crisp glossy upper-left specular dot */
-.ambient-bubble::before {
-  content: '';
-  position: absolute;
-  left: 16%;
-  top: 12%;
-  width: 28%;
-  height: 16%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.45) 55%, transparent 100%);
-  transform: rotate(-34deg);
-}
-
-/* Delicate iridescent lower-right rim reflection */
-.ambient-bubble::after {
-  content: '';
-  position: absolute;
-  right: 10%;
-  bottom: 9%;
-  width: 34%;
-  height: 18%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 206, 244, 0.28) 55%, transparent 100%);
-  transform: rotate(-36deg);
-}
-
-/* Dark Mode — electric sapphire rim + warm golden-orange bottom-right caustic glow */
-[data-theme='dark'] .ambient-bubble {
-  background:
-    radial-gradient(circle at 28% 24%, rgba(56, 189, 248, 0.28) 0%, rgba(0, 71, 171, 0.14) 24%, rgba(0, 12, 34, 0.56) 62%, rgba(0, 8, 26, 0.78) 100%);
-  border: 1.5px solid rgba(110, 196, 255, 0.52);
-  box-shadow:
-    inset 4px 5px 16px rgba(0, 168, 255, 0.85),
-    inset 1.5px 2px 3px rgba(196, 238, 255, 0.95),
-    inset -5px -6px 18px rgba(255, 138, 0, 0.92),
-    inset -1.5px -2px 4px rgba(255, 224, 150, 0.95),
-    -4px -4px 20px rgba(0, 148, 255, 0.24),
-    5px 6px 22px rgba(255, 138, 0, 0.22);
-}
-
-[data-theme='dark'] .ambient-bubble::before {
-  left: 17%;
-  top: 13%;
-  width: 26%;
-  height: 14%;
-  background: radial-gradient(ellipse at center, rgba(224, 246, 255, 0.98) 0%, rgba(56, 189, 248, 0.6) 52%, transparent 100%);
-}
-
-[data-theme='dark'] .ambient-bubble::after {
-  right: 8%;
-  bottom: 7%;
-  width: 36%;
-  height: 18%;
-  background: radial-gradient(ellipse at center, rgba(255, 232, 168, 0.95) 0%, rgba(255, 148, 0, 0.62) 55%, transparent 100%);
-}
-
-/* Exact 10 bubble placements matching BOTH user reference images */
-.b-tl-giant {
-  left: -6%;
-  top: -18%;
-  width: clamp(220px, 24vw, 390px);
-  height: clamp(220px, 24vw, 390px);
-  animation-name: bubbleDriftB;
-  animation-duration: 14s;
-}
-
-.b-tl-small {
-  left: 14.5%;
-  top: 5.5%;
-  width: clamp(36px, 4.1vw, 64px);
-  height: clamp(36px, 4.1vw, 64px);
-  animation-duration: 9.5s;
-  animation-delay: 0.4s;
-}
-
-.b-ml-med {
-  left: 5.5%;
-  top: 31%;
-  width: clamp(54px, 5.8vw, 92px);
-  height: clamp(54px, 5.8vw, 92px);
-  animation-name: bubbleDriftB;
-  animation-duration: 11.5s;
-  animation-delay: 1.1s;
-}
-
-.b-bl-large {
-  left: 1.8%;
-  top: 54%;
-  width: clamp(92px, 10vw, 164px);
-  height: clamp(92px, 10vw, 164px);
-  animation-duration: 12.8s;
-  animation-delay: 0.7s;
-}
-
-.b-bl-tiny {
-  left: 11.4%;
-  top: 84%;
-  width: clamp(30px, 3.2vw, 52px);
-  height: clamp(30px, 3.2vw, 52px);
-  animation-name: bubbleDriftB;
-  animation-duration: 8.8s;
-  animation-delay: 1.6s;
-}
-
-.b-tr-tiny {
-  right: 12.5%;
-  top: 6.5%;
-  width: clamp(28px, 3vw, 48px);
-  height: clamp(28px, 3vw, 48px);
-  animation-duration: 9.2s;
-  animation-delay: 0.9s;
-}
-
-.b-tr-large {
-  right: 1.2%;
-  top: 12%;
-  width: clamp(86px, 9.4vw, 154px);
-  height: clamp(86px, 9.4vw, 154px);
-  animation-name: bubbleDriftB;
-  animation-duration: 13.2s;
-  animation-delay: 0.3s;
-}
-
-.b-mr-med {
-  right: 11%;
-  top: 43%;
-  width: clamp(46px, 5vw, 82px);
-  height: clamp(46px, 5vw, 82px);
-  animation-duration: 10.6s;
-  animation-delay: 1.4s;
-}
-
-.b-br-small {
-  right: 21%;
-  top: 78%;
-  width: clamp(42px, 4.5vw, 74px);
-  height: clamp(42px, 4.5vw, 74px);
-  animation-name: bubbleDriftB;
-  animation-duration: 10.2s;
-  animation-delay: 0.6s;
-}
-
-.b-br-giant {
-  right: -5%;
-  bottom: -16%;
-  width: clamp(230px, 26vw, 420px);
-  height: clamp(230px, 26vw, 420px);
-  animation-duration: 15s;
-  animation-delay: 0.2s;
-}
-
-@keyframes bubbleDriftA {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(6px, -12px, 0); }
-}
-
-@keyframes bubbleDriftB {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-7px, 10px, 0); }
-}
-
-/* Isolate root so fixed z-index:-1 bubbles stay visible while blend modes pierce straight into gradient */
 .app-shell {
   position: relative;
-  isolation: isolate;
-  background: transparent !important;
+  background: var(--seam-bg) !important;
   background-image: none !important;
 }
 
-.app-shell > main,
-.app-shell > section {
-  position: relative;
-}
-
-/* Keep every section transparent so the continuous gradient + bubbles flow edge-to-edge */
 .hero-section,
 .explore-section,
 .arena-section,
 .founder-section,
 .india-section {
-  background: transparent !important;
+  position: relative;
+  overflow: clip;
+  border: 0 !important;
+  margin: 0 !important;
 }
 
-/* Remove solid edge blocks in Hero so bubbles & gradient stay visible behind the hero */
-.hero-left-fade {
-  background: none !important;
+/* Keep foreground content crisp above each section's animated bubble layer */
+.hero-container,
+.explore-container,
+.arena-container,
+.founder-container,
+.india-container {
+  position: relative;
+  z-index: 2;
 }
 
+/* ---------- LIGHT MODE: Seamless dreamy pastel sky/lavender/pink per-section pages ---------- */
+.hero-section {
+  background:
+    radial-gradient(ellipse 46% 52% at 14% 26%, rgba(168, 224, 255, 0.72) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 48% at 86% 32%, rgba(207, 169, 255, 0.48) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 40% at 32% 76%, rgba(250, 208, 242, 0.46) 0%, transparent 72%),
+    linear-gradient(180deg, #eaf2ff 0%, #f3f7ff 52%, #eaf2ff 100%) !important;
+}
+
+.explore-section {
+  background:
+    radial-gradient(ellipse 48% 50% at 16% 50%, rgba(168, 224, 255, 0.64) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 52% at 84% 48%, rgba(207, 169, 255, 0.52) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 38% at 50% 62%, rgba(250, 208, 242, 0.42) 0%, transparent 70%),
+    linear-gradient(180deg, #eaf2ff 0%, #f4eeff 52%, #eaf2ff 100%) !important;
+}
+
+.arena-section {
+  background:
+    radial-gradient(ellipse 50% 54% at 76% 48%, rgba(157, 197, 255, 0.62) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 48% at 22% 52%, rgba(250, 208, 242, 0.44) 0%, transparent 70%),
+    linear-gradient(180deg, #eaf2ff 0%, #edf3ff 50%, #eaf2ff 100%) !important;
+}
+
+.founder-section {
+  background:
+    radial-gradient(ellipse 48% 52% at 18% 46%, rgba(207, 169, 255, 0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 52% at 82% 54%, rgba(168, 224, 255, 0.62) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 38% at 52% 48%, rgba(253, 242, 248, 0.58) 0%, transparent 72%),
+    linear-gradient(180deg, #eaf2ff 0%, #f5f0ff 52%, #eaf2ff 100%) !important;
+}
+
+.india-section {
+  background:
+    radial-gradient(ellipse 50% 52% at 18% 56%, rgba(168, 224, 255, 0.64) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 48% at 84% 44%, rgba(207, 169, 255, 0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 38% at 54% 72%, rgba(250, 208, 242, 0.42) 0%, transparent 72%),
+    linear-gradient(180deg, #eaf2ff 0%, #eff5ff 50%, #eaf2ff 100%) !important;
+}
+
+/* ---------- DARK MODE: Seamless deep sapphire per-section pages (zero seam edge!) ---------- */
+[data-theme='dark'] .hero-section {
+  background:
+    radial-gradient(ellipse 48% 52% at 24% 24%, rgba(2, 54, 136, 0.58) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 48% at 82% 72%, rgba(0, 56, 138, 0.44) 0%, transparent 70%),
+    linear-gradient(180deg, #000717 0%, #011132 52%, #000717 100%) !important;
+}
+
+[data-theme='dark'] .explore-section {
+  background:
+    radial-gradient(ellipse 48% 54% at 18% 50%, rgba(2, 52, 134, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 84% 50%, rgba(0, 48, 122, 0.46) 0%, transparent 72%),
+    linear-gradient(180deg, #000717 0%, #01102f 52%, #000717 100%) !important;
+}
+
+[data-theme='dark'] .arena-section {
+  background:
+    radial-gradient(ellipse 52% 54% at 74% 48%, rgba(2, 58, 144, 0.58) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 46% at 20% 54%, rgba(0, 40, 108, 0.42) 0%, transparent 72%),
+    linear-gradient(180deg, #000717 0%, #011235 50%, #000717 100%) !important;
+}
+
+[data-theme='dark'] .founder-section {
+  background:
+    radial-gradient(ellipse 48% 54% at 20% 46%, rgba(2, 52, 134, 0.54) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 52% at 84% 56%, rgba(0, 48, 124, 0.44) 0%, transparent 72%),
+    linear-gradient(180deg, #000717 0%, #010f2d 52%, #000717 100%) !important;
+}
+
+[data-theme='dark'] .india-section {
+  background:
+    radial-gradient(ellipse 50% 52% at 20% 58%, rgba(2, 56, 138, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 48% at 84% 42%, rgba(0, 50, 126, 0.46) 0%, transparent 72%),
+    linear-gradient(180deg, #000717 0%, #011132 50%, #000717 100%) !important;
+}
+
+/* Remove solid Hero blocks & blend artwork seamlessly right into each section's gradient */
+.hero-left-fade,
 [data-theme='dark'] .hero-left-fade {
   background: none !important;
 }
@@ -3225,20 +3102,128 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
   mix-blend-mode: lighten;
 }
 
-/* Soft translucent navbar letting the bubble sky glow through */
+/* Per-section mixed-size 3D glass bubbles container */
+.sec-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Base photorealistic glass bubble (Light Mode pearl-iridescent) */
+.sec-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.36) 18%, rgba(212, 232, 255, 0.14) 46%, rgba(196, 178, 255, 0.28) 76%, rgba(255, 210, 242, 0.42) 100%);
+  border: 1.4px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 3px 4px 12px rgba(255, 255, 255, 0.95),
+    inset -4px -5px 14px rgba(148, 128, 255, 0.32),
+    inset -2px 4px 10px rgba(110, 205, 255, 0.28),
+    0 10px 26px rgba(110, 130, 210, 0.16);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.sec-bubble::before {
+  content: '';
+  position: absolute;
+  left: 17%;
+  top: 13%;
+  width: 28%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.4) 55%, transparent 100%);
+  transform: rotate(-34deg);
+}
+
+.sec-bubble::after {
+  content: '';
+  position: absolute;
+  right: 11%;
+  bottom: 9%;
+  width: 34%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.72) 0%, rgba(255, 206, 244, 0.28) 55%, transparent 100%);
+  transform: rotate(-36deg);
+}
+
+/* Dark Mode — electric sky-blue top-left rim + warm golden-orange bottom-right caustic glow */
+[data-theme='dark'] .sec-bubble {
+  background:
+    radial-gradient(circle at 28% 24%, rgba(56, 189, 248, 0.32) 0%, rgba(0, 71, 171, 0.14) 24%, rgba(0, 12, 34, 0.54) 62%, rgba(0, 8, 26, 0.76) 100%);
+  border: 1.4px solid rgba(110, 196, 255, 0.54);
+  box-shadow:
+    inset 3px 4px 14px rgba(0, 168, 255, 0.85),
+    inset 1px 1.5px 3px rgba(196, 238, 255, 0.95),
+    inset -4px -5px 14px rgba(255, 138, 0, 0.92),
+    inset -1.5px -2px 3px rgba(255, 224, 150, 0.95),
+    -3px -3px 16px rgba(0, 148, 255, 0.24),
+    4px 5px 18px rgba(255, 138, 0, 0.22);
+}
+
+[data-theme='dark'] .sec-bubble::before {
+  background: radial-gradient(ellipse at center, rgba(224, 246, 255, 0.98) 0%, rgba(56, 189, 248, 0.6) 52%, transparent 100%);
+}
+
+[data-theme='dark'] .sec-bubble::after {
+  background: radial-gradient(ellipse at center, rgba(255, 232, 168, 0.95) 0%, rgba(255, 148, 0, 0.62) 55%, transparent 100%);
+}
+
+/* Smooth multi-directional animations (UP/DOWN + LEFT/RIGHT) */
+.sec-bubble.drift-a {
+  animation-name: bubbleDriftA;
+}
+
+.sec-bubble.drift-b {
+  animation-name: bubbleDriftB;
+}
+
+.sec-bubble.drift-c {
+  animation-name: bubbleDriftC;
+}
+
+@keyframes bubbleDriftA {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(20px, -26px, 0); }
+  50%  { transform: translate3d(-14px, -44px, 0); }
+  75%  { transform: translate3d(-24px, -14px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes bubbleDriftB {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(-22px, 24px, 0); }
+  50%  { transform: translate3d(16px, 38px, 0); }
+  75%  { transform: translate3d(24px, -12px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes bubbleDriftC {
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(28px, 18px, 0); }
+  66%  { transform: translate3d(-26px, -28px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Soft translucent navbar letting top section bubbles softly glow through */
 .navbar {
-  background: rgba(255, 255, 255, 0.56) !important;
+  background: rgba(234, 242, 255, 0.62) !important;
   -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
   backdrop-filter: blur(22px) saturate(185%) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.72) !important;
 }
 
 [data-theme='dark'] .navbar {
-  background: rgba(2, 12, 34, 0.56) !important;
+  background: rgba(0, 9, 26, 0.62) !important;
   border-bottom: 1px solid rgba(110, 196, 255, 0.16) !important;
 }
 
-/* Slightly more translucent frosted cards so the pastel/sapphire bubbles blur beautifully through them */
+/* Translucent frosted glass cards so drifting bubbles blur organically behind them */
 .explore-card,
 .explore-card-blue,
 .explore-card-orange,
@@ -3248,10 +3233,10 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 .founder-tab-pill,
 .india-banner-inner,
 .india-dash-inner {
-  background: rgba(255, 255, 255, 0.48) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
   -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
   backdrop-filter: blur(22px) saturate(185%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
 }
 
 [data-theme='dark'] .explore-card,
@@ -3263,7 +3248,7 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 [data-theme='dark'] .founder-tab-pill,
 [data-theme='dark'] .india-banner-inner,
 [data-theme='dark'] .india-dash-inner {
-  background: rgba(6, 22, 52, 0.46) !important;
+  background: rgba(5, 20, 48, 0.48) !important;
   border: 1px solid rgba(110, 196, 255, 0.18) !important;
 }
 
@@ -3274,14 +3259,14 @@ html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; background: v
 }
 
 @media (max-width: 640px) {
-  .b-tl-giant,
-  .b-br-giant {
-    opacity: 0.72;
+  .sec-bubble {
+    transform: scale(0.72);
+    opacity: 0.78;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-bubble {
+  .sec-bubble {
     animation: none !important;
   }
 }
