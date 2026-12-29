@@ -4692,3 +4692,108 @@ body {
     order: 3;
   }
 }
+
+/* ==================== INDIA MAP: LEFT MAP (BIGGER) + RIGHT TOP-STACKED CARDS + BALANCED SIDE GLASS SPACING ==================== */
+.india-section {
+  padding-inline: clamp(18px, 3vw, 44px) !important;
+  padding-top: 0 !important;
+  padding-bottom: clamp(28px, 3.2vw, 44px) !important;
+}
+
+.india-container {
+  max-width: 1280px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(6px, 1.2vw, 16px) !important;
+  gap: 16px !important;
+}
+
+.india-dash-inner.india-dash-rightstack {
+  padding: clamp(22px, 2.6vw, 32px) clamp(26px, 4vw, 52px) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.72fr) !important;
+  gap: clamp(24px, 3.4vw, 48px) !important;
+  align-items: start !important;
+}
+
+.india-dash-rightstack .india-map-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  background: transparent !important;
+}
+
+.india-dash-rightstack .india-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px !important;
+  margin-left: 0;
+  margin-right: auto;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.india-dash-rightstack .india-map-img,
+[data-theme='dark'] .india-dash-rightstack .india-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: drop-shadow(0 12px 24px rgba(10, 37, 64, 0.14));
+}
+
+.india-right-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 310px;
+  justify-self: end;
+  align-self: start;
+}
+
+.india-right-stack .metric-card-outer {
+  margin-top: 16px;
+}
+
+.india-right-stack .metric-card-inner {
+  padding: 26px 18px 22px !important;
+}
+
+.india-right-stack .highest-box-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .india-dash-inner.india-dash-rightstack {
+    grid-template-columns: 1fr !important;
+    padding: 22px clamp(18px, 4vw, 28px) !important;
+    gap: 24px !important;
+  }
+
+  .india-dash-rightstack .india-map-stage {
+    max-width: 460px !important;
+    margin-inline: auto;
+  }
+
+  .india-right-stack {
+    justify-self: center;
+    max-width: 360px;
+  }
+}
