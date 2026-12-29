@@ -28,14 +28,15 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
         </div>
 
         <div className="explore-grid">
-          <article className="explore-card explore-card-blue explore-card-pro">
-            <div className="explore-pro-header">
-              <span className="explore-pro-badge explore-badge-top">
-                <span className="explore-badge-icon" aria-hidden="true">
-                  <Rocket size={16} strokeWidth={2} />
+          <article className="explore-card explore-card-blue explore-card-classic">
+            <div className="card-pill-wrap">
+              <div className="card-pill pill-blue">
+                <span className="pill-rim" aria-hidden="true" />
+                <span className="pill-face">
+                  <Rocket size={21} className="pill-icon-rocket" strokeWidth={2.2} fill="#ffffff" />
+                  <span>Ignite Your Experience</span>
                 </span>
-                <span>Ignite Your Experience</span>
-              </span>
+              </div>
             </div>
 
             <div className="explore-card-body body-left">
@@ -55,14 +56,14 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
             </div>
           </article>
 
-          <article className="explore-card explore-card-orange explore-card-pro">
-            <div className="explore-pro-header">
-              <span className="explore-pro-badge explore-badge-top">
-                <span className="explore-badge-icon" aria-hidden="true">
-                  <Gamepad2 size={17} strokeWidth={2} />
+          <article className="explore-card explore-card-orange explore-card-classic">
+            <div className="card-pill-wrap">
+              <div className="card-pill pill-orange">
+                <span className="pill-face">
+                  <Gamepad2 size={23} strokeWidth={2.2} fill="#ffffff" className="pill-icon-gamepad" />
+                  <span>Live Battle Problems</span>
                 </span>
-                <span>Live Battle Problems</span>
-              </span>
+              </div>
             </div>
 
             <div className="explore-card-body body-right">
