@@ -223,15 +223,16 @@ export default function App() {
             <path className="signal-ray ray-b" d="M1180 420 Q1255 445 1320 465" />
           </svg>
 
-          <div className="hero-media-frame hero-coder-frame">
+          <div className="hero-rig">
+            {/* Layer 1 (Back): Clean dual-screen laptop + monitor + glowing orange desk ring */}
             <img
-              src="/hero-coder.png"
-              alt="7CodeArena developer coding at dual-screen arena desk"
-              className="hero-coder-img"
+              src="/hero-desk.png"
+              alt=""
+              className="hero-rig-desk"
             />
 
-            {/* Live running code — LEFT blank laptop screen */}
-            <div className="coder-screen coder-screen-left">
+            {/* Layer 2 (Middle): Live running code inside LEFT laptop blank display */}
+            <div className="rig-screen rig-screen-left">
               <div className="cs-bar">
                 <i className="cs-dot cs-r" />
                 <i className="cs-dot cs-y" />
@@ -269,8 +270,8 @@ export default function App() {
               <div className="cs-scan" />
             </div>
 
-            {/* Live running code — RIGHT blank monitor screen */}
-            <div className="coder-screen coder-screen-right">
+            {/* Layer 2 (Middle): Live running code inside RIGHT monitor blank display */}
+            <div className="rig-screen rig-screen-right">
               <div className="cs-bar">
                 <i className="cs-dot cs-live" />
                 <span>battle.live</span>
@@ -299,6 +300,13 @@ export default function App() {
               </div>
               <div className="cs-scan" />
             </div>
+
+            {/* Layer 3 (Front): Boy in 7CA hoodie layered directly in front of the live screens */}
+            <img
+              src="/hero-boy.png"
+              alt="7CodeArena developer coding on dual screens"
+              className="hero-rig-boy"
+            />
           </div>
         </div>
 

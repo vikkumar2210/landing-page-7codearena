@@ -12,18 +12,18 @@ function BadgeIcon({ type, accent }) {
   const colorClass = accent === 'orange' ? 'icon-orange' : 'icon-blue';
   switch (type) {
     case 'layers':
-      return <Layers size={30} strokeWidth={2.3} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.22" />;
+      return <Layers size={25} strokeWidth={2.3} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.22" />;
     case 'trophy':
-      return <Trophy size={30} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.24" />;
+      return <Trophy size={25} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.24" />;
     case 'code':
-      return <Code2 size={32} strokeWidth={2.8} className={`badge-icon ${colorClass}`} />;
+      return <Code2 size={26} strokeWidth={2.7} className={`badge-icon ${colorClass}`} />;
     case 'book':
-      return <BookOpen size={30} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.18" />;
+      return <BookOpen size={25} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.18" />;
     case 'briefcase':
-      return <Briefcase size={30} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.2" />;
+      return <Briefcase size={25} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.2" />;
     case 'users':
     default:
-      return <Users size={30} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.22" />;
+      return <Users size={25} strokeWidth={2.2} className={`badge-icon ${colorClass}`} fill="currentColor" fillOpacity="0.22" />;
   }
 }
 

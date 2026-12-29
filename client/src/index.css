@@ -3608,50 +3608,87 @@ body {
   to { stroke-dashoffset: -36; }
 }
 
-/* ==================== DUAL-SCREEN LIVE RUNNING CODE (EXACT POLYGON-LOCKED TO hero-coder.png) ==================== */
-.hero-media-frame.hero-coder-frame {
+/* ==================== 3-LAYER HERO RIG: DESK (BACK) → LIVE CODE (MIDDLE) → BOY (FRONT) ==================== */
+.hero-rig {
+  position: absolute;
   left: 69%;
-  width: clamp(390px, 38vw, 575px);
-  max-width: 45vw;
   bottom: 0;
+  transform: translateX(-50%);
+  width: clamp(410px, 40vw, 600px);
+  max-width: 48vw;
+  aspect-ratio: 1200 / 705;
   z-index: 2;
+  pointer-events: none;
 }
 
-.coder-screen {
+.hero-rig-desk {
+  position: absolute;
+  left: 0;
+  top: 8.51%;
+  width: 100%;
+  height: 77.3%;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 16px 30px rgba(0, 71, 171, 0.22));
+  user-select: none;
+}
+
+[data-theme='dark'] .hero-rig-desk {
+  filter:
+    drop-shadow(0 0 24px rgba(0, 168, 255, 0.26))
+    drop-shadow(0 12px 30px rgba(0, 0, 0, 0.52));
+}
+
+.hero-rig-boy {
+  position: absolute;
+  left: 28.5%;
+  bottom: 0;
+  width: 50%;
+  height: auto;
+  object-fit: contain;
+  z-index: 4;
+  filter: drop-shadow(0 14px 28px rgba(10, 37, 64, 0.28));
+  user-select: none;
+}
+
+[data-theme='dark'] .hero-rig-boy {
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.62));
+}
+
+/* Live running syntax-highlighted code strictly between desk & boy layers */
+.rig-screen {
   position: absolute;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 5px 7px;
-  background: rgba(2, 16, 40, 0.9);
-  box-shadow: inset 0 0 14px rgba(0, 168, 255, 0.34);
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #03152f 0%, #051d42 100%);
+  box-shadow: inset 0 0 18px rgba(0, 168, 255, 0.34);
   font-family: ui-monospace, 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: clamp(6px, 0.5vw, 8.2px);
+  font-size: clamp(6px, 0.52vw, 8.6px);
   line-height: 1.5;
   color: #e0f2ff;
   pointer-events: none;
-  z-index: 3;
+  z-index: 2;
 }
 
-/* Left blank laptop screen polygon (exact match to grid_hero-coder.jpg) */
-.coder-screen-left {
-  left: 14%;
-  top: 35.8%;
-  width: 32.8%;
-  height: 30.4%;
-  clip-path: polygon(6% 0%, 100% 0%, 89% 23%, 68% 44%, 52% 100%, 1% 100%);
-  transform: perspective(600px) rotateY(4deg);
+/* Exact inner bezel coordinates verified via hero_composite_check.jpg */
+.rig-screen-left {
+  left: 14.2%;
+  top: 28.76%;
+  width: 38.4%;
+  height: 30.61%;
+  clip-path: polygon(4.7% 0%, 96.4% 0%, 100% 100%, 0% 100%);
 }
 
-/* Right blank monitor screen polygon (exact match to grid_hero-coder.jpg) */
-.coder-screen-right {
-  left: 65.4%;
-  top: 20.6%;
-  width: 24.6%;
-  height: 38.4%;
-  padding-top: 8px;
-  clip-path: polygon(1% 10%, 100% 0%, 98% 96%, 38% 100%, 22% 66%, 0% 41%);
-  transform: perspective(600px) rotateY(-5deg);
+.rig-screen-right {
+  left: 54.6%;
+  top: 13.77%;
+  width: 35.2%;
+  height: 35.72%;
+  padding-top: 12px;
+  padding-left: 10px;
+  clip-path: polygon(0% 13.4%, 100% 0%, 99.4% 96.5%, 0.6% 100%);
 }
 
 .cs-bar {
@@ -3740,15 +3777,23 @@ body {
 .floating-badge.badge-slug-course,
 .floating-badge.badge-slug-7jobs,
 .floating-badge.badge-slug-7community {
-  width: clamp(114px, 9.4vw, 138px) !important;
-  min-height: clamp(80px, 6.5vw, 96px) !important;
-  padding: 10px !important;
-  border-radius: 18px !important;
+  width: clamp(102px, 8.2vw, 122px) !important;
+  min-height: clamp(70px, 5.4vw, 82px) !important;
+  padding: 8px 8px !important;
+  border-radius: 16px !important;
   transform: skewX(-12deg) !important;
   animation: skewBoxDrift 6s ease-in-out infinite !important;
   background: #ffffff !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+
+.floating-badge .badge-title {
+  font-size: clamp(0.7rem, 0.78vw, 0.8rem) !important;
+}
+
+.floating-badge .badge-subtitle {
+  font-size: clamp(0.62rem, 0.68vw, 0.7rem) !important;
 }
 
 [data-theme='dark'] .floating-badge,
@@ -3814,13 +3859,13 @@ body {
   color: #ff9e00 !important;
 }
 
-/* Radiating arc positions right out of the dual-screen laptop & monitor */
-.pos-problems  { left: 43.5%; top: 32%; right: auto; animation-delay: 0s !important; }
-.pos-battle    { left: 40.5%; top: 58%; right: auto; animation-delay: 0.7s !important; }
-.pos-coding    { left: 54.5%; top: 12%; right: auto; animation-delay: 0.35s !important; }
-.pos-course    { left: 71.5%; top: 12%; right: auto; animation-delay: 0.9s !important; }
-.pos-jobs      { right: 2%;   top: 32%; left: auto;  animation-delay: 0.5s !important; }
-.pos-community { right: 1.5%; top: 59%; left: auto;  animation-delay: 1.1s !important; }
+/* Medium radiating arc cleanly framed around the 3-layer laptop + boy rig */
+.pos-problems  { left: 45%;   top: 34%; right: auto; animation-delay: 0s !important; }
+.pos-battle    { left: 42%;   top: 61%; right: auto; animation-delay: 0.7s !important; }
+.pos-coding    { left: 56%;   top: 14%; right: auto; animation-delay: 0.35s !important; }
+.pos-course    { left: 72.5%; top: 14%; right: auto; animation-delay: 0.9s !important; }
+.pos-jobs      { right: 2%;   top: 34%; left: auto;  animation-delay: 0.5s !important; }
+.pos-community { right: 1.5%; top: 61%; left: auto;  animation-delay: 1.1s !important; }
 
 /* Hover-only frosted liquid-glass effect & bright matching glow (Light & Dark!) */
 .floating-badge:hover {
@@ -3900,6 +3945,13 @@ body {
 
 @media (max-width: 960px) {
   .hero-signal-rays { display: none; }
+  .hero-rig {
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(460px, 94vw);
+    max-width: 94vw;
+  }
   .floating-badge {
     transform: skewX(-6deg) !important;
     animation: none !important;
