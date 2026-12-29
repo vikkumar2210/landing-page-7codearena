@@ -85,15 +85,15 @@ function GrowthChartSvg() {
     <svg viewBox="0 0 210 120" className="growth-chart-svg" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="barGradBlue" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#00A8FF" />
-          <stop offset="100%" stopColor="#0047AB" />
+          <stop offset="0%" stopColor="#14B8A6" />
+          <stop offset="100%" stopColor="#4338CA" />
         </linearGradient>
         <linearGradient id="arrowOrange" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="#FF6A00" />
-          <stop offset="100%" stopColor="#FF9E00" />
+          <stop offset="0%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#FACC15" />
         </linearGradient>
       </defs>
-      <line x1="12" y1="108" x2="198" y2="108" stroke="rgba(0,168,255,0.28)" strokeWidth="2" strokeLinecap="round" />
+      <line x1="12" y1="108" x2="198" y2="108" stroke="rgba(79,70,229,0.28)" strokeWidth="2" strokeLinecap="round" />
       <rect x="44" y="83" width="26" height="25" rx="4" fill="url(#barGradBlue)" />
       <rect x="82" y="70" width="26" height="38" rx="4" fill="url(#barGradBlue)" />
       <rect x="120" y="54" width="26" height="54" rx="4" fill="url(#barGradBlue)" />

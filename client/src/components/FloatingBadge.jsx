@@ -33,7 +33,7 @@ export function FloatingBadge({ feature, positionClass, onSelect }) {
   return (
     <button
       type="button"
-      className={`floating-badge ${positionClass} ${isOrange ? 'badge-orange' : 'badge-blue'}`}
+      className={`floating-badge ${positionClass} ${isOrange ? 'badge-orange' : 'badge-blue'} badge-slug-${feature.slug}`}
       onClick={() => onSelect(feature)}
       aria-label={`${feature.title} ${feature.subtitle}`}
     >
