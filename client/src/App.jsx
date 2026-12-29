@@ -435,7 +435,7 @@ export default function App() {
             <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#00A8FF" />
               <stop offset="52%" stopColor="#0047AB" />
-              <stop offset="100%" stopColor="#7DD3FC" />
+              <stop offset="100%" stopColor="#F57C00" />
             </linearGradient>
           </defs>
           <circle className="ring-track" cx="24" cy="24" r="21" />

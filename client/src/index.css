@@ -5352,3 +5352,361 @@ body,
 [data-theme='dark'] .india-subtitle {
   color: #bae6fd !important;
 }
+
+/* ==================== REDESIGNED PALETTE (BLUE 100-900 + LIGHT/DARK BURNT ORANGE, NO YELLOW) + COMPACT HEADER + EQUAL 7-UNIVERSE ==================== */
+:root {
+  --nav-height: 60px;
+
+  /* Official Blue Scale (100 → 900) */
+  --blue-100: #e0f2ff;
+  --blue-200: #bae6fd;
+  --blue-300: #7dd3fc;
+  --blue-400: #38bdf8;
+  --blue-500: #00a8ff;
+  --blue-600: #0284c7;
+  --blue-700: #0047ab;
+  --blue-800: #075985;
+  --blue-900: #0a2540;
+
+  /* Orange Scale — ONLY light peach-orange & deep burnt orange (ZERO yellow!) */
+  --orange-100: #fff1e6;
+  --orange-200: #ffe3cc;
+  --orange-600: #f57c00;
+  --orange-700: #e65100;
+  --orange-800: #c63b00;
+  --orange-900: #631b00;
+
+  --accent-blue: #00a8ff;
+  --accent-orange: #e65100;
+  --accent-orange-bright: #f57c00;
+  --bg-orange-soft: #fff1e6;
+
+  /* Extra refined neutrals */
+  --ice-canvas: #f7fbff;
+  --slate-body: #334155;
+  --slate-muted: #475569;
+
+  /* Harmonized gradients (no yellow cast) */
+  --grad-blue-btn: linear-gradient(135deg, #00a8ff 0%, #0284c7 52%, #0047ab 100%);
+  --grad-orange-btn: linear-gradient(135deg, #f57c00 0%, #e65100 100%);
+  --grad-brand-border: linear-gradient(90deg, #38bdf8 0%, #0047ab 58%, #e65100 100%);
+
+  /* Light Mode unified airy canvas */
+  --unified-page-bg:
+    radial-gradient(ellipse 46% 52% at 12% 20%, rgba(186, 230, 253, 0.72) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 48% at 88% 26%, rgba(125, 211, 252, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 36% 36% at 82% 80%, rgba(255, 227, 204, 0.48) 0%, transparent 72%),
+    linear-gradient(180deg, #f7fbff 0%, #e0f2ff 52%, #f7fbff 100%);
+
+  /* Light Mode crisp white-ice frosted glass */
+  --b-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 248, 255, 0.8) 100%);
+  --b-glass-nav: rgba(247, 251, 255, 0.92);
+  --b-glass-border: 1px solid #bae6fd;
+  --b-glass-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(7, 89, 133, 0.08);
+  --b-glass-shadow: 0 18px 42px rgba(10, 37, 64, 0.1), 0 4px 12px rgba(0, 71, 171, 0.06);
+}
+
+[data-theme='dark'] {
+  --accent-blue: #38bdf8;
+  --accent-orange: #f57c00;
+  --accent-orange-bright: #e65100;
+
+  /* Dark Mode deep midnight sapphire canvas (extra #051326 + Blue 900/800/700) */
+  --unified-page-bg:
+    radial-gradient(ellipse 50% 54% at 18% 22%, rgba(7, 89, 133, 0.52) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 50% at 84% 68%, rgba(0, 71, 171, 0.38) 0%, transparent 72%),
+    radial-gradient(ellipse 32% 30% at 78% 18%, rgba(198, 59, 0, 0.11) 0%, transparent 70%),
+    linear-gradient(180deg, #051326 0%, #0a2540 52%, #051326 100%);
+
+  /* Dark Mode refined sapphire glass (zero white glare, zero yellow!) */
+  --b-glass-bg: linear-gradient(145deg, rgba(10, 37, 64, 0.86) 0%, rgba(7, 89, 133, 0.38) 100%);
+  --b-glass-nav: rgba(5, 19, 38, 0.88);
+  --b-glass-border: 1px solid rgba(125, 211, 252, 0.24);
+  --b-glass-rim:
+    inset 0 1.5px 0 rgba(224, 242, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 168, 255, 0.14);
+  --b-glass-shadow: 0 22px 54px rgba(2, 11, 24, 0.62), 0 4px 16px rgba(0, 71, 171, 0.2);
+}
+
+/* ==================== COMPACT SLEEK HEADER & SMALLER BUTTONS ==================== */
+html {
+  scroll-padding-top: 64px !important;
+}
+
+.navbar,
+[data-theme='dark'] .navbar {
+  height: 60px !important;
+  min-height: 60px !important;
+  padding: 0 !important;
+}
+
+.navbar-inner {
+  gap: 14px !important;
+  padding-inline: clamp(14px, 2.4vw, 28px) !important;
+}
+
+.navbar .brand {
+  gap: 8px !important;
+}
+
+.navbar .brand-logo-img {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.navbar .brand-title {
+  font-size: 1.04rem !important;
+  line-height: 1.05 !important;
+}
+
+.navbar .brand-sub {
+  font-size: 0.54rem !important;
+  letter-spacing: 0.16em !important;
+}
+
+.navbar .nav-menu {
+  gap: 4px !important;
+}
+
+.navbar .nav-link {
+  font-size: 0.84rem !important;
+  padding: 6px 11px !important;
+}
+
+.navbar .nav-actions {
+  gap: 8px !important;
+}
+
+.navbar .btn-login,
+.navbar .btn-premium,
+.navbar .user-pill {
+  height: 34px !important;
+  padding: 0 16px !important;
+  font-size: 0.82rem !important;
+  gap: 6px !important;
+}
+
+.navbar .btn-theme {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.navbar .premium-sparkle {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+.hero-section,
+.hero-container {
+  min-height: calc(100vh - 60px) !important;
+}
+
+@media (max-width: 960px) {
+  .navbar,
+  [data-theme='dark'] .navbar {
+    height: auto !important;
+    min-height: 54px !important;
+    padding: 8px 0 !important;
+  }
+
+  .navbar .btn-login,
+  .navbar .btn-premium,
+  .navbar .user-pill {
+    height: 31px !important;
+    padding: 0 12px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .navbar .btn-theme {
+    width: 31px !important;
+    height: 31px !important;
+  }
+}
+
+/* ==================== <7-Universe_/> EXACTLY SAME FONT SIZE AS "Step into the" ==================== */
+.headline-line-1,
+.headline-line-2 {
+  font-size: clamp(2.65rem, 4.35vw, 4.2rem) !important;
+  line-height: 1.08 !important;
+}
+
+@media (max-width: 960px) {
+  .headline-line-1,
+  .headline-line-2 {
+    font-size: clamp(2.1rem, 6.8vw, 3.1rem) !important;
+  }
+}
+
+/* ==================== BURNT ORANGE (NO YELLOW!) & BLUE 100-900 HARMONY ==================== */
+.brand-code {
+  color: #0a2540 !important;
+}
+
+[data-theme='dark'] .brand-code {
+  color: #e0f2ff !important;
+}
+
+.brand-arena {
+  color: #0284c7 !important;
+}
+
+[data-theme='dark'] .brand-arena {
+  color: #38bdf8 !important;
+}
+
+.tagline-orange,
+.title-o,
+.skills-orange,
+.arena-orange,
+.arena-cursor,
+.vb-orange,
+.hl-orange,
+.nimcet-rank,
+.title-india-orange,
+.highest-orange,
+.universe-cursor,
+.code-tag.tag-close {
+  color: #e65100 !important;
+}
+
+[data-theme='dark'] .tagline-orange,
+[data-theme='dark'] .title-o,
+[data-theme='dark'] .skills-orange,
+[data-theme='dark'] .arena-orange,
+[data-theme='dark'] .arena-cursor,
+[data-theme='dark'] .vb-orange,
+[data-theme='dark'] .hl-orange,
+[data-theme='dark'] .nimcet-rank,
+[data-theme='dark'] .title-india-orange,
+[data-theme='dark'] .highest-orange,
+[data-theme='dark'] .universe-cursor,
+[data-theme='dark'] .code-tag.tag-close,
+[data-theme='dark'] .explore-title .title-o {
+  color: #f57c00 !important;
+  text-shadow: 0 0 16px rgba(245, 124, 0, 0.34) !important;
+}
+
+/* Primary Buttons = Deep/Electric Blue; Premium & Orange Accent Pills = Rich Burnt Orange (no yellow!) */
+.btn-premium,
+.pill-orange .pill-face,
+.stat-orange,
+.rank-orange,
+.plan-badge {
+  background: linear-gradient(135deg, #f57c00 0%, #e65100 100%) !important;
+  border-color: #ffe3cc !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(230, 81, 0, 0.3) !important;
+}
+
+.btn-premium .premium-star {
+  color: #fff1e6 !important;
+}
+
+.btn-premium:hover {
+  box-shadow: 0 8px 22px rgba(230, 81, 0, 0.42) !important;
+}
+
+.bars-left .bar-orange {
+  background: linear-gradient(90deg, rgba(245, 124, 0, 0) 0%, #f57c00 100%) !important;
+}
+
+.bars-right .bar-orange {
+  background: linear-gradient(270deg, rgba(245, 124, 0, 0) 0%, #f57c00 100%) !important;
+}
+
+.fill-orange {
+  background: linear-gradient(90deg, #c63b00 0%, #f57c00 100%) !important;
+}
+
+.fill-blue {
+  background: linear-gradient(90deg, #0047ab 0%, #00a8ff 100%) !important;
+}
+
+.btn-create-account .cta-face {
+  background: linear-gradient(135deg, #00a8ff 0%, #0284c7 52%, #0047ab 100%) !important;
+  border-color: #bae6fd !important;
+  color: #ffffff !important;
+}
+
+.btn-create-account .cta-shadow-layer {
+  background: #075985 !important;
+}
+
+/* Balanced soft neutral body copy */
+.hero-description,
+.arena-desc,
+.india-subtitle,
+.banner-desc,
+.skills-caption,
+.alt-mini-card p {
+  color: var(--slate-body);
+}
+
+[data-theme='dark'] .hero-description,
+[data-theme='dark'] .arena-desc,
+[data-theme='dark'] .india-subtitle,
+[data-theme='dark'] .banner-desc,
+[data-theme='dark'] .skills-caption,
+[data-theme='dark'] .alt-mini-card p {
+  color: #cbd5e1 !important;
+}
+
+/* Hero 6 Boxes — Orange boxes use Deep Burnt Orange dots/icons, Blue boxes use Electric Sky Blue dots/icons */
+.floating-badge.badge-orange .badge-icon.icon-orange {
+  color: #e65100 !important;
+}
+
+.floating-badge.badge-orange .badge-orbit-rect {
+  stroke: #e65100 !important;
+  filter: drop-shadow(0 0 4px rgba(230, 81, 0, 0.5)) !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-orange .badge-icon.icon-orange {
+  color: #f57c00 !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-orange .badge-orbit-rect {
+  stroke: #f57c00 !important;
+  filter: drop-shadow(0 0 5px rgba(245, 124, 0, 0.72)) !important;
+}
+
+.floating-badge.badge-blue .badge-icon.icon-blue {
+  color: #0284c7 !important;
+}
+
+.floating-badge.badge-blue .badge-orbit-rect {
+  stroke: #00a8ff !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-blue .badge-icon.icon-blue {
+  color: #7dd3fc !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-blue .badge-orbit-rect {
+  stroke: #38bdf8 !important;
+}
+
+/* India Map Top State Dot (Bihar) = Deep Burnt Orange (no yellow!) */
+.state-blink-dot.is-top .dot-core {
+  background: #f57c00 !important;
+  box-shadow: 0 0 0 2.2px #c63b00, 0 0 14px rgba(230, 81, 0, 0.92) !important;
+}
+
+.state-blink-dot.is-top .dot-ping {
+  border-color: rgba(245, 124, 0, 0.95) !important;
+}
+
+.live-dot,
+.live-green-dot {
+  background: #f57c00 !important;
+  box-shadow: 0 0 10px rgba(245, 124, 0, 0.72) !important;
+}
+
+/* Clean subtle burnt-orange border accent on REGION METRIC card outer */
+.metric-card-outer {
+  padding: 2px !important;
+  border-radius: 24px !important;
+  background: linear-gradient(180deg, #00a8ff 0%, #0047ab 55%, #e65100 100%) !important;
+}

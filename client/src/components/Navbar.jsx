@@ -30,7 +30,7 @@ export function Navbar({
             onNavClick('home');
           }}
         >
-          <BrandLogo size={48} />
+          <BrandLogo size={36} />
           <div className="brand-wordmark">
             <div className="brand-title">
               <span className="brand-code">7CODE</span>
@@ -56,7 +56,7 @@ export function Navbar({
         <div className="nav-actions">
           {user ? (
             <div className="user-pill">
-              <UserIcon size={15} />
+              <UserIcon size={13} />
               <span>{user.username}</span>
               <button
                 type="button"
@@ -65,7 +65,7 @@ export function Navbar({
                 title="Log out"
                 aria-label="Log out"
               >
-                <LogOut size={14} />
+                <LogOut size={13} />
               </button>
             </div>
           ) : (
@@ -85,7 +85,7 @@ export function Navbar({
           >
             <span className="premium-sparkle s1" aria-hidden="true" />
             <span className="premium-sparkle s2" aria-hidden="true" />
-            <Star size={16} fill="currentColor" strokeWidth={1.8} className="premium-star" />
+            <Star size={13} fill="currentColor" strokeWidth={1.9} className="premium-star" />
             <span className="premium-label">Premium</span>
           </button>
 
@@ -97,9 +97,9 @@ export function Navbar({
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {theme === 'dark' ? (
-              <Sun size={18} strokeWidth={2.1} />
+              <Sun size={15} strokeWidth={2.2} />
             ) : (
-              <Moon size={18} fill="currentColor" strokeWidth={1.4} />
+              <Moon size={15} fill="currentColor" strokeWidth={1.4} />
             )}
             <span className="sr-only">Toggle theme</span>
           </button>
