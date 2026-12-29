@@ -6024,3 +6024,310 @@ html {
     max-width: 260px;
   }
 }
+
+/* ==================== POLISHED LARGER NAVBAR + EXECUTIVE BLUE CTA BUTTON + ALIGNED HERO RAILS ==================== */
+:root {
+  --nav-height: 74px;
+}
+
+html {
+  scroll-padding-top: 78px !important;
+}
+
+/* Balanced, aligned, larger Navbar */
+.navbar,
+[data-theme='dark'] .navbar {
+  height: 74px !important;
+  min-height: 74px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.navbar-inner {
+  width: 100% !important;
+  max-width: 1320px !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+  padding-inline: clamp(18px, 3vw, 40px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+}
+
+.navbar .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  flex-shrink: 0 !important;
+  text-decoration: none !important;
+}
+
+.navbar .brand-logo-img {
+  width: 46px !important;
+  height: 46px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+.navbar .brand-wordmark {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+.navbar .brand-title {
+  font-size: 1.28rem !important;
+  font-weight: 900 !important;
+  line-height: 1.04 !important;
+  letter-spacing: 0.015em !important;
+  white-space: nowrap !important;
+}
+
+.navbar .brand-sub {
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  margin-top: 2px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+.navbar .nav-menu {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.navbar .nav-link {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  padding: 9px 15px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  transition: color 0.2s ease, background 0.2s ease !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.is-active {
+  background: rgba(0, 168, 255, 0.1) !important;
+  color: #0047ab !important;
+}
+
+[data-theme='dark'] .navbar .nav-link:hover,
+[data-theme='dark'] .navbar .nav-link.is-active {
+  background: rgba(56, 189, 248, 0.14) !important;
+  color: #7dd3fc !important;
+}
+
+.navbar .nav-actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .btn-login,
+.navbar .btn-premium,
+.navbar .user-pill {
+  height: 40px !important;
+  padding: 0 20px !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+
+.navbar .btn-theme {
+  width: 40px !important;
+  height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .premium-sparkle {
+  width: 5px !important;
+  height: 5px !important;
+}
+
+/* Align Hero left rail cleanly with Navbar logo left edge */
+.hero-section,
+.hero-container {
+  min-height: calc(100vh - 74px) !important;
+}
+
+.hero-container {
+  max-width: 1320px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(18px, 3vw, 40px) !important;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-cta-wrap {
+  margin-top: 8px !important;
+}
+
+/* ==================== PROFESSIONAL, ATTRACTIVE HERO CTA BUTTON (PURE BLUE 100-900) ==================== */
+.btn-create-account {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  border-radius: 14px !important;
+  outline: none !important;
+}
+
+.btn-create-account .cta-shadow-layer {
+  display: none !important;
+}
+
+.btn-create-account .cta-face {
+  position: relative !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  height: 54px !important;
+  padding: 0 32px !important;
+  border-radius: 14px !important;
+  transform: none !important;
+  background: linear-gradient(135deg, #00a8ff 0%, #0284c7 48%, #0047ab 100%) !important;
+  border: 1px solid rgba(186, 230, 253, 0.72) !important;
+  color: #ffffff !important;
+  font-family: var(--font-display) !important;
+  font-size: 1.04rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1 !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -2px 0 rgba(10, 37, 64, 0.2),
+    0 12px 26px rgba(0, 71, 171, 0.34),
+    0 3px 8px rgba(10, 37, 64, 0.14) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease !important;
+}
+
+[data-theme='dark'] .btn-create-account .cta-face {
+  background: linear-gradient(135deg, #38bdf8 0%, #00a8ff 36%, #0047ab 100%) !important;
+  border-color: rgba(186, 230, 253, 0.56) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(224, 242, 255, 0.55),
+    inset 0 -2px 0 rgba(10, 37, 64, 0.26),
+    0 14px 34px rgba(0, 168, 255, 0.38),
+    0 0 0 1px rgba(125, 211, 252, 0.28) !important;
+}
+
+/* Smooth glass sheen sweep across Create Account on hover */
+.btn-create-account .cta-face::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-create-account .cta-bolt {
+  width: 19px !important;
+  height: 19px !important;
+  color: #e0f2ff !important;
+  filter: drop-shadow(0 0 6px rgba(224, 242, 255, 0.65));
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.btn-create-account:hover .cta-face {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.06) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(10, 37, 64, 0.2),
+    0 16px 34px rgba(0, 168, 255, 0.42),
+    0 4px 12px rgba(0, 71, 171, 0.22) !important;
+}
+
+.btn-create-account:hover .cta-face::after {
+  left: 145%;
+}
+
+.btn-create-account:hover .cta-bolt {
+  transform: scale(1.12) rotate(-6deg);
+  filter: drop-shadow(0 0 10px #ffffff);
+}
+
+.btn-create-account:active .cta-face {
+  transform: translateY(0) scale(0.985) !important;
+}
+
+.btn-create-account:focus-visible .cta-face {
+  box-shadow: 0 0 0 3px #e0f2ff, 0 0 0 6px #00a8ff !important;
+}
+
+/* Responsive Navbar spacing */
+@media (max-width: 960px) {
+  .navbar,
+  [data-theme='dark'] .navbar {
+    height: auto !important;
+    min-height: 64px !important;
+    padding: 10px 0 !important;
+  }
+
+  .navbar-inner {
+    flex-wrap: wrap !important;
+    gap: 10px 14px !important;
+    padding-inline: 16px !important;
+  }
+
+  .navbar .brand-logo-img {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .navbar .brand-title {
+    font-size: 1.1rem !important;
+  }
+
+  .navbar .nav-link {
+    font-size: 0.88rem !important;
+    padding: 6px 11px !important;
+  }
+
+  .navbar .btn-login,
+  .navbar .btn-premium,
+  .navbar .user-pill {
+    height: 36px !important;
+    padding: 0 15px !important;
+    font-size: 0.84rem !important;
+  }
+
+  .navbar .btn-theme {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .btn-create-account .cta-face {
+    height: 48px !important;
+    padding: 0 26px !important;
+    font-size: 0.98rem !important;
+  }
+}
