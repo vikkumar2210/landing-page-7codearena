@@ -212,15 +212,13 @@ export default function App() {
                 <stop offset="100%" stopColor="#FFCC80" stopOpacity="0.18" />
               </linearGradient>
             </defs>
-            {/* Left laptop → left 2 boxes */}
-            <path className="signal-ray ray-b" d="M820 430 Q760 320 680 265" />
-            <path className="signal-ray ray-o" d="M810 470 Q735 455 660 445" />
-            {/* Dual screens → top 2 arched boxes */}
-            <path className="signal-ray ray-b" d="M905 340 Q885 215 865 145" />
-            <path className="signal-ray ray-b" d="M1060 305 Q1075 205 1090 145" />
-            {/* Right monitor → right 2 boxes */}
-            <path className="signal-ray ray-o" d="M1175 345 Q1245 295 1315 270" />
-            <path className="signal-ray ray-b" d="M1180 420 Q1255 445 1320 465" />
+            {/* Circular arc rays emerging tightly from laptop & monitor to all 6 boxes */}
+            <path className="signal-ray ray-o" d="M840 465 Q765 445 710 420" />
+            <path className="signal-ray ray-b" d="M860 390 Q810 315 760 250" />
+            <path className="signal-ray ray-b" d="M935 350 Q905 235 880 155" />
+            <path className="signal-ray ray-b" d="M1045 340 Q1065 235 1080 155" />
+            <path className="signal-ray ray-o" d="M1115 385 Q1165 315 1215 250" />
+            <path className="signal-ray ray-b" d="M1140 455 Q1210 440 1275 420" />
           </svg>
 
           <div className="hero-rig">

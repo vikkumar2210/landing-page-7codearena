@@ -3971,3 +3971,144 @@ body {
     animation: none !important;
   }
 }
+
+/* ==================== UNIFIED PAGE-1-TO-LAST BACKGROUND + IPHONE LIQUID GLASS + TIGHT CIRCULAR 6 BOXES ==================== */
+:root {
+  --unified-page-bg:
+    radial-gradient(ellipse 48% 54% at 14% 24%, rgba(125, 211, 252, 0.54) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 86% 30%, rgba(56, 189, 248, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 40% at 54% 78%, rgba(0, 168, 255, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, #e7f2ff 0%, #f5faff 52%, #e7f2ff 100%);
+  --ios-glass-bg: rgba(255, 255, 255, 0.42);
+  --ios-glass-bg-soft: rgba(255, 255, 255, 0.34);
+  --ios-glass-bg-strong: rgba(255, 255, 255, 0.58);
+  --ios-glass-border: 1px solid rgba(255, 255, 255, 0.78);
+  --ios-glass-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    inset 1px 0 0 rgba(255, 255, 255, 0.52);
+  --ios-glass-shadow: 0 22px 48px rgba(0, 71, 171, 0.12), 0 4px 14px rgba(10, 37, 64, 0.06);
+  --ios-glass-blur: blur(28px) saturate(210%);
+}
+
+[data-theme='dark'] {
+  --unified-page-bg:
+    radial-gradient(ellipse 50% 54% at 24% 26%, rgba(2, 62, 152, 0.5) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 50% at 82% 64%, rgba(0, 71, 171, 0.4) 0%, transparent 72%),
+    linear-gradient(180deg, #000717 0%, #021436 52%, #000717 100%);
+  --ios-glass-bg: rgba(8, 28, 62, 0.38);
+  --ios-glass-bg-soft: rgba(6, 22, 52, 0.3);
+  --ios-glass-bg-strong: rgba(10, 34, 74, 0.52);
+  --ios-glass-border: 1px solid rgba(186, 230, 253, 0.22);
+  --ios-glass-rim:
+    inset 0 1.5px 0 rgba(224, 242, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 168, 255, 0.12),
+    inset 1px 0 0 rgba(224, 242, 255, 0.1);
+  --ios-glass-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), 0 4px 16px rgba(0, 71, 171, 0.2);
+  --ios-glass-blur: blur(30px) saturate(200%);
+}
+
+/* Exact SAME background from Page 1 (Hero) straight down to the last page */
+html,
+body {
+  background: var(--unified-page-bg) fixed !important;
+}
+
+.app-shell {
+  background: var(--unified-page-bg) fixed !important;
+}
+
+.hero-section,
+.explore-section,
+.arena-section,
+.founder-section,
+.india-section,
+[data-theme='dark'] .hero-section,
+[data-theme='dark'] .explore-section,
+[data-theme='dark'] .arena-section,
+[data-theme='dark'] .founder-section,
+[data-theme='dark'] .india-section {
+  background: transparent !important;
+}
+
+/* iPhone Liquid Glass cards across Pages 2-5 (bubbles animate visibly right behind them!) */
+.navbar {
+  background: var(--ios-glass-bg-strong) !important;
+  -webkit-backdrop-filter: var(--ios-glass-blur) !important;
+  backdrop-filter: var(--ios-glass-blur) !important;
+  border-bottom: var(--ios-glass-border) !important;
+  box-shadow: var(--ios-glass-rim), 0 10px 28px rgba(0, 71, 171, 0.1) !important;
+}
+
+[data-theme='dark'] .navbar {
+  box-shadow: var(--ios-glass-rim), 0 10px 30px rgba(0, 0, 0, 0.44) !important;
+}
+
+.explore-card,
+.explore-card-blue,
+.explore-card-orange,
+.arena-card-frame,
+.arena-stat-item,
+.founder-card-inner,
+.founder-tab-pill,
+.india-banner-inner,
+.india-dash-inner,
+[data-theme='dark'] .explore-card,
+[data-theme='dark'] .explore-card-blue,
+[data-theme='dark'] .explore-card-orange,
+[data-theme='dark'] .arena-card-frame,
+[data-theme='dark'] .arena-stat-item,
+[data-theme='dark'] .founder-card-inner,
+[data-theme='dark'] .founder-tab-pill,
+[data-theme='dark'] .india-banner-inner,
+[data-theme='dark'] .india-dash-inner {
+  background: var(--ios-glass-bg) !important;
+  -webkit-backdrop-filter: var(--ios-glass-blur) !important;
+  backdrop-filter: var(--ios-glass-blur) !important;
+  border: var(--ios-glass-border) !important;
+  box-shadow: var(--ios-glass-rim), var(--ios-glass-shadow) !important;
+}
+
+.top-state-inner,
+.metric-card-inner,
+.highest-box,
+.social-tile,
+.alt-mini-card,
+.founder-photo-frame,
+.nimcet-badge,
+.exploring-pill {
+  background: var(--ios-glass-bg-soft) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  border: var(--ios-glass-border) !important;
+  box-shadow: var(--ios-glass-rim), 0 10px 26px rgba(0, 71, 171, 0.1) !important;
+}
+
+.founder-tab-pill.is-active,
+[data-theme='dark'] .founder-tab-pill.is-active {
+  background: linear-gradient(135deg, #00a8ff 0%, #0047ab 100%) !important;
+  border: 1px solid #7dd3fc !important;
+  color: #ffffff !important;
+}
+
+/* Tighten 6 skewed boxes tightly closer around the laptop in a true balanced circular arc! */
+.pos-battle    { left: 43.5%; top: 53%; right: auto; animation-delay: 0.7s !important; }
+.pos-problems  { left: 48%;   top: 28%; right: auto; animation-delay: 0s !important; }
+.pos-coding    { left: 57.5%; top: 14%; right: auto; animation-delay: 0.35s !important; }
+.pos-course    { left: 71.5%; top: 14%; right: auto; animation-delay: 0.9s !important; }
+.pos-jobs      { left: 81%;   top: 28%; right: auto; animation-delay: 0.5s !important; }
+.pos-community { left: 85.5%; top: 53%; right: auto; animation-delay: 1.1s !important; }
+
+/* Make sure mobile keeps static stacked grid */
+@media (max-width: 960px) {
+  .pos-battle,
+  .pos-problems,
+  .pos-coding,
+  .pos-course,
+  .pos-jobs,
+  .pos-community {
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+  }
+}
