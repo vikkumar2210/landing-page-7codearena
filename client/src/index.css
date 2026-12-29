@@ -7563,3 +7563,205 @@ html {
     transform: skewX(-12deg) translate(5px, 5px) !important;
   }
 }
+
+/* ==================== 6-BOX BORDER/DEFLECT/BLINK + BIGGER RIG + GOLDEN PREMIUM + LOGIN ANIM + SINGLE-COLOR NAV ==================== */
+
+/* 1. Six Hero Boxes: crisp colored borders, gentle idle deflection/float, blinking border on hover */
+.floating-badge.badge-blue,
+[data-theme='dark'] .floating-badge.badge-blue {
+  border: 2px solid #00a8ff !important;
+  animation: badgeIdleDeflectA 4.6s ease-in-out infinite !important;
+}
+
+.floating-badge.badge-orange,
+[data-theme='dark'] .floating-badge.badge-orange {
+  border: 2px solid #ff9e00 !important;
+  animation: badgeIdleDeflectB 5.1s ease-in-out infinite !important;
+}
+
+.floating-badge.badge-blue .badge-orbit-rect,
+[data-theme='dark'] .floating-badge.badge-blue .badge-orbit-rect {
+  stroke: #00a8ff !important;
+}
+
+.floating-badge.badge-orange .badge-orbit-rect,
+[data-theme='dark'] .floating-badge.badge-orange .badge-orbit-rect {
+  stroke: #ff9e00 !important;
+}
+
+.pos-problems  { animation-delay: 0s !important; }
+.pos-coding    { animation-delay: 0.7s !important; }
+.pos-course    { animation-delay: 1.4s !important; }
+.pos-jobs      { animation-delay: 0.4s !important; }
+.pos-community { animation-delay: 1.1s !important; }
+.pos-battle    { animation-delay: 1.8s !important; }
+
+@keyframes badgeIdleDeflectA {
+  0%, 100% { transform: skewX(-12deg) translate3d(0, 0, 0) rotate(0deg); }
+  25%      { transform: skewX(-12deg) translate3d(2px, -5px, 0) rotate(-1.3deg); }
+  50%      { transform: skewX(-12deg) translate3d(-1px, -2px, 0) rotate(0.9deg); }
+  75%      { transform: skewX(-12deg) translate3d(-2px, 4px, 0) rotate(1.2deg); }
+}
+
+@keyframes badgeIdleDeflectB {
+  0%, 100% { transform: skewX(-12deg) translate3d(0, 0, 0) rotate(0deg); }
+  25%      { transform: skewX(-12deg) translate3d(-2px, -4px, 0) rotate(1.3deg); }
+  50%      { transform: skewX(-12deg) translate3d(2px, -6px, 0) rotate(-1deg); }
+  75%      { transform: skewX(-12deg) translate3d(1px, 3px, 0) rotate(-1.1deg); }
+}
+
+/* Blink border + glow smoothly on hover */
+.floating-badge.badge-blue:hover,
+[data-theme='dark'] .floating-badge.badge-blue:hover {
+  z-index: 12 !important;
+  animation: badgeHoverBlinkBlue 0.65s ease-in-out infinite !important;
+}
+
+.floating-badge.badge-orange:hover,
+[data-theme='dark'] .floating-badge.badge-orange:hover {
+  z-index: 12 !important;
+  animation: badgeHoverBlinkOrange 0.65s ease-in-out infinite !important;
+}
+
+@keyframes badgeHoverBlinkBlue {
+  0%, 100% {
+    transform: skewX(-12deg) translate3d(0, -5px, 0) scale(1.06);
+    border-color: #00a8ff;
+    box-shadow: 0 0 0 2px rgba(0, 168, 255, 0.3), 0 0 22px rgba(0, 168, 255, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    transform: skewX(-12deg) translate3d(0, -5px, 0) scale(1.06);
+    border-color: #bae6fd;
+    box-shadow: 0 0 0 1px rgba(186, 230, 253, 0.2), 0 0 8px rgba(0, 168, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+}
+
+@keyframes badgeHoverBlinkOrange {
+  0%, 100% {
+    transform: skewX(-12deg) translate3d(0, -5px, 0) scale(1.06);
+    border-color: #ff9e00;
+    box-shadow: 0 0 0 2px rgba(255, 158, 0, 0.35), 0 0 22px rgba(255, 158, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    transform: skewX(-12deg) translate3d(0, -5px, 0) scale(1.06);
+    border-color: #ffe3a3;
+    box-shadow: 0 0 0 1px rgba(255, 227, 163, 0.2), 0 0 8px rgba(255, 158, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+}
+
+@media (max-width: 960px) {
+  .floating-badge.badge-blue,
+  .floating-badge.badge-orange,
+  [data-theme='dark'] .floating-badge.badge-blue,
+  [data-theme='dark'] .floating-badge.badge-orange {
+    animation: none !important;
+  }
+}
+
+/* 2. Bigger Laptop + Boy Rig on Right Side */
+.hero-rig {
+  left: 69% !important;
+  bottom: 0 !important;
+  width: clamp(490px, 47.5vw, 740px) !important;
+  max-width: 54vw !important;
+}
+
+@media (max-width: 960px) {
+  .hero-rig {
+    left: 50% !important;
+    width: min(500px, 96vw) !important;
+    max-width: 96vw !important;
+  }
+}
+
+/* 3. Premium Button → Golden Yellow (#FF9E00 from Official Brand Color Sheet) */
+.navbar .btn-premium,
+[data-theme='dark'] .navbar .btn-premium {
+  background: linear-gradient(135deg, #ffd166 0%, #ff9e00 56%, #f57c00 100%) !important;
+  border: 1.5px solid #ffe59e !important;
+  color: #0a2540 !important;
+  box-shadow: 0 6px 18px rgba(255, 158, 0, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.55) !important;
+}
+
+.navbar .btn-premium .premium-star,
+[data-theme='dark'] .navbar .btn-premium .premium-star {
+  color: #0a2540 !important;
+  fill: #0a2540 !important;
+}
+
+.navbar .btn-premium:hover,
+[data-theme='dark'] .navbar .btn-premium:hover {
+  filter: brightness(1.06) !important;
+  box-shadow: 0 8px 24px rgba(255, 158, 0, 0.52), inset 0 1.5px 0 rgba(255, 255, 255, 0.72) !important;
+}
+
+/* 4. Log In Button — Clean Smooth Hover Sheen + Lift + Glow Animation */
+.navbar .btn-login {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease !important;
+}
+
+.navbar .btn-login::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(0, 168, 255, 0.3) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar .btn-login:hover {
+  transform: translateY(-1.5px) !important;
+  border-color: #00a8ff !important;
+  box-shadow: 0 0 16px rgba(0, 168, 255, 0.32), 0 6px 14px rgba(0, 71, 171, 0.16) !important;
+}
+
+[data-theme='dark'] .navbar .btn-login:hover {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.36), 0 6px 16px rgba(2, 8, 18, 0.38) !important;
+}
+
+.navbar .btn-login:hover::after {
+  left: 145%;
+}
+
+.navbar .btn-login:active {
+  transform: translateY(0) scale(0.97) !important;
+}
+
+/* 5. Navbar Menu Links — ONE Single Hover Color Only (NO multi-color!) */
+.navbar .nav-link {
+  background: transparent !important;
+  transition: color 0.18s ease, background 0.18s ease !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.is-active {
+  color: #00a8ff !important;
+  background: rgba(0, 168, 255, 0.08) !important;
+}
+
+.navbar .nav-link::after,
+.navbar .nav-link::before {
+  display: none !important;
+}
+
+[data-theme='dark'] .navbar .nav-link:hover,
+[data-theme='dark'] .navbar .nav-link.is-active {
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-badge.badge-blue,
+  .floating-badge.badge-orange,
+  .floating-badge.badge-blue:hover,
+  .floating-badge.badge-orange:hover {
+    animation: none !important;
+  }
+}
