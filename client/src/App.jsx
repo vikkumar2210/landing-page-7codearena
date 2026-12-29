@@ -198,14 +198,107 @@ export default function App() {
 
       <main className="hero-section">
         <SectionBubbles variant="hero" />
-        {/* Transparent 7CodeArena coder cutout framed cleanly between the 6 floating boxes (Light & Dark) */}
+        {/* Transparent 7CodeArena coder cutout with live dual-screen coding & radiating feature rays */}
         <div className="hero-art-stage" aria-hidden="true">
+          {/* Subtle animated beams radiating from the laptop & monitor toward the 6 boxes */}
+          <svg className="hero-signal-rays" viewBox="0 0 1440 720" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="rayBlue" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#00A8FF" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#7DD3FC" stopOpacity="0.18" />
+              </linearGradient>
+              <linearGradient id="rayOrange" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF9E00" stopOpacity="0.62" />
+                <stop offset="100%" stopColor="#FFCC80" stopOpacity="0.18" />
+              </linearGradient>
+            </defs>
+            {/* Left laptop → left 2 boxes */}
+            <path className="signal-ray ray-b" d="M820 430 Q760 320 680 265" />
+            <path className="signal-ray ray-o" d="M810 470 Q735 455 660 445" />
+            {/* Dual screens → top 2 arched boxes */}
+            <path className="signal-ray ray-b" d="M905 340 Q885 215 865 145" />
+            <path className="signal-ray ray-b" d="M1060 305 Q1075 205 1090 145" />
+            {/* Right monitor → right 2 boxes */}
+            <path className="signal-ray ray-o" d="M1175 345 Q1245 295 1315 270" />
+            <path className="signal-ray ray-b" d="M1180 420 Q1255 445 1320 465" />
+          </svg>
+
           <div className="hero-media-frame hero-coder-frame">
             <img
               src="/hero-coder.png"
               alt="7CodeArena developer coding at dual-screen arena desk"
               className="hero-coder-img"
             />
+
+            {/* Live running code — LEFT blank laptop screen */}
+            <div className="coder-screen coder-screen-left">
+              <div className="cs-bar">
+                <i className="cs-dot cs-r" />
+                <i className="cs-dot cs-y" />
+                <i className="cs-dot cs-g" />
+                <span>arena.js</span>
+              </div>
+              <div className="cs-viewport">
+                <div className="cs-track">
+                  <span><em className="ck">import</em> {'{'} Arena {'}'} <em className="ck">from</em> <em className="cs">&apos;7ca&apos;</em>;</span>
+                  <span><em className="ck">const</em> match = <em className="ck">await</em> <em className="cf">join</em>(<em className="cs">&quot;1v1&quot;</em>);</span>
+                  <span><em className="ck">function</em> <em className="cf">twoSum</em>(nums, t) {'{'}</span>
+                  <span>&nbsp;&nbsp;<em className="ck">const</em> map = <em className="ck">new</em> <em className="ct">Map</em>();</span>
+                  <span>&nbsp;&nbsp;<em className="ck">for</em> (<em className="ck">let</em> i=0; i&lt;nums.length; i++) {'{'}</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">const</em> need = t - nums[i];</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">if</em> (map.<em className="cf">has</em>(need))</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">return</em> [map.<em className="cf">get</em>(need), i];</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;map.<em className="cf">set</em>(nums[i], i);</span>
+                  <span>&nbsp;&nbsp;{'}'}</span>
+                  <span>{'}'}</span>
+                  <span className="cs-ok">✓ 12/12 Tests Passed (4ms)</span>
+                  <span><em className="ck">import</em> {'{'} Arena {'}'} <em className="ck">from</em> <em className="cs">&apos;7ca&apos;</em>;</span>
+                  <span><em className="ck">const</em> match = <em className="ck">await</em> <em className="cf">join</em>(<em className="cs">&quot;1v1&quot;</em>);</span>
+                  <span><em className="ck">function</em> <em className="cf">twoSum</em>(nums, t) {'{'}</span>
+                  <span>&nbsp;&nbsp;<em className="ck">const</em> map = <em className="ck">new</em> <em className="ct">Map</em>();</span>
+                  <span>&nbsp;&nbsp;<em className="ck">for</em> (<em className="ck">let</em> i=0; i&lt;nums.length; i++) {'{'}</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">const</em> need = t - nums[i];</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">if</em> (map.<em className="cf">has</em>(need))</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">return</em> [map.<em className="cf">get</em>(need), i];</span>
+                  <span>&nbsp;&nbsp;&nbsp;&nbsp;map.<em className="cf">set</em>(nums[i], i);</span>
+                  <span>&nbsp;&nbsp;{'}'}</span>
+                  <span>{'}'}</span>
+                  <span className="cs-ok">✓ 12/12 Tests Passed (4ms)</span>
+                </div>
+              </div>
+              <div className="cs-scan" />
+            </div>
+
+            {/* Live running code — RIGHT blank monitor screen */}
+            <div className="coder-screen coder-screen-right">
+              <div className="cs-bar">
+                <i className="cs-dot cs-live" />
+                <span>battle.live</span>
+              </div>
+              <div className="cs-viewport">
+                <div className="cs-track cs-track-slow">
+                  <span className="cs-cm">// 7CodeArena Engine</span>
+                  <span><em className="ck">class</em> <em className="ct">Battle</em> {'{'}</span>
+                  <span>&nbsp;&nbsp;<em className="cf">status</em>: <em className="cs">&quot;LIVE&quot;</em>,</span>
+                  <span>&nbsp;&nbsp;<em className="cf">rank</em>: <em className="cn">#1 Diamond</em>,</span>
+                  <span>&nbsp;&nbsp;<em className="cf">speed</em>: <em className="cn">O(n)</em>,</span>
+                  <span>{'}'}</span>
+                  <span><em className="ck">emit</em>(<em className="cs">&quot;win:streak&quot;</em>);</span>
+                  <span className="cs-ok">▶ Ready: 7Jobs</span>
+                  <span className="cs-accent">● Compiling <em className="cs-cur">▌</em></span>
+                  <span className="cs-cm">// 7CodeArena Engine</span>
+                  <span><em className="ck">class</em> <em className="ct">Battle</em> {'{'}</span>
+                  <span>&nbsp;&nbsp;<em className="cf">status</em>: <em className="cs">&quot;LIVE&quot;</em>,</span>
+                  <span>&nbsp;&nbsp;<em className="cf">rank</em>: <em className="cn">#1 Diamond</em>,</span>
+                  <span>&nbsp;&nbsp;<em className="cf">speed</em>: <em className="cn">O(n)</em>,</span>
+                  <span>{'}'}</span>
+                  <span><em className="ck">emit</em>(<em className="cs">&quot;win:streak&quot;</em>);</span>
+                  <span className="cs-ok">▶ Ready: 7Jobs</span>
+                  <span className="cs-accent">● Compiling <em className="cs-cur">▌</em></span>
+                </div>
+              </div>
+              <div className="cs-scan" />
+            </div>
           </div>
         </div>
 
@@ -355,9 +448,9 @@ export default function App() {
         <svg className="scroll-top-ring" viewBox="0 0 48 48" aria-hidden="true">
           <defs>
             <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0D9488" />
-              <stop offset="52%" stopColor="#4F46E5" />
-              <stop offset="100%" stopColor="#9333EA" />
+              <stop offset="0%" stopColor="#00A8FF" />
+              <stop offset="52%" stopColor="#0047AB" />
+              <stop offset="100%" stopColor="#FF9E00" />
             </linearGradient>
           </defs>
           <circle className="ring-track" cx="24" cy="24" r="21" />
