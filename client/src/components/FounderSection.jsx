@@ -173,7 +173,7 @@ export function FounderSection({ onActionClick }) {
 
                     <p className="made-by-line">
                       Made with{' '}
-                      <Heart size={15} fill="#4A7FA7" color="#4A7FA7" className="heart-icon" />{' '}
+                      <Heart size={15} fill="#00A8FF" color="#00A8FF" className="heart-icon" />{' '}
                       Developed by <span className="sky-brand">SKY</span>
                     </p>
                   </div>
