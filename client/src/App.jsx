@@ -297,16 +297,14 @@ export default function App() {
             <h1 className="hero-headline">
               <span className="headline-line-1">Step into the</span>
               <span className="headline-line-2" aria-label="7-Universe">
-                <span className="code-tag tag-open" aria-hidden="true">&lt;</span>
                 <span className="universe-gradient">{typedUniverse || '\u200B'}</span>
                 <span className="universe-cursor" aria-hidden="true">_</span>
-                <span className="code-tag tag-close" aria-hidden="true">/&gt;</span>
               </span>
             </h1>
 
             <p className="hero-description">
               <strong>7CodeArena</strong> is the one-stop for developers. Our mission is
-              to help you evolve and land your dream legacy.
+              <br className="hero-desc-br" /> to help you evolve and land your dream legacy.
             </p>
 
             <p className="hero-tagline">
