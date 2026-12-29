@@ -5710,3 +5710,317 @@ html {
   border-radius: 24px !important;
   background: linear-gradient(180deg, #00a8ff 0%, #0047ab 55%, #e65100 100%) !important;
 }
+
+/* ==================== PURE BLUE 100-900 ONLY (ZERO ORANGE!) + TALLER BIG MAP + TINY TOP BOXES ==================== */
+:root {
+  --blue-100: #e0f2ff;
+  --blue-200: #bae6fd;
+  --blue-300: #7dd3fc;
+  --blue-400: #38bdf8;
+  --blue-500: #00a8ff;
+  --blue-600: #0284c7;
+  --blue-700: #0047ab;
+  --blue-800: #075985;
+  --blue-900: #0a2540;
+
+  /* Map all orange variables strictly to Blue 100-900 */
+  --orange-100: #e0f2ff;
+  --orange-200: #bae6fd;
+  --orange-300: #7dd3fc;
+  --orange-400: #38bdf8;
+  --orange-500: #00a8ff;
+  --orange-600: #0284c7;
+  --orange-700: #0047ab;
+  --orange-800: #075985;
+  --orange-900: #0a2540;
+  --accent-blue: #00a8ff;
+  --accent-orange: #0284c7;
+  --accent-orange-bright: #38bdf8;
+  --bg-orange-soft: #e0f2ff;
+
+  --grad-blue-btn: linear-gradient(135deg, #00a8ff 0%, #0284c7 52%, #0047ab 100%);
+  --grad-orange-btn: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #075985 100%);
+  --grad-brand-border: linear-gradient(90deg, #7dd3fc 0%, #00a8ff 48%, #0047ab 100%);
+  --grad-brand-border-rev: linear-gradient(90deg, #0047ab 0%, #00a8ff 52%, #7dd3fc 100%);
+  --grad-brand-border-soft: linear-gradient(90deg, #bae6fd 0%, #00a8ff 100%);
+
+  /* Light Mode unified Pure Blue 100 -> 200 -> 300 canvas (zero warm tint!) */
+  --unified-page-bg:
+    radial-gradient(ellipse 48% 54% at 14% 22%, rgba(186, 230, 253, 0.78) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 50% at 86% 28%, rgba(125, 211, 252, 0.48) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 40% at 54% 80%, rgba(56, 189, 248, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #f4faff 0%, #e0f2ff 52%, #f4faff 100%);
+
+  --b-glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 255, 0.78) 100%);
+  --b-glass-nav: rgba(244, 250, 255, 0.93);
+  --b-glass-border: 1px solid #bae6fd;
+  --b-glass-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(2, 132, 199, 0.12);
+  --b-glass-shadow: 0 18px 44px rgba(10, 37, 64, 0.11), 0 4px 12px rgba(0, 71, 171, 0.07);
+}
+
+[data-theme='dark'] {
+  --accent-blue: #38bdf8;
+  --accent-orange: #7dd3fc;
+  --accent-orange-bright: #38bdf8;
+
+  /* Dark Mode pure Deep Midnight Sapphire (zero orange glow!) */
+  --unified-page-bg:
+    radial-gradient(ellipse 52% 54% at 18% 22%, rgba(7, 89, 133, 0.54) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 84% 68%, rgba(0, 71, 171, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 38% at 50% 48%, rgba(2, 132, 199, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #051326 0%, #0a2540 52%, #051326 100%);
+
+  --b-glass-bg: linear-gradient(145deg, rgba(10, 37, 64, 0.86) 0%, rgba(7, 89, 133, 0.38) 100%);
+  --b-glass-nav: rgba(5, 19, 38, 0.9);
+  --b-glass-border: 1px solid rgba(125, 211, 252, 0.26);
+  --b-glass-rim:
+    inset 0 1.5px 0 rgba(224, 242, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 168, 255, 0.14);
+  --b-glass-shadow: 0 22px 54px rgba(2, 11, 24, 0.62), 0 4px 16px rgba(0, 71, 171, 0.22);
+}
+
+/* Convert EVERY orange accent text, bar, pill, button, icon, dot strictly to Blue 100-900 */
+.tagline-orange,
+.title-o,
+.skills-orange,
+.arena-orange,
+.arena-cursor,
+.vb-orange,
+.hl-orange,
+.nimcet-rank,
+.title-india-orange,
+.highest-orange,
+.universe-cursor,
+.code-tag.tag-close {
+  color: #0284c7 !important;
+  text-shadow: none !important;
+}
+
+[data-theme='dark'] .tagline-orange,
+[data-theme='dark'] .title-o,
+[data-theme='dark'] .skills-orange,
+[data-theme='dark'] .arena-orange,
+[data-theme='dark'] .arena-cursor,
+[data-theme='dark'] .vb-orange,
+[data-theme='dark'] .hl-orange,
+[data-theme='dark'] .nimcet-rank,
+[data-theme='dark'] .title-india-orange,
+[data-theme='dark'] .highest-orange,
+[data-theme='dark'] .universe-cursor,
+[data-theme='dark'] .code-tag.tag-close,
+[data-theme='dark'] .explore-title .title-o {
+  color: #7dd3fc !important;
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.36) !important;
+}
+
+.btn-premium,
+.pill-orange .pill-face,
+.stat-orange,
+.rank-orange,
+.plan-badge {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 52%, #0047ab 100%) !important;
+  border-color: #bae6fd !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(0, 71, 171, 0.3) !important;
+}
+
+.btn-premium .premium-star {
+  color: #e0f2ff !important;
+}
+
+.btn-premium:hover {
+  box-shadow: 0 8px 22px rgba(0, 168, 255, 0.42) !important;
+}
+
+.bars-left .bar-orange {
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0) 0%, #38bdf8 100%) !important;
+}
+
+.bars-right .bar-orange {
+  background: linear-gradient(270deg, rgba(125, 211, 252, 0) 0%, #38bdf8 100%) !important;
+}
+
+.fill-orange,
+.fill-blue {
+  background: linear-gradient(90deg, #0047ab 0%, #00a8ff 100%) !important;
+}
+
+.floating-badge.badge-orange .badge-icon.icon-orange,
+.floating-badge.badge-blue .badge-icon.icon-blue {
+  color: #0284c7 !important;
+}
+
+.floating-badge.badge-orange .badge-orbit-rect,
+.floating-badge.badge-blue .badge-orbit-rect {
+  stroke: #00a8ff !important;
+  filter: drop-shadow(0 0 4px rgba(0, 168, 255, 0.58)) !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-orange .badge-icon.icon-orange,
+[data-theme='dark'] .floating-badge.badge-blue .badge-icon.icon-blue {
+  color: #7dd3fc !important;
+}
+
+[data-theme='dark'] .floating-badge.badge-orange .badge-orbit-rect,
+[data-theme='dark'] .floating-badge.badge-blue .badge-orbit-rect {
+  stroke: #38bdf8 !important;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.78)) !important;
+}
+
+.state-blink-dot.is-top .dot-core {
+  background: #38bdf8 !important;
+  box-shadow: 0 0 0 2.2px #0047ab, 0 0 14px rgba(0, 168, 255, 0.96) !important;
+}
+
+.state-blink-dot.is-top .dot-ping {
+  border-color: rgba(125, 211, 252, 0.98) !important;
+}
+
+.live-dot,
+.live-green-dot {
+  background: #38bdf8 !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8) !important;
+}
+
+.metric-card-outer {
+  padding: 2px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, #7dd3fc 0%, #00a8ff 50%, #0047ab 100%) !important;
+}
+
+/* ==================== MAP SECTION: TALLER BIG MAP + SMALLER BOXES PINNED AT VERY TOP ==================== */
+.india-dash-inner.india-dash-rightstack {
+  padding: clamp(18px, 2.2vw, 26px) clamp(20px, 3vw, 40px) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.9fr) minmax(195px, 0.56fr) !important;
+  gap: clamp(16px, 2.4vw, 32px) !important;
+  align-items: start !important;
+}
+
+.india-dash-rightstack .india-map-stage {
+  position: relative;
+  max-width: 660px !important;
+  width: 100% !important;
+  aspect-ratio: 479 / 467;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.india-dash-rightstack .india-map-img,
+[data-theme='dark'] .india-dash-rightstack .india-map-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.india-right-stack {
+  max-width: 224px !important;
+  width: 100% !important;
+  gap: 12px !important;
+  align-self: start !important;
+  justify-self: end !important;
+  margin-top: 0 !important;
+}
+
+.india-right-stack .metric-card-outer {
+  margin-top: 10px !important;
+}
+
+.india-right-stack .metric-pill {
+  height: 25px !important;
+  top: -12px !important;
+  padding: 0 11px !important;
+  font-size: 0.62rem !important;
+  gap: 4px !important;
+}
+
+.india-right-stack .metric-pill svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.india-right-stack .metric-card-inner {
+  border-radius: 16px !important;
+  padding: 18px 12px 13px !important;
+  gap: 2px !important;
+}
+
+.india-right-stack .metric-region-name {
+  font-size: 1.02rem !important;
+}
+
+.india-right-stack .metric-region-count {
+  font-size: 1.48rem !important;
+}
+
+.india-right-stack .metric-region-label {
+  font-size: 0.76rem !important;
+}
+
+.india-right-stack .highest-box-wrap {
+  gap: 5px !important;
+}
+
+.india-right-stack .highest-users-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.india-right-stack .highest-box {
+  padding: 10px 10px !important;
+  border-radius: 14px !important;
+  font-size: 0.78rem !important;
+  line-height: 1.32 !important;
+  gap: 1px !important;
+}
+
+@media (max-width: 900px) {
+  .india-dash-inner.india-dash-rightstack {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .india-right-stack {
+    order: 1;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .india-right-stack .metric-card-outer,
+  .india-right-stack .highest-box-wrap {
+    flex: 1 1 0;
+    max-width: 220px;
+  }
+
+  .india-dash-rightstack .india-map-col {
+    order: 2;
+  }
+
+  .india-dash-rightstack .india-map-stage {
+    max-width: 560px !important;
+    margin-inline: auto !important;
+  }
+
+  .india-dash-rightstack .india-map-img,
+  [data-theme='dark'] .india-dash-rightstack .india-map-img {
+    min-height: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .india-right-stack {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .india-right-stack .metric-card-outer,
+  .india-right-stack .highest-box-wrap {
+    width: 100%;
+    max-width: 260px;
+  }
+}

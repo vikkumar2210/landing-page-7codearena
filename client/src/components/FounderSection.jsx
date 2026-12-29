@@ -26,7 +26,7 @@ function TabIcon({ type, active }) {
         size={21}
         strokeWidth={2.2}
         className={active ? 'tab-icon-crown-active' : 'tab-icon-inactive'}
-        fill={active ? '#F57C00' : 'none'}
+        fill={active ? '#7DD3FC' : 'none'}
       />
     );
   }
@@ -170,7 +170,7 @@ export function FounderSection({ onActionClick }) {
 
                     <p className="made-by-line">
                       Made with{' '}
-                      <Heart size={15} fill="#E65100" color="#E65100" className="heart-icon" />{' '}
+                      <Heart size={15} fill="#00A8FF" color="#00A8FF" className="heart-icon" />{' '}
                       Developed by <span className="sky-brand">SKY</span>
                     </p>
                   </div>

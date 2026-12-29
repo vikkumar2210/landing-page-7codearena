@@ -89,8 +89,8 @@ function GrowthChartSvg() {
           <stop offset="100%" stopColor="#0047AB" />
         </linearGradient>
         <linearGradient id="arrowOrange" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="#C63B00" />
-          <stop offset="100%" stopColor="#F57C00" />
+          <stop offset="0%" stopColor="#0047AB" />
+          <stop offset="100%" stopColor="#38BDF8" />
         </linearGradient>
       </defs>
       <line x1="12" y1="108" x2="198" y2="108" stroke="rgba(0,168,255,0.28)" strokeWidth="2" strokeLinecap="round" />
