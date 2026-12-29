@@ -218,7 +218,7 @@ export default function App() {
             <path className="signal-ray ray-b" d="M935 350 Q905 235 880 155" />
             <path className="signal-ray ray-b" d="M1045 340 Q1065 235 1080 155" />
             <path className="signal-ray ray-o" d="M1115 385 Q1165 315 1215 250" />
-            <path className="signal-ray ray-b" d="M1140 455 Q1210 440 1275 420" />
+            <path className="signal-ray ray-b" d="M1140 455 Q1225 452 1320 445" />
           </svg>
 
           <div className="hero-rig">

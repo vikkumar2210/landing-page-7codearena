@@ -4112,3 +4112,81 @@ body {
     top: auto !important;
   }
 }
+
+/* ==================== CLEAR GAP FOR 7COMMUNITY + WHITE TRANSLUCENT GLASS + BIGGER TRANSLUCENT EXPLORE ==================== */
+/* Push 7Community cleanly away from the right monitor edge */
+.pos-community {
+  left: 88.8% !important;
+  top: 56% !important;
+  right: auto !important;
+}
+
+@media (max-width: 1220px) {
+  .pos-community {
+    left: auto !important;
+    right: 1.2% !important;
+    top: 57% !important;
+  }
+}
+
+/* Crisp translucent WHITE frosted glass so the gorgeous background color & bubbles show right through! */
+:root {
+  --ios-glass-bg: rgba(255, 255, 255, 0.28);
+  --ios-glass-bg-soft: rgba(255, 255, 255, 0.2);
+  --ios-glass-bg-strong: rgba(255, 255, 255, 0.36);
+  --ios-glass-border: 1px solid rgba(255, 255, 255, 0.72);
+  --ios-glass-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.26),
+    inset 1px 0 0 rgba(255, 255, 255, 0.48);
+  --ios-glass-blur: blur(20px) saturate(190%);
+}
+
+[data-theme='dark'] {
+  /* White-frosted translucent glass over deep sapphire sky — background clearly shines through! */
+  --ios-glass-bg: rgba(255, 255, 255, 0.11);
+  --ios-glass-bg-soft: rgba(255, 255, 255, 0.08);
+  --ios-glass-bg-strong: rgba(255, 255, 255, 0.15);
+  --ios-glass-border: 1px solid rgba(255, 255, 255, 0.28);
+  --ios-glass-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18);
+  --ios-glass-blur: blur(20px) saturate(185%);
+}
+
+/* Bigger, sleek semi-transparent "EXPLORE" heading floating over the bubbles */
+.explore-title {
+  font-size: clamp(3rem, 5.4vw, 4.95rem) !important;
+  letter-spacing: 0.08em !important;
+}
+
+.explore-title .title-main,
+.explore-title .title-o {
+  opacity: 0.58;
+  transition: opacity 0.28s ease;
+}
+
+[data-theme='dark'] .explore-title .title-main {
+  color: #ffffff !important;
+  opacity: 0.62;
+  text-shadow: 0 4px 22px rgba(255, 255, 255, 0.22);
+}
+
+[data-theme='dark'] .explore-title .title-o {
+  opacity: 0.72;
+  text-shadow: 0 4px 22px rgba(255, 158, 0, 0.35);
+}
+
+.explore-title:hover .title-main,
+.explore-title:hover .title-o {
+  opacity: 0.92;
+}
+
+@media (max-width: 960px) {
+  .pos-community {
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+  }
+}
