@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Zap, CheckCircle2, X, ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar.jsx';
-import { FloatingBadge } from './components/FloatingBadge.jsx';
 import { ExploreSection } from './components/ExploreSection.jsx';
 import { BattleArenaSection } from './components/BattleArenaSection.jsx';
 import { FounderSection } from './components/FounderSection.jsx';
@@ -16,14 +15,50 @@ import {
 } from './components/Modals.jsx';
 import { apiRequest, FALLBACK_FEATURES } from './api.js';
 
-const POSITION_MAP = {
-  '7problems': 'pos-problems',
-  'battle-arena': 'pos-battle',
-  'coding-battles': 'pos-coding',
-  course: 'pos-course',
-  '7jobs': 'pos-jobs',
-  '7community': 'pos-community',
-};
+const HERO_BADGES = [
+  {
+    slug: 'coding-battles',
+    img: '/hero/badge-coding.png',
+    alt: '7Coding Battles',
+    posClass: 'hero-badge-coding',
+    fallbackTitle: 'Coding Battles',
+  },
+  {
+    slug: 'course',
+    img: '/hero/badge-course.png',
+    alt: '7Course (Learn)',
+    posClass: 'hero-badge-course',
+    fallbackTitle: '7Course (Learn)',
+  },
+  {
+    slug: '7problems',
+    img: '/hero/badge-problems.png',
+    alt: '7Problems (Practice)',
+    posClass: 'hero-badge-problems',
+    fallbackTitle: '7Problems (Practice)',
+  },
+  {
+    slug: '7jobs',
+    img: '/hero/badge-jobs.png',
+    alt: '7Jobs (Get Hired)',
+    posClass: 'hero-badge-jobs',
+    fallbackTitle: '7Jobs (Get Hired)',
+  },
+  {
+    slug: 'battle-arena',
+    img: '/hero/badge-battle.png',
+    alt: 'Battle/Arena (Compete)',
+    posClass: 'hero-badge-battle',
+    fallbackTitle: 'Battle/Arena (Compete)',
+  },
+  {
+    slug: '7community',
+    img: '/hero/badge-community.png',
+    alt: '7Community (Connect)',
+    posClass: 'hero-badge-community',
+    fallbackTitle: '7Community (Connect)',
+  },
+];
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -196,108 +231,12 @@ export default function App() {
         activeNav={activeNav}
       />
 
-      <main className="hero-section">
+      <main className="hero-section hero-section-v2">
         <SectionBubbles variant="hero" />
-        {/* Transparent 7CodeArena coder cutout with live dual-screen coding */}
-        <div className="hero-art-stage" aria-hidden="true">
-          <div className="hero-rig">
-            {/* Layer 1 (Back): New 7CodeArena stadium desk with trophy, banners, crowd & dual blank displays */}
-            <img
-              src="/hero-arena-desk.png"
-              alt=""
-              className="hero-rig-desk"
-            />
 
-            {/* Layer 2 (Middle): Live running code inside LEFT laptop blank display */}
-            <div className="rig-screen rig-screen-left">
-              <div className="cs-bar">
-                <i className="cs-dot cs-r" />
-                <i className="cs-dot cs-y" />
-                <i className="cs-dot cs-g" />
-                <span>arena.js</span>
-              </div>
-              <div className="cs-viewport">
-                <div className="cs-track">
-                  <span><em className="ck">import</em> {'{'} Arena {'}'} <em className="ck">from</em> <em className="cs">&apos;7ca&apos;</em>;</span>
-                  <span><em className="ck">const</em> match = <em className="ck">await</em> <em className="cf">join</em>(<em className="cs">&quot;1v1&quot;</em>);</span>
-                  <span><em className="ck">function</em> <em className="cf">twoSum</em>(nums, t) {'{'}</span>
-                  <span>&nbsp;&nbsp;<em className="ck">const</em> map = <em className="ck">new</em> <em className="ct">Map</em>();</span>
-                  <span>&nbsp;&nbsp;<em className="ck">for</em> (<em className="ck">let</em> i=0; i&lt;nums.length; i++) {'{'}</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">const</em> need = t - nums[i];</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">if</em> (map.<em className="cf">has</em>(need))</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">return</em> [map.<em className="cf">get</em>(need), i];</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;map.<em className="cf">set</em>(nums[i], i);</span>
-                  <span>&nbsp;&nbsp;{'}'}</span>
-                  <span>{'}'}</span>
-                  <span className="cs-ok">✓ 12/12 Tests Passed (4ms)</span>
-                  <span><em className="ck">import</em> {'{'} Arena {'}'} <em className="ck">from</em> <em className="cs">&apos;7ca&apos;</em>;</span>
-                  <span><em className="ck">const</em> match = <em className="ck">await</em> <em className="cf">join</em>(<em className="cs">&quot;1v1&quot;</em>);</span>
-                  <span><em className="ck">function</em> <em className="cf">twoSum</em>(nums, t) {'{'}</span>
-                  <span>&nbsp;&nbsp;<em className="ck">const</em> map = <em className="ck">new</em> <em className="ct">Map</em>();</span>
-                  <span>&nbsp;&nbsp;<em className="ck">for</em> (<em className="ck">let</em> i=0; i&lt;nums.length; i++) {'{'}</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">const</em> need = t - nums[i];</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">if</em> (map.<em className="cf">has</em>(need))</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em className="ck">return</em> [map.<em className="cf">get</em>(need), i];</span>
-                  <span>&nbsp;&nbsp;&nbsp;&nbsp;map.<em className="cf">set</em>(nums[i], i);</span>
-                  <span>&nbsp;&nbsp;{'}'}</span>
-                  <span>{'}'}</span>
-                  <span className="cs-ok">✓ 12/12 Tests Passed (4ms)</span>
-                </div>
-              </div>
-              <div className="cs-scan" />
-            </div>
-
-            {/* Layer 2 (Middle): Live Battle Telemetry Dashboard inside RIGHT monitor display */}
-            <div className="rig-screen rig-screen-right rig-screen-dash">
-              <div className="bd-head">
-                <span className="bd-live"><i className="bd-dot" /> LIVE 1v1</span>
-                <span className="bd-rank">DIAMOND</span>
-              </div>
-              <div className="bd-bars">
-                <div className="bd-row">
-                  <span>YOU</span>
-                  <div className="bd-track"><i className="bd-fill bd-blue" /></div>
-                  <b>98%</b>
-                </div>
-                <div className="bd-row">
-                  <span>RIVAL</span>
-                  <div className="bd-track"><i className="bd-fill bd-orange" /></div>
-                  <b>82%</b>
-                </div>
-              </div>
-              <div className="bd-metrics">
-                <div className="bd-tile">
-                  <small>TESTS</small>
-                  <strong>12/12</strong>
-                </div>
-                <div className="bd-tile">
-                  <small>SPEED</small>
-                  <strong>4ms</strong>
-                </div>
-                <div className="bd-tile bd-tile-win">
-                  <small>STREAK</small>
-                  <strong>7x 🔥</strong>
-                </div>
-              </div>
-              <div className="bd-footer">
-                <span>● Arena Match #409</span>
-                <span className="bd-ok">WINNING</span>
-              </div>
-              <div className="cs-scan" />
-            </div>
-
-            {/* Layer 3 (Front): Boy in 7CA hoodie layered directly in front of the live screens */}
-            <img
-              src="/hero-boy.png"
-              alt="7CodeArena developer coding on dual screens"
-              className="hero-rig-boy"
-            />
-          </div>
-        </div>
-
-        <div className="hero-container">
+        <div className="hero-container hero-container-v2">
           {/* Left Hero Typography & CTA */}
-          <div className="hero-copy">
+          <div className="hero-copy hero-copy-v2">
             <p className="hero-eyebrow">
               WELCOME TO <span className="eyebrow-brand">7CODEARENA</span>
             </p>
@@ -305,8 +244,10 @@ export default function App() {
             <h1 className="hero-headline">
               <span className="headline-line-1">Step into the</span>
               <span className="headline-line-2" aria-label="7-Universe">
+                <span className="code-bracket" aria-hidden="true">&lt;</span>
                 <span className="universe-gradient">{typedUniverse || '\u200B'}</span>
                 <span className="universe-cursor" aria-hidden="true">_</span>
+                <span className="code-bracket code-bracket-close" aria-hidden="true">/&gt;</span>
               </span>
             </h1>
 
@@ -328,23 +269,47 @@ export default function App() {
               >
                 <span className="cta-shadow-layer" aria-hidden="true" />
                 <span className="cta-face">
-                  <Zap size={24} fill="currentColor" strokeWidth={1.6} className="cta-bolt" />
+                  <Zap size={22} fill="currentColor" strokeWidth={1.6} className="cta-bolt" />
                   <span className="cta-text">Create Account</span>
                 </span>
               </button>
             </div>
           </div>
 
-          {/* Right Floating Interactive Badges positioned around the Arena illustration */}
-          <div className="hero-badges-layer" aria-label="7CodeArena ecosystem features">
-            {features.map((feature) => (
-              <FloatingBadge
-                key={feature.slug}
-                feature={feature}
-                positionClass={POSITION_MAP[feature.slug] || ''}
-                onSelect={(f) => setSelectedFeature(f)}
-              />
-            ))}
+          {/* Right Hero Visual Stage: Laptop podium + 6 distinct interactive floating badges */}
+          <div className="hero-visual-v2" aria-label="7CodeArena ecosystem features">
+            <div className="hero-stage-v2">
+              <div className="hero-stage-glow" aria-hidden="true" />
+
+              <div className="hero-laptop-wrap">
+                <img
+                  src="/hero/hero-laptop.png"
+                  alt="7CodeArena developer laptop arena showcase"
+                  className="hero-laptop-img"
+                  draggable="false"
+                />
+              </div>
+
+              {HERO_BADGES.map((badge) => {
+                const feature = features.find((f) => f.slug === badge.slug);
+                return (
+                  <button
+                    key={badge.slug}
+                    type="button"
+                    className={`hero-badge-card ${badge.posClass}`}
+                    onClick={() => feature && setSelectedFeature(feature)}
+                    aria-label={feature ? `${feature.title} ${feature.subtitle}` : badge.fallbackTitle}
+                  >
+                    <img
+                      src={badge.img}
+                      alt={badge.alt}
+                      className="hero-badge-img"
+                      draggable="false"
+                    />
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </main>
@@ -438,9 +403,9 @@ export default function App() {
         <svg className="scroll-top-ring" viewBox="0 0 48 48" aria-hidden="true">
           <defs>
             <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00A8FF" />
-              <stop offset="52%" stopColor="#0047AB" />
-              <stop offset="100%" stopColor="#7DD3FC" />
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#6366F1" />
+              <stop offset="100%" stopColor="#A855F7" />
             </linearGradient>
           </defs>
           <circle className="ring-track" cx="24" cy="24" r="21" />

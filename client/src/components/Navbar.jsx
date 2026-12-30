@@ -30,7 +30,7 @@ export function Navbar({
             onNavClick('home');
           }}
         >
-          <BrandLogo size={46} />
+          <BrandLogo size={50} />
           <div className="brand-wordmark">
             <div className="brand-title">
               <span className="brand-code">7CODE</span>

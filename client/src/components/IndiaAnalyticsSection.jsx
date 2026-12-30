@@ -4,7 +4,7 @@ import { apiRequest } from '../api.js';
 import { SectionBubbles } from './AmbientBubbles.jsx';
 
 const DEFAULT_REGIONAL = {
-  totalUsers: 36820,
+  totalUsers: 64280,
   topState: { name: 'Bihar', users: 12840 },
   topStates: [
     { rank: 1, name: 'Bihar', users: 12840, share: 100, accent: 'orange' },
@@ -14,19 +14,39 @@ const DEFAULT_REGIONAL = {
     { rank: 5, name: 'Maharashtra', users: 4410, share: 34, accent: 'blue' },
   ],
   allStates: {
-    'All India': 36820,
+    'All India': 64280,
     Bihar: 12840,
     'Uttar Pradesh': 8520,
     Delhi: 5430,
     Jharkhand: 4960,
     Maharashtra: 4410,
+    Karnataka: 2980,
+    'West Bengal': 2340,
     Rajasthan: 2140,
     'Madhya Pradesh': 1890,
     Gujarat: 1750,
-    Karnataka: 2980,
     'Tamil Nadu': 1620,
-    'West Bengal': 2340,
     Telangana: 1580,
+    Haryana: 1490,
+    Odisha: 1410,
+    'Andhra Pradesh': 1340,
+    Punjab: 1280,
+    Kerala: 1210,
+    Assam: 1120,
+    Chhattisgarh: 1040,
+    Uttarakhand: 960,
+    'Jammu & Kashmir': 820,
+    'Himachal Pradesh': 710,
+    Goa: 540,
+    Tripura: 430,
+    Meghalaya: 390,
+    Manipur: 360,
+    Sikkim: 310,
+    Nagaland: 290,
+    Mizoram: 260,
+    'Arunachal Pradesh': 240,
+    'Andaman & Nicobar': 180,
+    Lakshadweep: 120,
   },
 };
 
@@ -85,15 +105,15 @@ function GrowthChartSvg() {
     <svg viewBox="0 0 210 120" className="growth-chart-svg" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="barGradBlue" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#00A8FF" />
-          <stop offset="100%" stopColor="#0047AB" />
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="100%" stopColor="#4F46E5" />
         </linearGradient>
         <linearGradient id="arrowOrange" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="#0047AB" />
-          <stop offset="100%" stopColor="#38BDF8" />
+          <stop offset="0%" stopColor="#6366F1" />
+          <stop offset="100%" stopColor="#A855F7" />
         </linearGradient>
       </defs>
-      <line x1="12" y1="108" x2="198" y2="108" stroke="rgba(0,168,255,0.28)" strokeWidth="2" strokeLinecap="round" />
+      <line x1="12" y1="108" x2="198" y2="108" stroke="rgba(99,102,241,0.28)" strokeWidth="2" strokeLinecap="round" />
       <rect x="44" y="83" width="26" height="25" rx="4" fill="url(#barGradBlue)" />
       <rect x="82" y="70" width="26" height="38" rx="4" fill="url(#barGradBlue)" />
       <rect x="120" y="54" width="26" height="54" rx="4" fill="url(#barGradBlue)" />
@@ -119,7 +139,10 @@ export function IndiaAnalyticsSection() {
       .catch(() => {});
   }, []);
 
-  const activeCount = data.allStates[selectedState] ?? data.totalUsers;
+  const activeCount =
+    data.allStates[selectedState] ??
+    DEFAULT_REGIONAL.allStates[selectedState] ??
+    data.totalUsers;
   const formatNum = (n) => Number(n || 0).toLocaleString('en-IN');
 
   return (
@@ -168,8 +191,23 @@ export function IndiaAnalyticsSection() {
         </div>
 
         <div className="india-dash-outer">
-          <div className="india-dash-inner india-dash-rightstack">
-            {/* LEFT: Enlarged Transparent India Map */}
+          <div className="india-dash-inner india-dash-3col">
+            {/* LEFT TOP: Highest Registrations — exact twin glass card design */}
+            <div className="india-side-col india-left-col">
+              <div className="metric-card-outer metric-glass-twin">
+                <div className="metric-pill">
+                  <Users size={15} strokeWidth={2.4} className="metric-pin-icon" />
+                  <span>HIGHEST STATE</span>
+                </div>
+                <div className="metric-card-inner">
+                  <div className="metric-region-name">{data.topState.name}</div>
+                  <div className="metric-region-count">{formatNum(data.topState.users)}</div>
+                  <div className="metric-region-label">registered users</div>
+                </div>
+              </div>
+            </div>
+
+            {/* CENTER: Larger Transparent India Map with original clean per-dot hover tooltips */}
             <div
               className="india-map-col"
               onMouseLeave={() => {
@@ -189,11 +227,19 @@ export function IndiaAnalyticsSection() {
                     type="button"
                     className={`map-hotspot ${selectedState === spot.name ? 'is-selected' : ''}`}
                     style={{ left: spot.left, top: spot.top, width: spot.width, height: spot.height }}
-                    onMouseEnter={() => setSelectedState(spot.name)}
-                    onFocus={() => setSelectedState(spot.name)}
-                    onClick={() => setSelectedState(spot.name)}
+                    onMouseEnter={() => {
+                      setSelectedState(spot.name);
+                      setHoveredDot(spot.name);
+                    }}
+                    onFocus={() => {
+                      setSelectedState(spot.name);
+                      setHoveredDot(spot.name);
+                    }}
+                    onClick={() => {
+                      setSelectedState(spot.name);
+                      setHoveredDot(spot.name);
+                    }}
                     aria-label={`${spot.name}: ${formatNum(data.allStates[spot.name])} registered users`}
-                    title={`${spot.name} — ${formatNum(data.allStates[spot.name])} users`}
                   />
                 ))}
 
@@ -201,7 +247,14 @@ export function IndiaAnalyticsSection() {
                 {STATE_DOTS.map((dot) => {
                   const isTop = Boolean(dot.topState);
                   const isHovered = hoveredDot === dot.name;
-                  const count = data.allStates[dot.name];
+                  const count = data.allStates[dot.name] ?? DEFAULT_REGIONAL.allStates[dot.name];
+                  const edgeClass = [
+                    dot.top < 18 ? 'tt-below' : '',
+                    dot.left > 76 ? 'tt-left' : '',
+                    dot.left < 18 ? 'tt-right' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ');
                   return (
                     <button
                       key={dot.name}
@@ -214,24 +267,24 @@ export function IndiaAnalyticsSection() {
                       }}
                       onMouseEnter={() => {
                         setHoveredDot(dot.name);
-                        if (count !== undefined) setSelectedState(dot.name);
+                        setSelectedState(dot.name);
                       }}
                       onMouseLeave={() => setHoveredDot(null)}
                       onFocus={() => {
                         setHoveredDot(dot.name);
-                        if (count !== undefined) setSelectedState(dot.name);
+                        setSelectedState(dot.name);
                       }}
                       onBlur={() => setHoveredDot(null)}
                       onClick={() => {
                         setHoveredDot(dot.name);
-                        if (count !== undefined) setSelectedState(dot.name);
+                        setSelectedState(dot.name);
                       }}
                       aria-label={count !== undefined ? `${dot.name}: ${formatNum(count)} users` : dot.name}
                     >
                       <span className="dot-ping" aria-hidden="true" />
                       <span className="dot-core" aria-hidden="true" />
                       {isHovered && (
-                        <span className="dot-tooltip" role="tooltip">
+                        <span className={`dot-tooltip ${edgeClass}`} role="tooltip">
                           <strong>{dot.name}</strong>
                           {count !== undefined && <small>{formatNum(count)} users</small>}
                         </span>
@@ -242,30 +295,17 @@ export function IndiaAnalyticsSection() {
               </div>
             </div>
 
-            {/* RIGHT TOP-STACKED: Region Metric on top, Highest Registrations directly below */}
-            <div className="india-right-stack">
-              <div className="metric-card-outer">
+            {/* RIGHT TOP: Region Metric — exact twin glass card design */}
+            <div className="india-side-col india-right-col-v2">
+              <div className="metric-card-outer metric-glass-twin">
                 <div className="metric-pill">
-                  <MapPin size={16} strokeWidth={2.5} className="metric-pin-icon" />
+                  <MapPin size={15} strokeWidth={2.5} className="metric-pin-icon" />
                   <span>REGION METRIC</span>
                 </div>
                 <div className="metric-card-inner">
                   <div className="metric-region-name">{selectedState}</div>
                   <div className="metric-region-count">{formatNum(activeCount)}</div>
                   <div className="metric-region-label">registered users</div>
-                </div>
-              </div>
-
-              <div className="highest-box-wrap">
-                <div className="highest-users-icon" aria-hidden="true">
-                  <Users size={34} strokeWidth={2} fill="currentColor" fillOpacity="0.22" />
-                </div>
-                <div className="highest-box">
-                  <span>Highest registrations</span>
-                  <span>
-                    from <strong className="highest-orange">{data.topState.name}</strong>
-                  </span>
-                  <strong className="highest-orange">({formatNum(data.topState.users)} users)</strong>
                 </div>
               </div>
             </div>

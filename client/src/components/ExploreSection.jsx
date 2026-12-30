@@ -1,5 +1,5 @@
 import React from 'react';
-import { Rocket, Swords, Compass, Terminal, ArrowUpRight } from 'lucide-react';
+import { Rocket, Swords, ArrowUpRight } from 'lucide-react';
 import { SectionBubbles } from './AmbientBubbles.jsx';
 
 export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
@@ -50,9 +50,8 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
               </div>
 
               <button type="button" className="explore-cta-btn explore-cta-pro" onClick={onExploreClick}>
-                <Compass size={17} strokeWidth={1.85} className="explore-pro-icon" />
                 <span>Let&rsquo;s Explore</span>
-                <ArrowUpRight size={17} strokeWidth={2} className="explore-pro-arrow" />
+                <ArrowUpRight size={18} strokeWidth={2.2} className="explore-pro-arrow" />
               </button>
             </div>
           </article>
@@ -96,9 +95,8 @@ export function ExploreSection({ theme, onExploreClick, onPracticeClick }) {
               </p>
 
               <button type="button" className="explore-cta-btn explore-cta-pro" onClick={onPracticeClick}>
-                <Terminal size={17} strokeWidth={1.85} className="explore-pro-icon" />
                 <span>Let&rsquo;s Practice</span>
-                <ArrowUpRight size={17} strokeWidth={2} className="explore-pro-arrow" />
+                <ArrowUpRight size={18} strokeWidth={2.2} className="explore-pro-arrow" />
               </button>
             </div>
           </article>

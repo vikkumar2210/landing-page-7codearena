@@ -112,10 +112,6 @@ export function FounderSection({ onActionClick }) {
                         alt="Saket Kumar — Founder & CEO of 7CodeArena"
                         className="founder-photo-img founder-photo-zoomed"
                       />
-                      <div className="founder-name-overlay">
-                        <strong className="founder-name-text">Saket Kumar</strong>
-                        <span className="founder-role-text">Founder &amp; CEO</span>
-                      </div>
                     </div>
                     <div className="nimcet-badge">
                       <span className="nimcet-label">NIMCET 2023</span>
@@ -173,7 +169,7 @@ export function FounderSection({ onActionClick }) {
 
                     <p className="made-by-line">
                       Made with{' '}
-                      <Heart size={15} fill="#00A8FF" color="#00A8FF" className="heart-icon" />{' '}
+                      <Heart size={15} fill="#8B5CF6" color="#8B5CF6" className="heart-icon" />{' '}
                       Developed by <span className="sky-brand">SKY</span>
                     </p>
                   </div>
@@ -184,6 +180,12 @@ export function FounderSection({ onActionClick }) {
 
                 {/* Right Column */}
                 <div className="founder-right">
+                  <div className="founder-identity-plain">
+                    <strong className="founder-id-name">Saket Kumar</strong>
+                    <span className="founder-id-sep" aria-hidden="true">&bull;</span>
+                    <span className="founder-id-role">Founder &amp; CEO</span>
+                  </div>
+
                   <div className="vision-eyebrow-row">
                     <span className="vision-line" aria-hidden="true" />
                     <span className="vision-eyebrow">FOUNDER&rsquo;S VISION</span>
@@ -198,22 +200,15 @@ export function FounderSection({ onActionClick }) {
                     </span>
                   </h2>
 
-                  <div className="vision-quote-wrap">
-                    <span className="vision-accent-bar" aria-hidden="true" />
-                    <p className="vision-text">
-                      Building <strong className="hl-blue">7CodeArena</strong> as a global
-                      developer ecosystem that transforms coding into{' '}
-                      <strong className="hl-orange">competitive real-time battles</strong>,
-                      empowers developers through{' '}
-                      <strong className="hl-blue">skill development</strong> and{' '}
-                      <strong className="hl-orange">verified talent discovery</strong>,
-                      connects them with{' '}
-                      <strong className="hl-blue">global career opportunities</strong>, and
-                      brings together{' '}
-                      <strong className="hl-orange">
-                        learning, innovation, startup ideas, funding
-                      </strong>
-                      , and <strong className="hl-blue">strategic partnerships.</strong>
+                  <div className="vision-quote-wrap vision-quote-clean">
+                    <p className="vision-text vision-text-single">
+                      Building <strong>7CodeArena</strong> as a global developer ecosystem
+                      that transforms coding into <strong>competitive real-time battles</strong>,
+                      empowers developers through <strong>skill development</strong> and{' '}
+                      <strong>verified talent discovery</strong>, connects them with{' '}
+                      <strong>global career opportunities</strong>, and brings together{' '}
+                      <strong>learning, innovation, startup ideas, funding</strong>, and{' '}
+                      <strong>strategic partnerships.</strong>
                     </p>
                   </div>
                 </div>
